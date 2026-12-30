@@ -1,6 +1,7 @@
 import { getDictionary } from "./dictionaries";
 import { JsonLd } from "@/components/seo/json-ld";
 import { Hero } from "@/components/sections/hero";
+import { TopicIndex } from "@/components/sections/research/topic-index";
 import { Benefits } from "@/components/sections/benefits";
 import { BlogOverview } from "@/components/sections/blog/blog-overview";
 import { ContactTeaser } from "@/components/sections/contact/contact-teaser";
@@ -25,8 +26,9 @@ export default async function Home({ params }: PageProps) {
       "@type": "Person",
       name: siteConfig.founder,
       url: siteConfig.founderUrl,
+      sameAs: [siteConfig.founderX],
     },
-    description: dict.hero.description,
+    description: dict.meta.description,
     sameAs: siteConfig.sameAs,
   };
   const website = {
@@ -50,7 +52,10 @@ export default async function Home({ params }: PageProps) {
         }))}
       />
       <Benefits lang={lang} services={dict.services} />
-      <BlogOverview lang={lang} blog={dict.blog} featured />
+      <div id="research">
+        <TopicIndex lang={lang} />
+        <BlogOverview lang={lang} blog={dict.blog} featured />
+      </div>
       <ContactTeaser lang={lang} contact={dict.contact} />
     </>
   );

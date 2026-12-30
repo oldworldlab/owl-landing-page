@@ -801,6 +801,13 @@ figcaption.mono {
   display: block;
   font-size: 0.9rem;
 }
+.copy textarea {
+  display: block;
+  font: inherit;
+  margin-top: 0.5rem;
+  resize: vertical;
+}
+.copy textarea,
 .copy input {
   color: var(--ink);
   padding: 6px;

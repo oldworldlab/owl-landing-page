@@ -1,0 +1,234 @@
+{
+  "topicsTitle": "R&D en fabrication avancée",
+  "topicsIntro": "Choisissez le problème le plus proche du vôtre. Chaque guide propose un premier essai, les mesures à prendre et les éléments à transmettre à nos ingénieurs.",
+  "breadcrumb": "Fil d’Ariane",
+  "study": "Étude proposée",
+  "evidence": "Travaux de référence",
+  "record": "Old World Labs",
+  "method": "Recherche indépendante",
+  "note": "Note de terrain",
+  "brief": "Parlons de votre projet",
+  "briefIntro": "Commencez par une description non confidentielle. Reprenez ces questions dans votre courriel à Old World Labs et laissez de côté les points encore inconnus.",
+  "draft": "Préparer un courriel",
+  "related": "Recherches connexes",
+  "print": "Imprimer le guide",
+  "diagram": "Schéma de principe",
+  "geometry": {
+    "intro": "Ces dimensions fictives servent d’exemple. Saisissez vos valeurs pour comparer plusieurs géométries. Le calcul reste dans votre navigateur.",
+    "nano": {
+      "title": "Calcul de l’espace entre les lignes",
+      "jump": "Vérifier l’écart",
+      "fields": [
+        "Largeur de ligne (nm)",
+        "Écart initial (nm)",
+        "Élargissement par bord (nm)"
+      ],
+      "result": "Écart restant (nm)",
+      "detail": "Pas (nm)",
+      "formula": "Le pas est la somme de la largeur de ligne et de l’écart initial. Si les lignes s’élargissent de façon symétrique, retranchez deux fois l’élargissement par bord à cet écart.",
+      "scope": "Le modèle suppose un pas constant et des bords droits. Examinez le profil réel à plusieurs hauteurs pour vérifier si les lignes se touchent.",
+      "invalid": "La largeur et l’écart doivent être positifs. L’élargissement peut être nul. Utilisez au plus quatre décimales.",
+      "caution": "Les bords se touchent dans ce modèle. Essayez un écart initial plus grand ou un élargissement moindre."
+    },
+    "micro": {
+      "title": "Calcul du pas de pixel projeté",
+      "jump": "Calculer le pas de pixel",
+      "fields": [
+        "Largeur du champ projeté (mm)",
+        "Colonnes de pixels actives",
+        "Colonnes couvertes par le motif"
+      ],
+      "result": "Pas de pixel projeté (µm)",
+      "detail": "Largeur nominale du motif (µm)",
+      "formula": "Multipliez la largeur du champ en millimètres par 1 000 et divisez par le nombre de colonnes actives. Multipliez ce pas par le nombre de colonnes du motif pour obtenir sa largeur nominale.",
+      "scope": "Le modèle suppose un échantillonnage uniforme sur un axe. L’optique, la mise au point, la dose et le matériau déterminent les détails obtenus. Vérifiez-les sur un échantillon.",
+      "invalid": "Saisissez une largeur positive avec quatre décimales au plus et des nombres entiers positifs de colonnes. Le motif doit tenir dans le champ.",
+      "caution": ""
+    },
+    "hybrid": {
+      "title": "Calcul de la surépaisseur d’usinage",
+      "jump": "Vérifier la surépaisseur",
+      "fields": [
+        "Hauteur minimale mesurée (mm)",
+        "Hauteur de la face finie (mm)",
+        "Surépaisseur requise (mm)"
+      ],
+      "result": "Marge de surépaisseur (mm)",
+      "detail": "Matière au-dessus de la face finie (mm)",
+      "formula": "Mesurez depuis une même référence. Retranchez de la hauteur minimale la hauteur finale, puis la surépaisseur requise pour l’usinage.",
+      "scope": "Le calcul porte sur les points mesurés d’une seule face. Tenez compte de l’incertitude, du bridage et des creux non mesurés avant d’usiner.",
+      "invalid": "Les hauteurs doivent être positives et la surépaisseur peut être nulle. Utilisez au plus quatre décimales.",
+      "caution": "Il manque de la matière au point le plus bas. Vérifiez la pièce et son montage avant usinage."
+    }
+  },
+  "calc": {
+    "title": "Calcul de la cadence",
+    "intro": "Estimez le nombre de pièces qui passent le contrôle sur un poste de travail. Les valeurs initiales sont fictives. Le calcul reste dans votre navigateur.",
+    "shift": "Durée disponible par poste (min)",
+    "changes": "Changements de série par poste",
+    "setup": "Minutes par changement",
+    "cycle": "Secondes par pièce au poste limitant",
+    "yield": "Taux de conformité au premier passage (%)",
+    "reset": "Rétablir l’exemple",
+    "result": "Estimation des pièces conformes par poste",
+    "time": "Temps de production (min)",
+    "starts": "Cycles complets",
+    "gain": "Gain de pièces conformes avec un changement en moins",
+    "formula": "Déduisez les changements de série du temps disponible. Convertissez le solde en secondes et divisez-le par le temps de cycle. Prenez les cycles entiers, appliquez le taux de conformité au premier passage et arrondissez à l’entier inférieur.",
+    "scope": "Le modèle suppose une pièce par cycle et un poste limitant stable. Retirez les pauses et autres arrêts de la durée disponible. Si les cycles diffèrent, calculez chaque lot séparément et comptez chaque changement une seule fois.",
+    "invalid": "Saisissez des durées de poste et de cycle positives, un nombre entier de changements positif ou nul, une durée de changement positive ou nulle et un taux entre 0 et 100 %.",
+    "full": "Les changements occupent tout le poste. Réduisez leur durée ou leur nombre pour dégager du temps de production.",
+    "workbookNote": "Comparez jusqu’à dix lots dont les temps de cycle, les temps de réglage et les taux de conformité diffèrent.",
+    "workbook": "Télécharger le planificateur de production (XLSX, en anglais)",
+    "jump": "Essayer le calcul",
+    "js": "Activez JavaScript pour modifier l’exemple ou utilisez la formule ci-dessous."
+  },
+  "nano": {
+    "title": "Nanolithographie de précision",
+    "meta": "R&D en nanolithographie et métrologie des motifs",
+    "summary": "Définissez le plus petit détail utile et la méthode de contrôle après traitement.",
+    "description": "Préparez une étude de faisabilité en nanolithographie avec Old World Labs. Précisez les dimensions critiques, l’espacement, le matériau et le contrôle du motif final.",
+    "lead": "Deux lignes resteront-elles séparées après traitement ? Une étude de nanolithographie de précision commence par l’espace nécessaire au fonctionnement de la pièce, le matériau environnant et la mesure des deux bords.",
+    "alt": "Motif d’essai composé de reliefs parallèles, de barres isolées et d’un repère d’alignement en cuivre.",
+    "question": "Quelle dimension pilote la conception ?",
+    "explanation": "La nanolithographie forme des motifs à l’échelle nanométrique. Sur un réseau, la largeur de ligne correspond à celle d’un relief. Le pas sépare deux points équivalents de reliefs voisins. Un élargissement des lignes peut fermer l’espace libre à pas constant.",
+    "example": "Pour un réseau optique, précisez l’intervalle libre minimal et la hauteur à laquelle le mesurer. Si les flancs sont inclinés, une vue de dessus peut masquer un pont de matière à la base.",
+    "legend": [
+      "Largeur de ligne",
+      "Intervalle libre",
+      "Pas"
+    ],
+    "steps": [
+      [
+        "Définir le motif fini",
+        "Précisez le substrat, le matériau du motif et l’étape à laquelle la tolérance s’applique. Une ouverture dans la résine photosensible peut changer de dimension lors du transfert."
+      ],
+      [
+        "Concevoir une éprouvette",
+        "Juxtaposez des lignes rapprochées et isolées, répétez-les dans deux directions et ajoutez des repères. Conservez un plan pour situer chaque image."
+      ],
+      [
+        "Choisir la mesure",
+        "Convenez avant exposition de la détection des bords, des points de mesure et de l’incertitude. Une vue de dessus étalonnée permet de comparer les largeurs. Un profil ou une coupe renseigne sur les flancs."
+      ]
+    ],
+    "outcome": "Le résultat utile serait une carte des largeurs et des intervalles avec leurs incertitudes et les lignes fusionnées ou manquantes. Elle permettrait de décider s’il faut changer le dessin, le matériau ou le procédé.",
+    "record": "Le brevet américain 10,086,566 désigne Old World Labs comme titulaire initial et décrit une machine de stéréolithographie à source lumineuse mobile. Ni le nom OWL Nano ni le brevet ne fixent de dimension minimale imprimable. Le travail à l’échelle nanométrique demande une étude distincte.",
+    "method": "Le NIST explique comment la forme, la taille et l’orientation servent à évaluer les motifs nanométriques.",
+    "prompts": [
+      "Quel détail ou intervalle détermine la fonction et avec quelle tolérance ?",
+      "Quels sont le substrat, le matériau et le dernier traitement ?",
+      "Comment comptez-vous contrôler le motif et décider de sa conformité ?"
+    ]
+  },
+  "micro": {
+    "title": "Microlithographie par projection",
+    "meta": "Microlithographie et projection par micromiroirs",
+    "summary": "Évaluez les variations d’un motif dans le champ et au raccord entre deux expositions.",
+    "description": "Étudiez la microlithographie par projection avec Old World Labs. Évaluez la mise au point, la dose d’exposition, l’uniformité du champ et l’alignement.",
+    "lead": "Une ligne bien reproduite au centre de l’image projetée peut s’amincir dans un angle. En microlithographie, il faut déterminer quelle portion du champ restitue le détail recherché.",
+    "alt": "Optique de projection au-dessus d’une plaque portant des lignes et des cibles d’alignement répétées.",
+    "question": "Où le motif reste-t-il fidèle ?",
+    "explanation": "Une matrice numérique de micromiroirs (DMD) dirige la lumière pour former un motif programmable. En photolithographie plane, la lumière modifie une résine photosensible déposée sur un substrat. En microstéréolithographie par projection, des expositions successives solidifient les couches de résine d’une pièce 3D.",
+    "example": "Prenons un microcanal qui traverse deux champs d’exposition. Reproduisez la même ouverture au centre et dans les angles. Prolongez ensuite le canal au-delà de la limite du champ et cherchez un décalage ou une obstruction au raccord.",
+    "legend": [
+      "Centre du champ",
+      "Cibles d’angle",
+      "Limite du champ"
+    ],
+    "steps": [
+      [
+        "Établir une référence",
+        "Gardez le même matériau et la même épaisseur. Notez l’échelle de projection et le plan de mise au point, puis répartissez des paires de lignes et des ouvertures identiques dans le champ."
+      ],
+      [
+        "Faire varier la mise au point et la dose",
+        "Croisez plusieurs positions de mise au point et doses d’exposition. Après développement ou nettoyage, vérifiez aux mêmes endroits que les passages sont libres et les parois intactes."
+      ],
+      [
+        "Mesurer l’alignement",
+        "Placez des repères communs dans deux champs voisins. Mesurez le décalage sur les deux axes, puis comparez le raccord à un détail continu dans un seul champ."
+      ]
+    ],
+    "outcome": "Cherchez les réglages qui satisfont les critères à tous les points requis. Si seuls les angles échouent, comparez une réduction du champ à une correction optique avant d’étendre le motif.",
+    "record": "Le programme SPIE de 2018 pour Novel Patterning Technologies mentionne une contribution invitée sur la lithographie 3D par micromiroirs pour la production en série. Cette mention atteste du sujet de recherche. La résolution et la cadence restent à qualifier pour chaque nouvelle pièce.",
+    "method": "Le laboratoire national Lawrence Livermore décrit la formation des couches successives d’un petit treillis 3D par projection lumineuse.",
+    "prompts": [
+      "Visez-vous un motif en résine photosensible, un moule ou une pièce 3D finie ?",
+      "Quelles ouvertures, parois et jonctions faut-il contrôler ?",
+      "Quels sont le matériau, la surface exposée et la tolérance d’alignement ?"
+    ]
+  },
+  "automation": {
+    "title": "Fabrication à haute cadence",
+    "meta": "Automatisation de séries variées à haute cadence",
+    "summary": "Estimez les pièces conformes par poste et repérez les pertes lors des changements de série.",
+    "description": "Préparez l’automatisation de séries variées. Calculez la production par poste à partir du temps de cycle, des changements et du taux de conformité au premier passage.",
+    "lead": "Quand les références se succèdent, même un robot rapide peut attendre longtemps un montage, un programme ou la validation de la première pièce. Partez du nombre de pièces conformes que la cellule complète doit livrer.",
+    "alt": "Pince robotisée transférant une pièce cylindrique entre des montages sur convoyeur.",
+    "question": "Où un lot perd-il du temps ?",
+    "explanation": "Une production diversifiée fait passer de nombreuses variantes sur une même ligne. La cadence effective mesure ce que cette ligne livre au cours du temps. Suivez toute la séquence, de la matière entrante au contrôle, y compris les attentes entre deux ordres.",
+    "example": "Deux variantes peuvent partager une pince et exiger des programmes de contrôle distincts. Chronométrez l’intervalle entre la dernière pièce conforme d’un lot et la première du suivant. Dans le calcul, retenez uniquement les arrêts et déduisez le cycle normal de cette première pièce.",
+    "legend": [],
+    "steps": [
+      [
+        "Reconstituer un poste type",
+        "Relevez les familles, les tailles de lot et l’ordre réel des travaux. Distinguez manutention, transformation, contrôle et attentes pour tenir compte des stations qui travaillent en parallèle."
+      ],
+      [
+        "Comparer les changements",
+        "Lancez une variante connue, passez à une autre puis revenez à la première. Relevez dans les deux sens les échanges d’outils, le choix des programmes, l’étalonnage et le contrôle initial."
+      ],
+      [
+        "Tester la reprise",
+        "Prévoyez un rejet et un composant manquant dans l’essai. Définissez comment arrêter, identifier la pièce concernée, reprendre la séquence et vérifier la pièce conforme suivante."
+      ]
+    ],
+    "outcome": "Comparez les pièces conformes par poste, le temps perdu en réglage et les rejets par variante. Un changement de montage plus court peut faire gagner davantage qu’une prise plus rapide. Reprenez le calcul avec la répartition prévue avant de dimensionner la cellule.",
+    "record": "Old World Labs a présenté des travaux sur les agents logiciels et la robotique au CES 2025. Une cellule de production demanderait ses propres essais de cadence, de qualité et de reprise.",
+    "method": "Le NIST étudie comment les robots s’adaptent à de nouvelles tâches et à de nouveaux montages pour de petites séries variées.",
+    "prompts": [
+      "Quelles familles, tailles de lot et quantités par poste visez-vous ?",
+      "Où la ligne attend-elle et que faut-il changer entre deux lots ?",
+      "Qu’est-ce qu’une pièce conforme et comment traitez-vous les rejets ?"
+    ]
+  },
+  "hybrid": {
+    "title": "Fabrication hybride",
+    "meta": "R&D en fabrication hybride, impression 3D et usinage CNC",
+    "summary": "Préparez le passage entre impression, usinage, contrôle et assemblage.",
+    "description": "Explorez la fabrication hybride additive et soustractive. Prévoyez les surépaisseurs, les références de montage, l’accès des outils et les contrôles de précision.",
+    "lead": "Un boîtier imprimé peut nécessiter un conduit interne et une face d’étanchéité plane. La fabrication hybride attribue un procédé à chaque détail et préserve l’alignement des surfaces au fil des opérations.",
+    "alt": "Fraise hélicoïdale au-dessus d’une bride usinée dont le pourtour montre les couches déposées.",
+    "question": "Que faut-il préserver à chaque reprise ?",
+    "explanation": "Un procédé hybride associe plusieurs méthodes sur la même pièce, par exemple la fabrication additive puis l’usinage CNC. Une ligne diversifiée traite plusieurs modèles. Une cellule peut combiner les deux approches. Il faut ici commencer par repositionner la même pièce.",
+    "example": "Pour un collecteur, laissez une surépaisseur sur la face d’étanchéité et gardez l’orifice accessible. Positionnez la pièce sur une surface de référence stable. Vérifiez la position du conduit par rapport à cette surface avant tout enlèvement de matière.",
+    "legend": [
+      "Surépaisseur",
+      "Face finie",
+      "Référence d’appui"
+    ],
+    "steps": [
+      [
+        "Affecter les opérations",
+        "Repérez les surfaces utilisables brutes d’impression et celles à finir. Vérifiez l’accès de l’outil, le dégagement des brides et le risque de fermer un conduit lors d’une opération ultérieure."
+      ],
+      [
+        "Conserver une référence",
+        "Choisissez les appuis du montage. Tenez compte de la dispersion prévue à l’impression pour fixer la surépaisseur, puis mesurez la matière disponible avant usinage."
+      ],
+      [
+        "Contrôler entre les opérations",
+        "Mesurez après impression, après reprise et après finition. Reprenez les mêmes repères pour distinguer une déformation à l’impression d’un décalage du montage."
+      ]
+    ],
+    "outcome": "L’essai proposé devrait fournir une gamme opératoire, un croquis du montage et un relevé de contrôle par étape. Si la référence se déplace ou si l’outil ne peut atteindre une face, revoyez la gamme avant d’automatiser les transferts.",
+    "record": "En 2018, le département américain des Anciens combattants a décrit un projet de prototype à microcanaux avec Old World Labs. Ce cas illustre la difficulté des géométries internes. La séquence hybride présentée ici constitue une proposition distincte.",
+    "method": "Le laboratoire national d’Oak Ridge étudie l’accès des outils et la planification de la fabrication additive et soustractive combinée.",
+    "prompts": [
+      "Quels détails internes et externes doivent rester alignés ?",
+      "Quels matériaux et quel enchaînement de procédés envisagez-vous ?",
+      "Quelles surfaces serviront à positionner la pièce et comment vérifierez-vous le résultat ?"
+    ]
+  }
+}

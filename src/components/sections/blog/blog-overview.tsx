@@ -25,7 +25,10 @@ export async function BlogOverview({
       })),
   );
   return (
-    <section className="wrap section research" id="research">
+    <section
+      className="wrap section research"
+      id={featured ? "field-notes" : "research"}
+    >
       {featured && (
         <div className="section-title">
           <h2>{blog.title}</h2>

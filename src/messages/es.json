@@ -22,7 +22,7 @@
     "eyebrow": "Ingeniería desde 2012",
     "line1": "Fabricación",
     "line2": "de precisión",
-    "description": "Desarrollamos impresoras 3D de alta resolución, prototipos microfluídicos y sistemas robóticos para la investigación y la industria.",
+    "description": "Desarrollamos impresoras 3D, prototipos microfluídicos y robots. Investigamos la litografía y la fabricación de piezas de múltiples variantes.",
     "primary": "Ver tecnologías",
     "secondary": "Investigación",
     "render": "Ilustración conceptual"
@@ -138,7 +138,8 @@
     ]
   },
   "meta": {
-    "home": "Fabricación de precisión y equipos a medida",
+    "home": "Litografía de precisión e I+D en fabricación",
+    "description": "Old World Labs desarrolla equipos de precisión. Explora la nanolitografía, la microlitografía, la impresión 3D y la automatización de lotes variados.",
     "services": "Impresión 3D de precisión, microfluídica y robótica",
     "about": "Acerca del laboratorio",
     "blog": "Investigación y notas sobre fabricación",

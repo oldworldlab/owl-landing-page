@@ -12,8 +12,9 @@ export const siteConfig = {
   founded: "2012",
   founder: "Nick Liverman",
   founderUrl: "https://www.nickliverman.com",
+  founderX: "https://x.com/parallelao",
   description:
-    "Old World Labs builds high-resolution 3D printers, microfluidic prototypes, precision hardware and robotic systems for research and industry.",
+    "Explore Old World Labs research in precision lithography, 3D printing, microfluidics and automation for high-mix manufacturing.",
   openGraphImage: "/share.jpg",
   sameAs: [
     "https://www.youtube.com/@oldworldlabs",
@@ -47,9 +48,9 @@ export function absoluteUrl(path = "/") {
 export function localizedLanguages(route = "") {
   return {
     ...Object.fromEntries(
-      LOCALES.map((locale) => [locale, `/${locale}${route}`]),
+      LOCALES.map((locale) => [locale, absoluteUrl(`/${locale}${route}`)]),
     ),
-    "x-default": `/${DEFAULT_LOCALE}${route}`,
+    "x-default": absoluteUrl(`/${DEFAULT_LOCALE}${route}`),
   };
 }
 

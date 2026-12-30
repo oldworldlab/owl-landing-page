@@ -1,0 +1,234 @@
+{
+  "topicsTitle": "I+D en fabricación avanzada",
+  "topicsIntro": "Elige el problema más cercano al tuyo. Cada guía propone un primer ensayo, las variables que conviene medir y los datos que puedes enviar al equipo.",
+  "breadcrumb": "Ruta de navegación",
+  "study": "Estudio propuesto",
+  "evidence": "Antecedentes de investigación",
+  "record": "Old World Labs",
+  "method": "Investigación independiente",
+  "note": "Nota de campo",
+  "brief": "Cuéntanos tu proyecto",
+  "briefIntro": "Empieza con información que puedas compartir sin restricciones. Usa estas preguntas para redactar tu correo a Old World Labs y deja en blanco lo que aún desconozcas.",
+  "draft": "Redactar un correo",
+  "related": "Investigación relacionada",
+  "print": "Imprimir guía",
+  "diagram": "Esquema a modo de ejemplo",
+  "geometry": {
+    "intro": "Las dimensiones de ejemplo son ficticias. Introduzca sus propios valores para comparar diseños. El cálculo se realiza en este navegador.",
+    "nano": {
+      "title": "Calculadora de líneas y espacios",
+      "jump": "Calcular la separación",
+      "fields": [
+        "Ancho de línea (nm)",
+        "Separación inicial (nm)",
+        "Crecimiento por borde (nm)"
+      ],
+      "result": "Separación restante (nm)",
+      "detail": "Paso (nm)",
+      "formula": "El paso es la suma del ancho y la separación inicial. Si las dos líneas se ensanchan por igual, reste de la separación inicial el doble del crecimiento por borde.",
+      "scope": "Se supone que el paso es constante y los bordes son rectos. Compruebe el perfil real a distintas alturas para detectar contactos.",
+      "invalid": "Use un ancho y una separación positivos. El crecimiento puede ser cero. Introduzca hasta cuatro decimales.",
+      "caution": "Los bordes se tocan en el modelo. Pruebe una separación inicial mayor o un crecimiento menor."
+    },
+    "micro": {
+      "title": "Calculadora de paso de píxel proyectado",
+      "jump": "Calcular el paso de píxel",
+      "fields": [
+        "Ancho del campo proyectado (mm)",
+        "Columnas de píxeles activas",
+        "Columnas que ocupa el detalle"
+      ],
+      "result": "Paso de píxel proyectado (µm)",
+      "detail": "Ancho nominal del detalle (µm)",
+      "formula": "Multiplique el ancho en milímetros por 1.000 y divida entre las columnas activas. Multiplique este paso por las columnas que ocupa el detalle para obtener su ancho nominal.",
+      "scope": "Se supone un muestreo uniforme en un eje. La óptica, el enfoque, la dosis y la respuesta del material condicionan el resultado. Compruébelo en una muestra.",
+      "invalid": "Introduzca un ancho positivo con hasta cuatro decimales y cantidades enteras positivas de columnas. El detalle debe caber en el campo.",
+      "caution": ""
+    },
+    "hybrid": {
+      "title": "Cálculo de sobrematerial para mecanizado",
+      "jump": "Comprobar sobrematerial",
+      "fields": [
+        "Altura mínima medida (mm)",
+        "Altura final de la cara (mm)",
+        "Sobrematerial necesario (mm)"
+      ],
+      "result": "Margen de sobrematerial (mm)",
+      "detail": "Material sobre la cara final (mm)",
+      "formula": "Mida desde la misma referencia. Reste a la altura mínima medida la altura final y después el sobrematerial que requiere el mecanizado.",
+      "scope": "Solo se comprueban los puntos medidos de una cara. Considere la incertidumbre, la sujeción y las depresiones sin medir antes de cortar.",
+      "invalid": "Use alturas positivas y un sobrematerial igual o superior a cero. Introduzca hasta cuatro decimales.",
+      "caution": "Falta material en el punto más bajo. Revise la pieza y la sujeción antes de mecanizar."
+    }
+  },
+  "calc": {
+    "title": "Calculadora de producción",
+    "intro": "Estima cuántas piezas pasan la inspección en un turno. Los valores iniciales son ficticios. El cálculo se realiza en tu navegador.",
+    "shift": "Tiempo disponible por turno (min)",
+    "changes": "Cambios de serie por turno",
+    "setup": "Minutos por cambio",
+    "cycle": "Segundos por pieza en el cuello de botella",
+    "yield": "Piezas conformes a la primera (%)",
+    "reset": "Restablecer el ejemplo",
+    "result": "Piezas conformes estimadas por turno",
+    "time": "Tiempo de producción (min)",
+    "starts": "Ciclos completos",
+    "gain": "Piezas conformes adicionales con un cambio menos",
+    "formula": "Resta el tiempo de cambio a los minutos disponibles. Convierte el resto a segundos y divide por el tiempo de ciclo. Cuenta los ciclos completos, aplica el porcentaje de piezas conformes a la primera y redondea hacia abajo.",
+    "scope": "Se supone una pieza por ciclo y un cuello de botella estable. Descuenta las pausas y otras paradas del tiempo disponible. Si varía el ciclo, calcula cada lote por separado y cuenta cada cambio una sola vez.",
+    "invalid": "Usa tiempos de turno y ciclo positivos, un número entero de cambios igual o superior a cero, tiempos de cambio no negativos y un porcentaje entre 0 y 100.",
+    "full": "Los cambios ocupan todo el turno. Reduce su duración o su número para disponer de tiempo de producción.",
+    "workbookNote": "Compare hasta diez lotes con distintos tiempos de ciclo, tiempos de preparación y porcentajes de piezas conformes.",
+    "workbook": "Descargar el planificador de turnos (XLSX, en inglés)",
+    "jump": "Probar la calculadora",
+    "js": "Activa JavaScript para modificar el ejemplo o usa la fórmula siguiente."
+  },
+  "nano": {
+    "title": "Nanolitografía de precisión",
+    "meta": "I+D en nanolitografía de precisión y metrología",
+    "summary": "Define el detalle más pequeño que importa y cómo comprobarlo después del procesado.",
+    "description": "Planifica con Old World Labs un estudio de viabilidad de nanolitografía. Define dimensiones críticas, separación entre líneas, materiales y método de verificación.",
+    "lead": "¿Seguirán separadas dos líneas después del procesado? Un estudio de nanolitografía de precisión parte del espacio libre que necesita la pieza, el material que lo rodea y el método para medir ambos bordes.",
+    "alt": "Crestas paralelas, barras aisladas y una marca de alineación de cobre en un patrón de prueba.",
+    "question": "¿Qué dimensión determina el diseño?",
+    "explanation": "La nanolitografía crea patrones con detalles a escala nanométrica. En una rejilla, el ancho de línea corresponde a una cresta. El paso es la distancia entre puntos equivalentes de dos crestas contiguas. Aunque el paso sea constante, una línea más ancha puede cerrar el hueco.",
+    "example": "En una rejilla óptica, indica el hueco mínimo y a qué altura debe medirse. Una pared inclinada puede ocultar en la vista superior una unión de material en la base.",
+    "legend": [
+      "Ancho de línea",
+      "Espacio libre",
+      "Paso"
+    ],
+    "steps": [
+      [
+        "Especificar el detalle final",
+        "Identifica el sustrato, el material del patrón y la etapa en la que se aplica la tolerancia. Una abertura en la resina fotosensible y el detalle transferido pueden tener dimensiones distintas."
+      ],
+      [
+        "Diseñar una probeta",
+        "Coloca líneas densas junto a líneas aisladas, repítelas en dos orientaciones y añade marcas de posición. Conserva un plano para relacionar cada imagen con su ubicación."
+      ],
+      [
+        "Elegir cómo medir",
+        "Acuerda cómo detectar bordes, dónde tomar medidas y qué incertidumbre aceptar antes de exponer. Una vista superior calibrada permite comparar anchos. Un perfil o corte transversal muestra las paredes."
+      ]
+    ],
+    "outcome": "Un resultado útil sería un mapa de anchos y huecos con su incertidumbre, incluidas las líneas unidas o ausentes. Serviría para decidir si cambiar el diseño, el material o el método de formación del patrón.",
+    "record": "La patente estadounidense 10,086,566 identifica a Old World Labs como titular original y describe una máquina de estereolitografía con una fuente de luz móvil. Ni el nombre OWL Nano ni la patente fijan un tamaño mínimo de impresión. La escala nanométrica exige un estudio propio.",
+    "method": "El NIST explica cómo evaluar patrones nanométricos a partir de su forma, tamaño y orientación.",
+    "prompts": [
+      "¿Qué detalle o hueco determina el funcionamiento y qué tolerancia tiene?",
+      "¿Qué sustrato, material y etapa final intervienen?",
+      "¿Cómo inspeccionarás el detalle y qué criterio de aceptación usarás?"
+    ]
+  },
+  "micro": {
+    "title": "Microlitografía por proyección",
+    "meta": "Microlitografía y proyección con microespejos digitales",
+    "summary": "Comprueba cómo cambia el patrón dentro del campo y entre exposiciones contiguas.",
+    "description": "Explora la microlitografía por proyección con Old World Labs. Diseña un ensayo de enfoque, dosis de exposición, uniformidad del campo y alineación.",
+    "lead": "Una línea que se reproduce bien en el centro de la imagen proyectada puede estrecharse en una esquina. En microlitografía interesa saber en qué parte del campo se mantiene el detalle necesario.",
+    "alt": "Sistema óptico sobre una placa con líneas y marcas de alineación repetidas.",
+    "question": "¿Hasta dónde se mantiene el patrón?",
+    "explanation": "Un dispositivo digital de microespejos (DMD) dirige la luz para formar un patrón programable. En fotolitografía plana, la exposición modifica una capa fotosensible sobre un sustrato. En microestereolitografía por proyección, las exposiciones sucesivas curan capas de resina para crear una pieza 3D.",
+    "example": "Imagina un microcanal que cruza dos campos de exposición. Reproduce la misma abertura en el centro y en las esquinas. Después extiende el canal a través del límite e inspecciona la unión en busca de escalones u obstrucciones.",
+    "legend": [
+      "Centro del campo",
+      "Marcas en las esquinas",
+      "Límite entre campos"
+    ],
+    "steps": [
+      [
+        "Fijar una referencia",
+        "Usa el mismo material y espesor en todo el ensayo. Registra la escala de proyección y el plano de enfoque. Distribuye pares de líneas y aberturas idénticos por el campo."
+      ],
+      [
+        "Variar el enfoque y la dosis",
+        "Prueba una matriz de posiciones de enfoque y dosis. Tras el revelado o la limpieza, comprueba en cada punto que los huecos sigan abiertos y las paredes intactas."
+      ],
+      [
+        "Medir la alineación",
+        "Sitúa marcas comunes en campos contiguos. Mide el desplazamiento en ambos ejes y compara la unión con un detalle continuo dentro de un solo campo."
+      ]
+    ],
+    "outcome": "Busca ajustes que cumplan los criterios en todas las posiciones necesarias. Si solo falla el borde, compara la reducción del campo con una corrección óptica antes de ampliar el patrón.",
+    "record": "El programa de SPIE de 2018 para Novel Patterning Technologies incluye una contribución invitada sobre litografía 3D por microespejos para producción en serie. El registro documenta el tema de investigación. La resolución y el ritmo de producción de una pieza nueva siguen por verificar.",
+    "method": "El Laboratorio Nacional Lawrence Livermore describe cómo proyectar patrones de luz para formar las capas sucesivas de una pequeña estructura reticular 3D.",
+    "prompts": [
+      "¿Buscas un patrón en resina fotosensible, un molde o una pieza 3D terminada?",
+      "¿Qué aberturas, paredes y uniones de campo hay que inspeccionar?",
+      "¿Qué material, área de exposición y tolerancia de alineación necesitas?"
+    ]
+  },
+  "automation": {
+    "title": "Fabricación de alta cadencia",
+    "meta": "Automatización de alta cadencia para series variadas",
+    "summary": "Estima piezas conformes por turno y localiza las pérdidas de tiempo en los cambios de serie.",
+    "description": "Planifica la automatización de series variadas. Estima la producción por turno con el tiempo de ciclo, los cambios y el porcentaje de piezas conformes a la primera.",
+    "lead": "En una línea con muchas variantes, hasta un robot rápido puede pasar gran parte del turno esperando un útil, un programa o la aprobación de la primera pieza. Empieza por las piezas aceptadas que debe entregar la célula completa.",
+    "alt": "Pinza robótica que traslada una pieza cilíndrica entre útiles de posicionamiento en un transportador.",
+    "question": "¿Dónde se pierde tiempo en un lote?",
+    "explanation": "En la fabricación de alta variedad pasan modelos distintos por la misma línea. La cadencia efectiva mide lo que entrega esa línea por unidad de tiempo. Conviene seguir el proceso desde la entrada del material hasta la inspección, incluidas las esperas entre trabajos.",
+    "example": "Dos variantes podrían compartir pinza y requerir programas de inspección distintos. Mide desde la última pieza aceptada de un lote hasta la primera del siguiente. Introduce solo los minutos de parada y descuenta el ciclo normal de esa primera pieza.",
+    "legend": [],
+    "steps": [
+      [
+        "Reconstruir un turno típico",
+        "Anota las familias de piezas, el tamaño de los lotes y el orden real. Mide por separado la manipulación, el proceso, la inspección y las colas para tener en cuenta el trabajo en paralelo."
+      ],
+      [
+        "Comparar los cambios",
+        "Prueba una variante conocida, cambia a otra y vuelve a la primera. Registra el cambio de útiles, la selección de programas, la calibración y los controles iniciales en ambos sentidos."
+      ],
+      [
+        "Ensayar la recuperación",
+        "Incluye en la propuesta una pieza rechazada y un componente ausente. Define cómo parar, identificar la unidad afectada, reanudar el proceso y verificar la siguiente pieza conforme."
+      ]
+    ],
+    "outcome": "Compara piezas aceptadas por turno, minutos de cambio y rechazos por variante. Un cambio de útil más corto puede ahorrar más tiempo que acelerar la recogida. Repite el cálculo con la mezcla de piezas prevista antes de dimensionar la célula.",
+    "record": "Old World Labs presentó trabajos sobre agentes de software y robótica en CES 2025. Una célula de producción requeriría sus propias pruebas de tiempos, calidad y recuperación.",
+    "method": "El NIST estudia cómo se adaptan los sistemas robóticos a tareas y útiles nuevos en series cortas y variadas.",
+    "prompts": [
+      "¿Qué familias de piezas, tamaños de lote y objetivos por turno importan?",
+      "¿Dónde espera la línea y qué cambia entre lotes?",
+      "¿Qué define una pieza conforme y cómo gestionas los rechazos?"
+    ]
+  },
+  "hybrid": {
+    "title": "Fabricación híbrida",
+    "meta": "I+D en fabricación híbrida, aditiva y mecanizado CNC",
+    "summary": "Planifica la transición entre impresión, mecanizado, inspección y montaje.",
+    "description": "Explora la fabricación híbrida aditiva y sustractiva. Planifica sobrematerial, referencias, acceso de herramientas e inspección de una pieza de precisión.",
+    "lead": "Una carcasa impresa puede necesitar un conducto interno y una cara de sellado plana. La fabricación híbrida asigna un proceso a cada detalle y mantiene la alineación al pasar de una operación a otra.",
+    "alt": "Fresa helicoidal sobre una brida mecanizada con capas de material visibles bajo el borde.",
+    "question": "¿Qué debe conservarse entre operaciones?",
+    "explanation": "Un proceso híbrido combina métodos sobre la misma pieza, por ejemplo fabricación aditiva y mecanizado CNC. Una línea de alta variedad admite diseños distintos. Una célula puede hacer ambas cosas. El primer reto aquí es volver a posicionar la misma pieza.",
+    "example": "Para un colector, deja sobrematerial sobre la cara de sellado y mantén accesible el puerto. Apoya la pieza sobre una superficie de referencia estable. Comprueba la posición del conducto respecto a esa referencia antes de cortar.",
+    "legend": [
+      "Sobrematerial",
+      "Cara acabada",
+      "Referencia de apoyo"
+    ],
+    "steps": [
+      [
+        "Asignar cada detalle",
+        "Marca las superficies que pueden quedar impresas y las que exigen acabado. Comprueba el acceso de la herramienta, el espacio para las mordazas y el riesgo de cerrar un conducto interno."
+      ],
+      [
+        "Conservar una referencia",
+        "Elige los puntos de apoyo del útil. Ten en cuenta la variación prevista de la impresión para fijar el sobrematerial. Mide el material real disponible antes de mecanizar."
+      ],
+      [
+        "Inspeccionar entre operaciones",
+        "Mide después de imprimir, volver a sujetar y acabar. Usa las mismas referencias para distinguir una deformación de impresión de un desplazamiento al montar."
+      ]
+    ],
+    "outcome": "El ensayo propuesto debería dejar una secuencia de operaciones, un croquis de sujeción y un registro de inspección por etapa. Si se desplaza la referencia o la herramienta no llega a una cara, revisa la secuencia antes de automatizar los traslados.",
+    "record": "En 2018, el Departamento de Asuntos de Veteranos de EE. UU. describió una propuesta de prototipo con microcanales junto a Old World Labs. El caso ilustra la dificultad de la geometría interna. La secuencia híbrida de esta guía es una propuesta independiente.",
+    "method": "El Laboratorio Nacional de Oak Ridge analiza la planificación y el acceso de las herramientas al combinar fabricación aditiva y sustractiva.",
+    "prompts": [
+      "¿Qué detalles internos y externos deben quedar alineados?",
+      "¿Qué material y secuencia de procesos tienes en mente?",
+      "¿Qué superficies pueden posicionar la pieza y cómo verificarás el resultado?"
+    ]
+  }
+}

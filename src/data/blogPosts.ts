@@ -4,7 +4,7 @@ export const references = [
   "https://www.proceedings.com/content/046/046756webtoc.pdf",
   "https://eurekamag.com/research/105/018/105018197.php",
   "https://patents.justia.com/assignee/old-world-labs",
-  "https://patents.justia.com/patent/10086566",
+  "https://patents.google.com/patent/US10086566B2/en",
   "https://www.research.va.gov/currents/0818-Researchers-strive-to-make-3D-printed-artificial-lung-to-help-Vets-with-respiratory-disease.cfm",
   "https://www.youtube.com/watch?v=ZhVvgT2jy4c",
   "https://3dprintingindustry.com/news/owl-unveils-new-nanoscopic-3d-printers-at-ces-39384/",

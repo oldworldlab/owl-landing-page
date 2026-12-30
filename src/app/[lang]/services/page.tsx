@@ -1,5 +1,9 @@
+import { ArrowDown } from "lucide-react";
 import { getDictionary } from "../dictionaries";
 import { JsonLd } from "@/components/seo/json-ld";
+import { topics, topicPath } from "@/data/research";
+import { getResearch } from "@/lib/research";
+import { TopicIndex } from "@/components/sections/research/topic-index";
 import { ServicesOverview } from "@/components/sections/services/services-overview";
 import { ContactTeaser } from "@/components/sections/contact/contact-teaser";
 import { absoluteUrl, siteConfig } from "@/config/site";
@@ -9,9 +13,13 @@ export const generateMetadata = pageMetadata("services");
 
 export default async function ServicesPage({ params }: PageProps) {
   const { lang } = await params;
-  const dict = await getDictionary(lang);
+  const [dict, copy] = await Promise.all([
+    getDictionary(lang),
+    getResearch(lang),
+  ]);
   const provider = {
     "@type": "Organization",
+    "@id": absoluteUrl("/#organization"),
     name: siteConfig.name,
     url: siteConfig.url,
     email: siteConfig.email,
@@ -28,6 +36,11 @@ export default async function ServicesPage({ params }: PageProps) {
           itemListElement: [
             ...dict.services.items,
             dict.services.simulation,
+            ...topics.map((topic) => ({
+              title: copy[topic.key].title,
+              description: copy[topic.key].summary,
+              url: absoluteUrl(`/${lang}${topicPath(topic)}`),
+            })),
           ].map((item, i) => ({
             "@type": "ListItem",
             position: i + 1,
@@ -35,6 +48,7 @@ export default async function ServicesPage({ params }: PageProps) {
               "@type": "Service",
               name: item.title,
               description: item.description,
+              url: "url" in item ? item.url : undefined,
               provider,
             },
           })),
@@ -47,8 +61,12 @@ export default async function ServicesPage({ params }: PageProps) {
           <span className="hot">.</span>
         </h1>
         <p>{dict.services.intro}</p>
+        <a href="#rd" className="text-action rd-jump">
+          {copy.topicsTitle} <ArrowDown aria-hidden />
+        </a>
       </header>
       <ServicesOverview lang={lang} dictionary={dict} />
+      <TopicIndex lang={lang} />
       <ContactTeaser lang={lang} contact={dict.contact} />
     </>
   );

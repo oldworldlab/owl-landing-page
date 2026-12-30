@@ -12,8 +12,9 @@ export function CopyButton({
 }) {
   const [status, setStatus] = useState<"idle" | "done" | "manual">("idle");
   const manual = useRef<HTMLInputElement>(null);
+  const multiline = useRef<HTMLTextAreaElement>(null);
   useEffect(() => {
-    if (status === "manual") manual.current?.select();
+    if (status === "manual") (multiline.current ?? manual.current)?.select();
     if (status !== "done") return;
     const timer = setTimeout(() => setStatus("idle"), 2200);
     return () => clearTimeout(timer);
@@ -48,12 +49,22 @@ export function CopyButton({
       {status === "manual" && (
         <label>
           {nav.copyFail}
-          <input
-            ref={manual}
-            readOnly
-            value={text}
-            onFocus={(event) => event.target.select()}
-          />
+          {text.includes("\n") ? (
+            <textarea
+              ref={multiline}
+              readOnly
+              rows={8}
+              value={text}
+              onFocus={(event) => event.target.select()}
+            />
+          ) : (
+            <input
+              ref={manual}
+              readOnly
+              value={text}
+              onFocus={(event) => event.target.select()}
+            />
+          )}
         </label>
       )}
     </div>

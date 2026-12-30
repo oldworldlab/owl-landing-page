@@ -1,0 +1,234 @@
+{
+  "topicsTitle": "Forschung für die Fertigung",
+  "topicsIntro": "Wählen Sie die passende Fragestellung. Jeder Leitfaden schlägt einen ersten Versuch vor und erläutert, was Sie messen und unserem Team mitteilen können.",
+  "breadcrumb": "Navigationspfad",
+  "study": "Versuchsvorschlag",
+  "evidence": "Forschungshintergrund",
+  "record": "Old World Labs",
+  "method": "Unabhängige Forschung",
+  "note": "Laborbericht",
+  "brief": "Projekt besprechen",
+  "briefIntro": "Beginnen Sie mit einer nicht vertraulichen Beschreibung. Nutzen Sie die Fragen für Ihre E-Mail an Old World Labs und lassen Sie ungeklärte Punkte offen.",
+  "draft": "E-Mail vorbereiten",
+  "related": "Verwandte Themen",
+  "print": "Leitfaden drucken",
+  "diagram": "Schematische Darstellung",
+  "geometry": {
+    "intro": "Die Beispielmaße sind frei gewählt. Vergleichen Sie Varianten mit eigenen Werten. Die Berechnung erfolgt im Browser.",
+    "nano": {
+      "title": "Linien und Abstände berechnen",
+      "jump": "Abstand prüfen",
+      "fields": [
+        "Linienbreite (nm)",
+        "Anfangsabstand (nm)",
+        "Zuwachs je Kante (nm)"
+      ],
+      "result": "Verbleibender Abstand (nm)",
+      "detail": "Periode (nm)",
+      "formula": "Die Periode ist die Summe aus Linienbreite und Anfangsabstand. Wachsen beide Linien gleichmäßig, verringert sich der Abstand um den doppelten Zuwachs je Kante.",
+      "scope": "Das Modell setzt eine konstante Periode und gerade Kanten voraus. Prüfen Sie das reale Profil in mehreren Höhen auf Berührungen.",
+      "invalid": "Breite und Abstand müssen positiv sein. Der Zuwachs darf null sein. Geben Sie höchstens vier Nachkommastellen ein.",
+      "caution": "Im Modell berühren sich die Kanten. Prüfen Sie einen größeren Abstand oder einen geringeren Zuwachs."
+    },
+    "micro": {
+      "title": "Projizierten Pixelabstand berechnen",
+      "jump": "Pixelabstand berechnen",
+      "fields": [
+        "Projizierte Feldbreite (mm)",
+        "Aktive Pixelspalten",
+        "Spalten über die Strukturbreite"
+      ],
+      "result": "Projizierter Pixelabstand (µm)",
+      "detail": "Nominelle Strukturbreite (µm)",
+      "formula": "Multiplizieren Sie die Feldbreite in Millimetern mit 1.000 und teilen Sie durch die Zahl der aktiven Spalten. Das Ergebnis mal Spaltenzahl der Struktur ergibt deren nominelle Breite.",
+      "scope": "Das Raster wird entlang einer Achse als gleichmäßig angenommen. Optik, Fokus, Dosis und Material bestimmen, welche Strukturen erhalten bleiben. Prüfen Sie dies an einer Probe.",
+      "invalid": "Verwenden Sie eine positive Breite mit bis zu vier Nachkommastellen und positive ganze Spaltenzahlen. Die Struktur muss ins Feld passen.",
+      "caution": ""
+    },
+    "hybrid": {
+      "title": "Bearbeitungszugabe prüfen",
+      "jump": "Aufmaß prüfen",
+      "fields": [
+        "Niedrigste gemessene Höhe (mm)",
+        "Sollhöhe der fertigen Fläche (mm)",
+        "Erforderliches Aufmaß (mm)"
+      ],
+      "result": "Reserve nach Abzug des Aufmaßes (mm)",
+      "detail": "Material über der Sollfläche (mm)",
+      "formula": "Messen Sie von derselben Bezugsfläche aus. Ziehen Sie von der niedrigsten gemessenen Höhe zuerst die Sollhöhe und dann das erforderliche Aufmaß ab.",
+      "scope": "Die Rechnung gilt für die Messpunkte einer Fläche. Berücksichtigen Sie Messunsicherheit, Einspannung und mögliche weitere Tiefpunkte vor der Bearbeitung.",
+      "invalid": "Geben Sie positive Höhen und ein Aufmaß ab null ein. Bis zu vier Nachkommastellen sind möglich.",
+      "caution": "Am tiefsten Messpunkt fehlt Material. Prüfen Sie Aufbau und Einspannung vor der Bearbeitung."
+    }
+  },
+  "calc": {
+    "title": "Durchsatzrechner",
+    "intro": "Schätzen Sie, wie viele Teile pro Schicht die Prüfung bestehen. Die Startwerte sind frei gewählte Beispiele. Die Berechnung erfolgt im Browser.",
+    "shift": "Verfügbare Schichtzeit (min)",
+    "changes": "Umrüstungen pro Schicht",
+    "setup": "Minuten pro Umrüstung",
+    "cycle": "Sekunden pro Teil am Engpass",
+    "yield": "Gutanteil im ersten Durchlauf (%)",
+    "reset": "Beispiel zurücksetzen",
+    "result": "Geschätzte Gutteile pro Schicht",
+    "time": "Laufzeit (min)",
+    "starts": "Vollständige Zyklen",
+    "gain": "Zusätzliche Gutteile bei einer Umrüstung weniger",
+    "formula": "Ziehen Sie die Rüstzeit von den verfügbaren Minuten ab. Rechnen Sie die Restzeit in Sekunden um und teilen Sie sie durch die Zykluszeit. Multiplizieren Sie die vollständigen Zyklen mit dem Gutanteil im ersten Durchlauf und runden Sie ab.",
+    "scope": "Das Modell setzt ein Teil pro Zyklus und einen gleichbleibenden Engpass voraus. Ziehen Sie Pausen und andere Stillstände vorher ab. Bei unterschiedlichen Zykluszeiten rechnen Sie je Los und zählen jede Umrüstung nur einmal.",
+    "invalid": "Schicht- und Zykluszeit müssen positiv sein. Geben Sie für die Umrüstungen eine ganze Zahl ab null, für die Rüstzeit mindestens null und für den Gutanteil 0 bis 100 % ein.",
+    "full": "Die Umrüstungen beanspruchen die gesamte Schicht. Verkürzen Sie die Rüstzeit oder reduzieren Sie die Anzahl der Wechsel.",
+    "workbookNote": "Vergleichen Sie bis zu zehn Lose mit unterschiedlichen Taktzeiten, Rüstzeiten und Gutteilquoten.",
+    "workbook": "Schichtplaner herunterladen (XLSX, Englisch)",
+    "jump": "Durchsatz berechnen",
+    "js": "Aktivieren Sie JavaScript, um die Werte zu ändern, oder nutzen Sie die folgende Rechenregel."
+  },
+  "nano": {
+    "title": "Präzise Nanolithografie",
+    "meta": "Nanolithografie und Messung kritischer Strukturen",
+    "summary": "Legen Sie das kleinste funktionale Detail fest und prüfen Sie es nach der Bearbeitung.",
+    "description": "Planen Sie mit Old World Labs eine Machbarkeitsstudie zur Nanolithografie. Definieren Sie kritische Maße, Abstände, Material und Prüfung der fertigen Struktur.",
+    "lead": "Bleiben zwei Linien nach dem Prozess getrennt? Eine Studie zur Präzisionslithografie im Nanometerbereich beginnt mit dem funktional nötigen Spalt, dem umgebenden Material und der Messung beider Kanten.",
+    "alt": "Parallele Stege, einzelne Balken und eine kupferfarbene Justiermarke auf einem Testmuster.",
+    "question": "Welches Maß bestimmt die Funktion?",
+    "explanation": "Nanolithografie erzeugt Strukturen im Nanometerbereich. Bei einem Gitter beschreibt die Linienbreite einen einzelnen Steg. Die Periode ist der Abstand zwischen gleichartigen Punkten benachbarter Stege. Eine größere Linienbreite kann den Spalt bei gleicher Periode schließen.",
+    "example": "Geben Sie für ein optisches Gitter den kleinsten freien Spalt und die Messhöhe an. Bei schrägen Seitenwänden kann eine Brücke am Grund in der Draufsicht verborgen bleiben.",
+    "legend": [
+      "Linienbreite",
+      "Freier Spalt",
+      "Periode"
+    ],
+    "steps": [
+      [
+        "Endmaß festlegen",
+        "Benennen Sie Substrat, Strukturmaterial und die Prozessstufe, für die die Toleranz gilt. Eine Öffnung im Fotolack kann nach der Übertragung andere Maße haben."
+      ],
+      [
+        "Testmuster entwerfen",
+        "Platzieren Sie dichte Linien neben einzelnen Linien, wiederholen Sie die Muster in zwei Richtungen und ergänzen Sie Positionsmarken. Ein Lageplan ordnet jedes Bild einer Struktur zu."
+      ],
+      [
+        "Messverfahren wählen",
+        "Vereinbaren Sie vor der Belichtung Kantenerkennung, Messstellen und Messunsicherheit. Eine kalibrierte Draufsicht zeigt Breitenunterschiede. Ein Profil oder Querschliff gibt Aufschluss über die Flanken."
+      ]
+    ],
+    "outcome": "Eine Karte der Breiten und Spalte mit Messunsicherheit sollte auch verbundene oder fehlende Linien zeigen. Anhand dieser Daten ließe sich entscheiden, ob Layout, Material oder Strukturierungsverfahren geändert werden müssen.",
+    "record": "Das US-Patent 10,086,566 nennt Old World Labs als ursprünglichen Inhaber und beschreibt eine Stereolithografieanlage mit beweglicher Lichtquelle. Weder die Bezeichnung OWL Nano noch das Patent belegen eine minimale druckbare Strukturgröße. Dafür ist eine eigene Machbarkeitsprüfung erforderlich.",
+    "method": "Das NIST erläutert, wie Form, Größe und Ausrichtung zur Bewertung von Nanostrukturen beitragen.",
+    "prompts": [
+      "Welche Struktur oder welcher Spalt ist funktionskritisch und welche Toleranz gilt?",
+      "Um welches Substrat, welches Material und welchen letzten Prozessschritt geht es?",
+      "Wie prüfen Sie die Struktur und nach welchem Kriterium geben Sie sie frei?"
+    ]
+  },
+  "micro": {
+    "title": "Mikrolithografie mit Projektion",
+    "meta": "Mikrolithografie mit digitalen Mikrospiegeln",
+    "summary": "Prüfen Sie die Abbildung im gesamten Feld und am Übergang zwischen zwei Belichtungen.",
+    "description": "Untersuchen Sie mit Old World Labs die Mikrolithografie mit digitalen Mikrospiegeln. Planen Sie Versuche zu Fokus, Dosis, Feldhomogenität und Ausrichtung.",
+    "lead": "Eine Linie kann in der Mitte des projizierten Bildes gut abgebildet sein und in der Ecke schmaler werden. Entscheidend für die Mikrolithografie ist, in welchem Feldbereich die erforderliche Struktur erhalten bleibt.",
+    "alt": "Projektionsoptik über einer Platte mit wiederholten Linienmustern und Justiermarken.",
+    "question": "Wo bleibt die Abbildung maßhaltig?",
+    "explanation": "Ein digitales Mikrospiegelarray (DMD) lenkt Licht und erzeugt ein programmierbares Muster. Bei der planaren Fotolithografie verändert die Belichtung einen Fotolack auf dem Substrat. Bei der Projektionsmikrostereolithografie härten aufeinanderfolgende Belichtungen Harzschichten zu einem 3D-Bauteil aus.",
+    "example": "Betrachten Sie einen Mikrokanal, der zwei Belichtungsfelder verbindet. Bilden Sie dieselbe Öffnung in der Mitte und in den Ecken ab. Führen Sie den Kanal dann über die Feldgrenze und prüfen Sie den Übergang auf Versatz oder Verschluss.",
+    "legend": [
+      "Feldmitte",
+      "Eckmarken",
+      "Feldgrenze"
+    ],
+    "steps": [
+      [
+        "Referenz festlegen",
+        "Verwenden Sie durchgehend dasselbe Material und dieselbe Schichtdicke. Halten Sie Abbildungsmaßstab und Fokuslage fest und verteilen Sie gleiche Linienpaare und Öffnungen im Feld."
+      ],
+      [
+        "Fokus und Dosis variieren",
+        "Kombinieren Sie mehrere Fokuslagen und Belichtungsdosen. Prüfen Sie nach Entwicklung oder Reinigung an denselben Stellen, ob Spalte offen und Wände intakt sind."
+      ],
+      [
+        "Versatz messen",
+        "Setzen Sie passende Marken in benachbarten Feldern. Messen Sie den Versatz in beiden Achsen und vergleichen Sie den Übergang mit einer durchgehenden Struktur innerhalb eines Feldes."
+      ]
+    ],
+    "outcome": "Suchen Sie Einstellungen, die an allen relevanten Messstellen bestehen. Bei Abweichungen in den Ecken lohnt sich ein Vergleich zwischen kleinerem Feld und optischer Korrektur, bevor Sie das Muster vergrößern.",
+    "record": "Das SPIE-Programm 2018 für Novel Patterning Technologies führt einen eingeladenen Beitrag zur 3D-Mikrospiegellithografie für die Serienfertigung auf. Der Eintrag dokumentiert das Forschungsthema. Auflösung und Produktionsrate sind für ein neues Bauteil gesondert zu prüfen.",
+    "method": "Das Lawrence Livermore National Laboratory beschreibt, wie projizierte Lichtmuster die Schichten einer kleinen 3D-Gitterstruktur bilden.",
+    "prompts": [
+      "Geht es um eine Lackstruktur, eine Form oder ein fertiges 3D-Bauteil?",
+      "Welche Öffnungen, Wände und Feldgrenzen sind zu prüfen?",
+      "Welches Material, welche Fläche und welche Ausrichtungstoleranz sind vorgesehen?"
+    ]
+  },
+  "automation": {
+    "title": "Fertigung mit hohem Durchsatz",
+    "meta": "Automatisierung für variantenreiche Fertigung",
+    "summary": "Schätzen Sie die Gutteile pro Schicht und ermitteln Sie Zeitverluste beim Umrüsten.",
+    "description": "Planen Sie die Automatisierung einer variantenreichen Fertigung mit hohem Durchsatz. Berechnen Sie die Schichtleistung aus Zykluszeit, Umrüstungen und Gutanteil.",
+    "lead": "Bei vielen Varianten kann selbst ein schneller Roboter lange auf eine Vorrichtung, ein Programm oder die Erstteilfreigabe warten. Beginnen Sie mit der Zahl der Gutteile, die die gesamte Zelle liefern muss.",
+    "alt": "Robotergreifer beim Umsetzen eines zylindrischen Werkstücks zwischen Aufnahmen auf einem Förderband.",
+    "question": "Wo verliert ein Los Zeit?",
+    "explanation": "Bei variantenreicher Fertigung laufen unterschiedliche Teile über dieselbe Linie. Der Durchsatz erfasst ihre Ausbringung pro Zeiteinheit. Verfolgen Sie den Weg vom Materialeingang bis zur Prüfung und erfassen Sie Wartezeiten zwischen Aufträgen.",
+    "example": "Zwei Varianten nutzen etwa denselben Greifer und unterschiedliche Prüfprogramme. Messen Sie die Zeit vom letzten Gutteil eines Loses bis zum ersten Gutteil des nächsten. Tragen Sie im Rechner nur Stillstandszeiten ein und ziehen Sie den normalen Zyklus dieses ersten Teils ab.",
+    "legend": [],
+    "steps": [
+      [
+        "Eine typische Schicht abbilden",
+        "Erfassen Sie Teilefamilien, Losgrößen und die tatsächliche Reihenfolge. Trennen Sie Handhabung, Bearbeitung, Prüfung und Wartezeit, damit parallele Vorgänge korrekt eingehen."
+      ],
+      [
+        "Umrüstungen vergleichen",
+        "Starten Sie mit einer bekannten Variante, wechseln Sie und kehren Sie zur ersten zurück. Erfassen Sie in beiden Richtungen Vorrichtungswechsel, Programmwahl, Kalibrierung und Erstteilprüfung."
+      ],
+      [
+        "Wiederanlauf erproben",
+        "Planen Sie ein Ausschussteil und ein fehlendes Bauteil ein. Legen Sie fest, wie die Zelle stoppt, das betroffene Teil kennzeichnet, weiterarbeitet und das nächste Gutteil prüft."
+      ]
+    ],
+    "outcome": "Vergleichen Sie Gutteile pro Schicht, Rüstverluste und Ausschuss je Variante. Ein schnellerer Vorrichtungswechsel kann mehr Zeit sparen als ein schnellerer Greifvorgang. Prüfen Sie den geplanten Produktmix vor der Auslegung einer neuen Zelle.",
+    "record": "Old World Labs stellte auf der CES 2025 Arbeiten zu Softwareagenten und Robotersystemen vor. Eine Produktionszelle erfordert eigene Versuche zu Takt, Qualität und Wiederanlauf.",
+    "method": "Das NIST untersucht, wie sich Roboter bei kleinen Losen und vielen Varianten an neue Aufgaben und Vorrichtungen anpassen.",
+    "prompts": [
+      "Welche Teilefamilien, Losgrößen und Schichtziele sind maßgeblich?",
+      "Wo wartet die Linie und was ändert sich von Los zu Los?",
+      "Wann ist ein Teil gut und wie behandeln Sie Ausschuss?"
+    ]
+  },
+  "hybrid": {
+    "title": "Hybride Fertigung",
+    "meta": "Hybride Fertigung mit 3D-Druck und CNC-Bearbeitung",
+    "summary": "Planen Sie die Übergänge zwischen Druck, Zerspanung, Prüfung und Montage.",
+    "description": "Planen Sie additive und subtraktive Fertigung mit Old World Labs. Prüfen Sie Aufmaß, Aufspannbezüge, Werkzeugzugang und Messfolge für Präzisionsteile.",
+    "lead": "Ein gedrucktes Gehäuse braucht womöglich einen Innenkanal und eine ebene Dichtfläche. Hybride Fertigung ordnet jeder Struktur ein Verfahren zu und erhält die Ausrichtung über mehrere Arbeitsgänge hinweg.",
+    "alt": "Schaftfräser über einem bearbeiteten Flansch mit sichtbaren Auftragsschichten unter der Kante.",
+    "question": "Was muss beim Umspannen erhalten bleiben?",
+    "explanation": "Ein hybrider Prozess kombiniert Verfahren am selben Teil, etwa additive Fertigung mit anschließender CNC-Bearbeitung. Eine variantenreiche Linie verarbeitet unterschiedliche Entwürfe. Eine Zelle kann beides leisten. Hier geht es zuerst darum, dasselbe Teil erneut zu positionieren.",
+    "example": "Lassen Sie am Verteiler ein Aufmaß auf der Dichtfläche und halten Sie den Anschluss zugänglich. Positionieren Sie das Teil über eine stabile Bezugsfläche. Prüfen Sie vor dem Abtrag die Lage des Kanals relativ zu diesem Bezug.",
+    "legend": [
+      "Bearbeitungsaufmaß",
+      "Fertige Fläche",
+      "Auflagebezug"
+    ],
+    "steps": [
+      [
+        "Verfahren zuordnen",
+        "Markieren Sie, welche Flächen roh bleiben dürfen und welche ein Finish benötigen. Prüfen Sie Werkzeugzugang, Platz für Spannmittel und das Risiko, später einen Kanal zu verschließen."
+      ],
+      [
+        "Bezug beibehalten",
+        "Wählen Sie die Auflagepunkte der Vorrichtung. Berücksichtigen Sie beim Aufmaß die erwartete Streuung des Drucks und messen Sie vor dem Fräsen den tatsächlichen Materialüberschuss."
+      ],
+      [
+        "Zwischenstufen prüfen",
+        "Messen Sie nach dem Druck, nach dem Umspannen und nach der Endbearbeitung. Gleiche Bezüge helfen, Verzug von einer Lageänderung beim Aufspannen zu unterscheiden."
+      ]
+    ],
+    "outcome": "Der Versuch sollte einen Arbeitsplan, eine Aufspannskizze und ein Prüfprotokoll je Schritt liefern. Verschiebt sich der Bezug oder bleibt eine Fläche unzugänglich, ändern Sie die Reihenfolge vor der Automatisierung der Übergaben.",
+    "record": "Das US-Ministerium für Veteranenangelegenheiten beschrieb 2018 einen mit Old World Labs geplanten Prototyp mit Mikrokanälen. Das Beispiel zeigt die Herausforderung innerer Geometrien. Die hier beschriebene hybride Bearbeitung ist ein eigener Vorschlag.",
+    "method": "Das Oak Ridge National Laboratory untersucht Werkzeugzugang und Bahnplanung bei kombinierter additiver und subtraktiver Fertigung.",
+    "prompts": [
+      "Welche inneren und äußeren Strukturen müssen zueinander passen?",
+      "Welches Material und welche Prozessfolge erwägen Sie?",
+      "Welche Flächen eignen sich als Bezug und wie prüfen Sie das Ergebnis?"
+    ]
+  }
+}

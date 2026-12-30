@@ -14,7 +14,7 @@ export function pageMetadata(
     const dict = await getDictionary(lang);
     const title = dict.meta[page];
     const description =
-      page === "home" ? dict.hero.description : dict[page].intro;
+      page === "home" ? dict.meta.description : dict[page].intro;
     const route = page === "home" ? "" : `/${page}`;
     const canonical = `/${lang}${route}`;
     const images = [absoluteUrl(siteConfig.openGraphImage)];

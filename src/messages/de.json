@@ -22,7 +22,7 @@
     "eyebrow": "Entwicklung seit 2012",
     "line1": "Präzision in",
     "line2": "der Fertigung",
-    "description": "Wir entwickeln hochauflösende 3D-Drucker, mikrofluidische Prototypen und Robotersysteme für Forschung und Industrie.",
+    "description": "Wir entwickeln 3D-Drucker, Mikrofluidik-Prototypen und Roboter. Wir forschen zu Lithografie und variantenreicher Fertigung.",
     "primary": "Kompetenzen ansehen",
     "secondary": "Zur Forschung",
     "render": "Konzeptdarstellung"
@@ -138,7 +138,8 @@
     ]
   },
   "meta": {
-    "home": "Präzisionsfertigung und kundenspezifische Hardware",
+    "home": "Präzisionslithografie und Fertigungsforschung",
+    "description": "Old World Labs entwickelt Präzisionshardware. Erfahren Sie mehr über Nano- und Mikrolithografie, 3D-Druck und die Automatisierung variantenreicher Fertigung.",
     "services": "Präziser 3D-Druck, Mikrofluidik und Robotik",
     "about": "Über das Unternehmen",
     "blog": "Forschung und Praxisberichte zur Fertigung",

@@ -39,6 +39,7 @@ export default async function AboutPage({ params }: PageProps) {
               "@type": "Person",
               name: siteConfig.founder,
               url: siteConfig.founderUrl,
+              sameAs: [siteConfig.founderX],
             },
             sameAs: siteConfig.sameAs,
           },

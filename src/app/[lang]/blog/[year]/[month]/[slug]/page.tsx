@@ -7,6 +7,7 @@ import { getDictionary } from "@/app/[lang]/dictionaries";
 import { blogPosts, postPath, references } from "@/data/blogPosts";
 import { getPostData, getPostMetadata } from "@/lib/blog";
 import { JsonLd } from "@/components/seo/json-ld";
+import { TopicIndex } from "@/components/sections/research/topic-index";
 import { CopyButton } from "@/components/ui/copy-button";
 import { ContactTeaser } from "@/components/sections/contact/contact-teaser";
 import { absoluteUrl, localizedLanguages, siteConfig } from "@/config/site";
@@ -170,6 +171,7 @@ export default async function Article({ params }: PostProps) {
           </div>
         </div>
       </article>
+      <TopicIndex lang={lang} article={post.id} />
       <ContactTeaser lang={lang} contact={contact} />
     </>
   );

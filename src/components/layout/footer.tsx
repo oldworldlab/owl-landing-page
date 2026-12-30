@@ -36,7 +36,12 @@ export function Footer({
             <a href="https://www.linkedin.com/company/old-world-labs">
               LinkedIn
             </a>
-            <a href="https://x.com/NickLiverman">X</a>
+            <a
+              href={siteConfig.founderX}
+              aria-label={`X (${siteConfig.founder})`}
+            >
+              X
+            </a>
           </div>
           <a href="#page-top">
             {nav.top}

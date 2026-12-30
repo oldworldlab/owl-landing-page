@@ -4,7 +4,8 @@ import "@fontsource-variable/geist";
 import "@fontsource/ibm-plex-mono/500.css";
 import "../globals.css";
 import { ThemeProvider } from "next-themes";
-import { Analytics } from "@vercel/analytics/react";
+import { SiteAnalytics } from "@/components/seo/site-analytics";
+import { publicRoutes } from "@/data/routes";
 import { Header } from "@/components/layout/header";
 import { Footer } from "@/components/layout/footer";
 import { getDictionary } from "./dictionaries";
@@ -48,7 +49,9 @@ export default async function LanguageLayout({
           {children}
           <Footer nav={nav} lang={lang} />
         </ThemeProvider>
-        <Analytics />
+        {process.env.NODE_ENV === "production" && (
+          <SiteAnalytics routes={publicRoutes} />
+        )}
       </body>
     </html>
   );

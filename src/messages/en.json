@@ -22,7 +22,7 @@
     "eyebrow": "Engineering since 2012",
     "line1": "Precision",
     "line2": "manufacturing",
-    "description": "We build high-resolution 3D printers, microfluidic prototypes and robotic systems for research and industry.",
+    "description": "We build 3D printers, microfluidic prototypes and robots. Our R&D spans lithography and high-mix manufacturing.",
     "primary": "Explore capabilities",
     "secondary": "Our research",
     "render": "Concept render"
@@ -138,7 +138,8 @@
     ]
   },
   "meta": {
-    "home": "Precision Manufacturing and Custom Hardware",
+    "home": "Precision Lithography & Manufacturing R&D",
+    "description": "Old World Labs builds precision hardware. Explore nanolithography and microlithography research, 3D printing and high-throughput automation for high-mix production.",
     "services": "Precision 3D Printing, Microfluidics and Robotics",
     "about": "About the Lab",
     "blog": "Manufacturing Research and Field Notes",

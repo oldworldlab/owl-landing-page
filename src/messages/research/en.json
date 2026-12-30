@@ -1,0 +1,234 @@
+{
+  "topicsTitle": "Advanced manufacturing R&D",
+  "topicsIntro": "Choose the problem closest to yours. Each guide outlines a first experiment, what to measure and what to send our engineers.",
+  "breadcrumb": "Breadcrumbs",
+  "study": "Proposed study",
+  "evidence": "Research background",
+  "record": "Old World Labs",
+  "method": "Independent research",
+  "note": "Field note",
+  "brief": "Discuss your project",
+  "briefIntro": "Start with a non-confidential outline. Use these prompts in an email to Old World Labs and leave any unknowns open.",
+  "draft": "Draft an email",
+  "related": "Related research",
+  "print": "Print guide",
+  "diagram": "Schematic · illustrative proportions",
+  "geometry": {
+    "intro": "These fictional dimensions illustrate the calculation. Enter your own values to compare designs. The calculation runs in this browser.",
+    "nano": {
+      "title": "Line and space calculator",
+      "jump": "Check a gap",
+      "fields": [
+        "Linewidth (nm)",
+        "Initial gap (nm)",
+        "Growth per edge (nm)"
+      ],
+      "result": "Remaining gap (nm)",
+      "detail": "Pitch (nm)",
+      "formula": "Pitch is the original linewidth plus the gap. If both lines widen equally on each side, subtract twice the growth per edge from the original gap.",
+      "scope": "The model assumes a constant pitch and straight edges. Check the actual profile at several heights to see if the lines touch.",
+      "invalid": "Enter a positive width and gap and zero or more growth per edge. Use up to four decimal places.",
+      "caution": "The edges meet in this model. Compare a wider initial gap or less growth."
+    },
+    "micro": {
+      "title": "Projected pixel pitch calculator",
+      "jump": "Calculate pixel pitch",
+      "fields": [
+        "Projected field width (mm)",
+        "Active pixel columns",
+        "Columns across the feature"
+      ],
+      "result": "Projected pixel pitch (µm)",
+      "detail": "Nominal feature span (µm)",
+      "formula": "Multiply field width in millimeters by 1,000 and divide by the number of active columns. Multiply that pitch by the feature’s column count for its nominal span.",
+      "scope": "This assumes uniform sampling along one axis. Optics, focus, exposure and material response determine which features survive processing. Verify them on a sample.",
+      "invalid": "Enter a positive width with up to four decimals and positive whole column counts. The feature must fit inside the field.",
+      "caution": ""
+    },
+    "hybrid": {
+      "title": "Machining allowance calculator",
+      "jump": "Check machining stock",
+      "fields": [
+        "Lowest measured height (mm)",
+        "Finished face height (mm)",
+        "Required stock (mm)"
+      ],
+      "result": "Stock margin (mm)",
+      "detail": "Stock above finished face (mm)",
+      "formula": "Measure from one datum. Subtract the finished height from the lowest measured height, then subtract the stock needed for machining.",
+      "scope": "This checks one face at the measured locations. Allow for measurement uncertainty, clamping and unsampled low spots before cutting.",
+      "invalid": "Use positive heights and a nonnegative stock requirement. Enter up to four decimal places.",
+      "caution": "The measured low point leaves less stock than required. Review the build and setup before machining."
+    }
+  },
+  "calc": {
+    "title": "Throughput calculator",
+    "intro": "Estimate how many parts pass inspection in a shift. The starting values are fictional. All calculations stay in this browser.",
+    "shift": "Available shift time (min)",
+    "changes": "Changeovers per shift",
+    "setup": "Minutes per changeover",
+    "cycle": "Seconds per part at the bottleneck",
+    "yield": "First-pass yield (%)",
+    "reset": "Reset example",
+    "result": "Estimated good parts per shift",
+    "time": "Run time (min)",
+    "starts": "Complete cycles",
+    "gain": "Extra good parts with one fewer changeover",
+    "formula": "Subtract changeover time from available minutes. Convert the remainder to seconds and divide by cycle time. Count whole cycles, then apply first-pass yield and round down.",
+    "scope": "Assumes one part per cycle and a steady bottleneck. Exclude breaks and other downtime from available time. For different cycle times, estimate each batch separately and count each changeover once.",
+    "invalid": "Use positive shift and cycle times, a whole number of changeovers, nonnegative setup time and a yield from 0 to 100%.",
+    "full": "Changeovers use the entire shift. Reduce the setup time or the number of changes to make room for production.",
+    "workbookNote": "Compare up to ten batches with different cycle times, setup times and yields.",
+    "workbook": "Download the shift planner (XLSX, English)",
+    "jump": "Try the calculator",
+    "js": "Enable JavaScript to change the example. You can also use the formula below."
+  },
+  "nano": {
+    "title": "Precision nanolithography",
+    "meta": "Precision Nanolithography and Feature Metrology",
+    "summary": "Calculate line spacing and plan how to measure a nanoscale feature after processing.",
+    "description": "Plan a nanolithography feasibility study with Old World Labs. Calculate line spacing and choose how to measure critical dimensions on a finished pattern.",
+    "lead": "Can two lines stay separate after processing? A precision nanolithography study starts with the gap your part needs to function, the material around it and a way to measure both edges.",
+    "alt": "Parallel ridges, isolated bars and a copper alignment mark on a test pattern.",
+    "question": "Which dimension controls the design?",
+    "explanation": "Nanolithography creates patterns with features on the nanometer scale. On a grating, linewidth describes one ridge. Pitch measures the distance between equivalent points on neighboring ridges. A change in linewidth can close the gap even when the pitch stays constant.",
+    "example": "For a proposed optical grating, mark the narrowest clear gap and the height at which to measure it. Sidewalls can slope, so a top view alone may miss a bridge at the base.",
+    "legend": [
+      "Linewidth",
+      "Clear gap",
+      "Pitch"
+    ],
+    "steps": [
+      [
+        "Specify the finished feature",
+        "Identify the substrate, pattern material and processing stage at which the tolerance applies. A resist opening and a transferred feature can have different dimensions."
+      ],
+      [
+        "Design a test coupon",
+        "Place dense lines beside isolated ones, repeat them in two orientations and add location marks. Keep a map so every image can be matched to a feature."
+      ],
+      [
+        "Choose the measurement",
+        "Agree on edge detection, sampling sites and uncertainty before exposure. A calibrated top view can compare widths. A profile or cross section can resolve the sidewall question."
+      ]
+    ],
+    "outcome": "A useful result is a map of measured widths and gaps with uncertainty, including any merged or missing lines. That evidence would determine whether to change the layout, material or patterning method.",
+    "record": "U.S. patent 10,086,566 names Old World Labs as the original assignee and describes a stereolithography machine with a moving light source. Neither the OWL Nano name nor the patent establishes a minimum printed feature size. Nanoscale work requires a separate feasibility study.",
+    "method": "NIST explains how measurements of shape, size and orientation help evaluate nanoscale patterns.",
+    "prompts": [
+      "What feature or gap controls function, and what tolerance applies?",
+      "Which substrate, material and final processing step are involved?",
+      "How will you inspect the feature and decide if it passes?"
+    ]
+  },
+  "micro": {
+    "title": "Projection microlithography",
+    "meta": "Microlithography & Digital Micromirror Projection",
+    "summary": "Calculate projected pixel pitch and check alignment across exposure fields.",
+    "description": "Explore microlithography with digital micromirror projection. Calculate projected pixel pitch and plan tests for focus, exposure and field alignment.",
+    "lead": "A line that prints at the center of a projected image can narrow at a corner. For microlithography R&D, the useful question is how much of the field can reproduce the feature you need.",
+    "alt": "Projection optics above a plate patterned with arrays of lines and alignment targets.",
+    "question": "How far does the pattern hold?",
+    "explanation": "A digital micromirror device (DMD) steers light to form a programmable pattern. In planar photolithography, light changes a resist on a substrate. In projection microstereolithography, successive exposures cure resin layers to build a 3D part.",
+    "example": "Consider a microfluidic channel that crosses two exposure fields. Print the same opening at the center and corners. Then carry the channel over a field boundary and inspect the joint for a step or blockage.",
+    "legend": [
+      "Field center",
+      "Corner targets",
+      "Field boundary"
+    ],
+    "steps": [
+      [
+        "Establish a reference",
+        "Use one material and thickness for the comparison. Record the projected scale and focus reference, then place matching line pairs and openings across the field."
+      ],
+      [
+        "Vary focus and dose",
+        "Compare a grid of focus positions and exposure doses. At each setting, check open gaps and intact walls at the same locations after development or cleaning."
+      ],
+      [
+        "Measure registration",
+        "Place matching marks in adjacent fields. Measure offset in both axes, then compare the printed seam with a continuous feature inside one field."
+      ]
+    ],
+    "outcome": "Look for settings that satisfy all required sites. If the center passes and the corners fail, compare a smaller field with an optical correction before committing to a larger pattern.",
+    "record": "The 2018 SPIE program for Novel Patterning Technologies lists an invited contribution on 3D micro-mirror lithography for mass production. The entry documents a research topic. It gives no qualified resolution or production rate for a new part.",
+    "method": "Lawrence Livermore National Laboratory describes how projected light patterns can form successive layers in a small 3D lattice.",
+    "prompts": [
+      "Is the goal a resist pattern, a mold or a finished 3D part?",
+      "Which openings, walls and field boundaries need inspection?",
+      "What material, exposure area and alignment tolerance apply?"
+    ]
+  },
+  "automation": {
+    "title": "High-throughput manufacturing",
+    "meta": "High-Throughput Automation for High-Mix Manufacturing",
+    "summary": "Compare cycle times, changeovers and yield with a high-mix throughput calculator.",
+    "description": "Plan automated high-throughput manufacturing for a changing mix of parts. Estimate output per shift from cycle time, changeovers and first-pass yield.",
+    "lead": "In high-mix manufacturing, a fast robot can spend much of a shift waiting for a fixture, a recipe or first-part approval. Start with the number of accepted parts the whole cell must deliver.",
+    "alt": "Robotic gripper transferring a cylindrical component between keyed fixtures on a conveyor.",
+    "question": "Where does a batch lose time?",
+    "explanation": "High-mix manufacturing puts many part variants through the same line. Throughput counts what the line delivers over time. A useful automation study follows the complete sequence from incoming stock through inspection, including delays between jobs.",
+    "example": "Suppose two variants share a gripper but use different inspection programs. Time the interval from the last accepted part of one batch to the first accepted part of the next. For the calculator, count only the minutes that stop production and exclude the normal cycle for that first good part.",
+    "legend": [],
+    "steps": [
+      [
+        "Map a representative shift",
+        "List part families, batch sizes and the actual order of jobs. Record handling, processing, inspection and queue times separately so overlapping stations are counted correctly."
+      ],
+      [
+        "Compare changeovers",
+        "Run a familiar variant, switch to a different one and return to the first. Track fixture swaps, program selection, calibration and first-part checks in both directions."
+      ],
+      [
+        "Test recovery",
+        "Include a rejected part and a missing component in the proposed trial. Define how to stop, identify the affected unit, resume the sequence and verify the next good part."
+      ]
+    ],
+    "outcome": "Compare accepted parts per shift, changeover loss and rejects by variant. A quicker fixture swap may recover more useful time than a faster pick. Repeat the comparison at the expected mix before sizing a new cell.",
+    "record": "Old World Labs presented work on software agents and robotic systems at CES 2025. A production workcell would need its own timing, quality and recovery trials.",
+    "method": "NIST studies how robotic systems adapt to new tasks and fixtures in high-mix, low-volume production.",
+    "prompts": [
+      "Which part families, batch sizes and shift targets matter?",
+      "Where does the line wait, and what changes between batches?",
+      "What defines an accepted part and how are rejects handled?"
+    ]
+  },
+  "hybrid": {
+    "title": "Hybrid manufacturing",
+    "meta": "Hybrid Manufacturing R&D for 3D Printing and CNC",
+    "summary": "Check machining allowance and plan the handoff from 3D printing to CNC machining.",
+    "description": "Explore hybrid additive and subtractive manufacturing R&D. Plan machining allowance, fixture datums, tool access and inspection for a precision part.",
+    "lead": "A printed housing may need an internal passage and a flat sealing face. Hybrid manufacturing assigns each feature to a process and keeps the surfaces aligned as the part moves between operations.",
+    "alt": "Helical milling tool above a machined flange with visible deposited layers below the rim.",
+    "question": "What must survive the handoff?",
+    "explanation": "A hybrid process combines methods on the same part, for example additive manufacturing followed by CNC machining. A high-mix line handles different part designs. A cell can do both, but the first design problem here is locating the same part twice.",
+    "example": "For a manifold, leave removable stock on the sealing face and keep the port accessible. Locate the part from a stable reference surface, or datum. Check the passage position against that reference before removing material.",
+    "legend": [
+      "Machining allowance",
+      "Finished face",
+      "Locating datum"
+    ],
+    "steps": [
+      [
+        "Assign each feature",
+        "Mark the surfaces that can remain as printed and those that need finishing. Check tool access, clamp clearance and whether a later operation would close an internal passage."
+      ],
+      [
+        "Carry a reference forward",
+        "Choose where the fixture contacts the part. Include the expected variation of the build when deciding how much stock to leave, then check the actual stock before cutting."
+      ],
+      [
+        "Inspect between operations",
+        "Measure after printing, after reclamping and after finishing. Reference the same features each time so build distortion can be distinguished from a setup shift."
+      ]
+    ],
+    "outcome": "The proposed trial should produce a sequence of operations, a fixture sketch and an inspection record linked to each step. If the reference moves or the tool cannot reach a face, revise the sequence before automating transfers.",
+    "record": "The U.S. Department of Veterans Affairs described a proposed microchannel prototype with Old World Labs in 2018. It illustrates the challenge of internal geometry. The hybrid machining sequence here is a separate proposal.",
+    "method": "Oak Ridge National Laboratory discusses tool access and planning for combined additive and subtractive manufacturing.",
+    "prompts": [
+      "Which internal and external features must line up?",
+      "What material and process sequence are you considering?",
+      "Which surfaces can locate the part and how will you inspect the result?"
+    ]
+  }
+}
