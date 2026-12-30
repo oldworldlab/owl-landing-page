@@ -63,24 +63,25 @@
   },
   "calc": {
     "title": "Calcul de la cadence",
-    "intro": "Estimez le nombre de pièces qui passent le contrôle sur un poste de travail. Les valeurs initiales sont fictives. Le calcul reste dans votre navigateur.",
-    "shift": "Durée disponible par poste (min)",
-    "changes": "Changements de série par poste",
-    "setup": "Minutes par changement",
-    "cycle": "Secondes par pièce au poste limitant",
-    "yield": "Taux de conformité au premier passage (%)",
-    "reset": "Rétablir l’exemple",
-    "result": "Estimation des pièces conformes par poste",
-    "time": "Temps de production (min)",
+    "intro": "Modifiez les temps des trois postes pour voir lequel fixe la cadence. Les données sont fictives. Vos valeurs restent dans ce navigateur.",
+    "shift": "Temps net de production (min)",
+    "a": "Poste A (s)",
+    "b": "Poste B (s)",
+    "c": "Poste C (s)",
+    "transfer": "Transfert commun (s)",
+    "yield": "Conformité au premier passage (%)",
+    "result": "Pièces conformes estimées par équipe",
+    "cycle": "Cycle de la cellule (s)",
+    "slowest": "Poste le plus lent",
     "starts": "Cycles complets",
-    "gain": "Gain de pièces conformes avec un changement en moins",
-    "formula": "Déduisez les changements de série du temps disponible. Convertissez le solde en secondes et divisez-le par le temps de cycle. Prenez les cycles entiers, appliquez le taux de conformité au premier passage et arrondissez à l’entier inférieur.",
-    "scope": "Le modèle suppose une pièce par cycle et un poste limitant stable. Retirez les pauses et autres arrêts de la durée disponible. Si les cycles diffèrent, calculez chaque lot séparément et comptez chaque changement une seule fois.",
-    "invalid": "Saisissez des durées de poste et de cycle positives, un nombre entier de changements positif ou nul, une durée de changement positive ou nulle et un taux entre 0 et 100 %.",
-    "full": "Les changements occupent tout le poste. Réduisez leur durée ou leur nombre pour dégager du temps de production.",
-    "workbookNote": "Comparez jusqu’à dix lots dont les temps de cycle, les temps de réglage et les taux de conformité diffèrent.",
-    "workbook": "Télécharger le planificateur de production (XLSX, en anglais)",
-    "jump": "Essayer le calcul",
+    "formula": "Ajoutez la durée du transfert à celle du poste le plus lent. Divisez le temps net en secondes par la durée du cycle. Multipliez le nombre de cycles entiers par le taux de conformité et arrondissez à l’entier inférieur.",
+    "scope": "Les trois postes travaillent simultanément sur des pièces différentes, puis un seul transfert a lieu. En régime établi, une pièce sort par cycle. Déduisez démarrage, pauses, arrêts et fin de série.",
+    "invalid": "Saisissez des durées positives pour la production et les postes, un transfert positif ou nul et un taux de 0 à 100 %. Quatre décimales au maximum.",
+    "workbookNote": "Comparez deux configurations de cellule, puis planifiez la production d’une équipe.",
+    "workbook": "Télécharger le simulateur (XLSX, anglais)",
+    "jump": "Estimer la cadence",
+    "legend": ["Travail", "Attente", "Transfert"],
+    "reset": "Rétablir l’exemple",
     "js": "Activez JavaScript pour modifier l’exemple ou utilisez la formule ci-dessous."
   },
   "nano": {
@@ -93,11 +94,7 @@
     "question": "Quelle dimension pilote la conception ?",
     "explanation": "La nanolithographie forme des motifs à l’échelle nanométrique. Sur un réseau, la largeur de ligne correspond à celle d’un relief. Le pas sépare deux points équivalents de reliefs voisins. Un élargissement des lignes peut fermer l’espace libre à pas constant.",
     "example": "Pour un réseau optique, précisez l’intervalle libre minimal et la hauteur à laquelle le mesurer. Si les flancs sont inclinés, une vue de dessus peut masquer un pont de matière à la base.",
-    "legend": [
-      "Largeur de ligne",
-      "Intervalle libre",
-      "Pas"
-    ],
+    "legend": ["Largeur de ligne", "Intervalle libre", "Pas"],
     "steps": [
       [
         "Définir le motif fini",
@@ -131,11 +128,7 @@
     "question": "Où le motif reste-t-il fidèle ?",
     "explanation": "Une matrice numérique de micromiroirs (DMD) dirige la lumière pour former un motif programmable. En photolithographie plane, la lumière modifie une résine photosensible déposée sur un substrat. En microstéréolithographie par projection, des expositions successives solidifient les couches de résine d’une pièce 3D.",
     "example": "Prenons un microcanal qui traverse deux champs d’exposition. Reproduisez la même ouverture au centre et dans les angles. Prolongez ensuite le canal au-delà de la limite du champ et cherchez un décalage ou une obstruction au raccord.",
-    "legend": [
-      "Centre du champ",
-      "Cibles d’angle",
-      "Limite du champ"
-    ],
+    "legend": ["Centre du champ", "Cibles d’angle", "Limite du champ"],
     "steps": [
       [
         "Établir une référence",
@@ -160,38 +153,38 @@
     ]
   },
   "automation": {
-    "title": "Fabrication à haute cadence",
-    "meta": "Automatisation de séries variées à haute cadence",
-    "summary": "Estimez les pièces conformes par poste et repérez les pertes lors des changements de série.",
-    "description": "Préparez l’automatisation de séries variées. Calculez la production par poste à partir du temps de cycle, des changements et du taux de conformité au premier passage.",
-    "lead": "Quand les références se succèdent, même un robot rapide peut attendre longtemps un montage, un programme ou la validation de la première pièce. Partez du nombre de pièces conformes que la cellule complète doit livrer.",
-    "alt": "Pince robotisée transférant une pièce cylindrique entre des montages sur convoyeur.",
-    "question": "Où un lot perd-il du temps ?",
-    "explanation": "Une production diversifiée fait passer de nombreuses variantes sur une même ligne. La cadence effective mesure ce que cette ligne livre au cours du temps. Suivez toute la séquence, de la matière entrante au contrôle, y compris les attentes entre deux ordres.",
-    "example": "Deux variantes peuvent partager une pince et exiger des programmes de contrôle distincts. Chronométrez l’intervalle entre la dernière pièce conforme d’un lot et la première du suivant. Dans le calcul, retenez uniquement les arrêts et déduisez le cycle normal de cette première pièce.",
-    "legend": [],
+    "title": "Cellules automatisées multiprocédés",
+    "meta": "Cellules robotisées multiprocédés à haute cadence",
+    "summary": "Découvrez comment les robots relient différents procédés dans une cellule de fabrication à haute cadence.",
+    "description": "Old World Labs construit des cellules automatisées multiprocédés à haute cadence. Estimez la production selon les temps de travail, les transferts et le rendement.",
+    "lead": "Old World Labs construit des cellules robotisées pour la production à haute cadence. Chacune réunit différents procédés sur le trajet d’une pièce, du chargement au contrôle final.",
+    "alt": "Deux robots chargent et déchargent un plateau tournant qui transporte les pièces entre les outils et un poste de contrôle.",
+    "question": "Qu’est-ce qui fixe la cadence ?",
+    "explanation": "Suivez une pièce dans la cellule, puis observez-en plusieurs à la fois. Quelles opérations peuvent se dérouler en parallèle ? Quels postes attendent pendant le transfert ? Ces contraintes déterminent l’intervalle entre deux pièces finies.",
+    "example": "Prenons un plateau tournant. En A, un robot charge un boîtier. En B, une presse pose un insert dans un deuxième boîtier. En C, une caméra en contrôle un troisième. Le plateau avance une fois les trois postes libres. Si la presse finit en dernier, accélérer le contrôle ne change pas la cadence.",
     "steps": [
       [
-        "Reconstituer un poste type",
-        "Relevez les familles, les tailles de lot et l’ordre réel des travaux. Distinguez manutention, transformation, contrôle et attentes pour tenir compte des stations qui travaillent en parallèle."
+        "Suivre la pièce",
+        "Listez les opérations, le maintien de la pièce et les passages entre robot et machine. Précisez les contrôles qui autorisent chaque transfert."
       ],
       [
-        "Comparer les changements",
-        "Lancez une variante connue, passez à une autre puis revenez à la première. Relevez dans les deux sens les échanges d’outils, le choix des programmes, l’étalonnage et le contrôle initial."
+        "Chronométrer les postes",
+        "Sur une même échelle de temps, indiquez travail, attente et transfert. Repérez les opérations simultanées et les postes qui sollicitent le même robot au même moment."
       ],
       [
-        "Tester la reprise",
-        "Prévoyez un rejet et un composant manquant dans l’essai. Définissez comment arrêter, identifier la pièce concernée, reprendre la séquence et vérifier la pièce conforme suivante."
+        "Compter les pièces conformes",
+        "Comparez les cycles terminés aux pièces acceptées. Relevez les transferts manqués, les rebuts et le temps de reprise après incident."
       ]
     ],
-    "outcome": "Comparez les pièces conformes par poste, le temps perdu en réglage et les rejets par variante. Un changement de montage plus court peut faire gagner davantage qu’une prise plus rapide. Reprenez le calcul avec la répartition prévue avant de dimensionner la cellule.",
-    "record": "Old World Labs a présenté des travaux sur les agents logiciels et la robotique au CES 2025. Une cellule de production demanderait ses propres essais de cadence, de qualité et de reprise.",
-    "method": "Le NIST étudie comment les robots s’adaptent à de nouvelles tâches et à de nouveaux montages pour de petites séries variées.",
+    "outcome": "Si un poste attend souvent le robot, revoyez l’ordre des transferts. Si les autres postes attendent systématiquement la fin d’une opération, étudiez cette opération en priorité.",
+    "record": "Au CES 2025, Old World Labs a présenté des agents logiciels destinés aux robots et aux environnements virtuels. L’image illustre un concept de cellule.",
+    "method": "Le NIST décrit une cellule d’essai où deux robots font passer les pièces par quatre postes d’usinage simulés.",
     "prompts": [
-      "Quelles familles, tailles de lot et quantités par poste visez-vous ?",
-      "Où la ligne attend-elle et que faut-il changer entre deux lots ?",
-      "Qu’est-ce qu’une pièce conforme et comment traitez-vous les rejets ?"
-    ]
+      "Quelles opérations réunir et dans quel ordre ?",
+      "Comment la pièce est-elle maintenue et combien de temps durent le travail et le transfert ?",
+      "Combien de pièces conformes faut-il par équipe et selon quels critères ?"
+    ],
+    "legend": []
   },
   "hybrid": {
     "title": "Fabrication hybride",
@@ -201,13 +194,9 @@
     "lead": "Un boîtier imprimé peut nécessiter un conduit interne et une face d’étanchéité plane. La fabrication hybride attribue un procédé à chaque détail et préserve l’alignement des surfaces au fil des opérations.",
     "alt": "Fraise hélicoïdale au-dessus d’une bride usinée dont le pourtour montre les couches déposées.",
     "question": "Que faut-il préserver à chaque reprise ?",
-    "explanation": "Un procédé hybride associe plusieurs méthodes sur la même pièce, par exemple la fabrication additive puis l’usinage CNC. Une ligne diversifiée traite plusieurs modèles. Une cellule peut combiner les deux approches. Il faut ici commencer par repositionner la même pièce.",
+    "explanation": "Dans cet exemple, une fraiseuse CNC reprend un collecteur imprimé. Les deux opérations nécessitent une référence commune pour aligner la face usinée sur le canal imprimé.",
     "example": "Pour un collecteur, laissez une surépaisseur sur la face d’étanchéité et gardez l’orifice accessible. Positionnez la pièce sur une surface de référence stable. Vérifiez la position du conduit par rapport à cette surface avant tout enlèvement de matière.",
-    "legend": [
-      "Surépaisseur",
-      "Face finie",
-      "Référence d’appui"
-    ],
+    "legend": ["Surépaisseur", "Face finie", "Référence d’appui"],
     "steps": [
       [
         "Affecter les opérations",
@@ -230,5 +219,10 @@
       "Quels matériaux et quel enchaînement de procédés envisagez-vous ?",
       "Quelles surfaces serviront à positionner la pièce et comment vérifierez-vous le résultat ?"
     ]
+  },
+  "cell": {
+    "area": "Robotique",
+    "study": "Évaluer une cellule",
+    "brief": "Parler de votre cellule"
   }
 }

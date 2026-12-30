@@ -1,12 +1,12 @@
 import { ArrowDown } from "lucide-react";
 import { getDictionary } from "../dictionaries";
 import { JsonLd } from "@/components/seo/json-ld";
-import { topics, topicPath } from "@/data/research";
+import { topics, topicPath, cellPath } from "@/data/research";
 import { getResearch } from "@/lib/research";
 import { TopicIndex } from "@/components/sections/research/topic-index";
 import { ServicesOverview } from "@/components/sections/services/services-overview";
 import { ContactTeaser } from "@/components/sections/contact/contact-teaser";
-import { absoluteUrl, siteConfig } from "@/config/site";
+import { absoluteUrl, capabilities, siteConfig } from "@/config/site";
 import { pageMetadata, type PageProps } from "@/lib/metadata";
 
 export const generateMetadata = pageMetadata("services");
@@ -34,13 +34,21 @@ export default async function ServicesPage({ params }: PageProps) {
           name: dict.meta.services,
           url: absoluteUrl(`/${lang}/services`),
           itemListElement: [
-            ...dict.services.items,
-            dict.services.simulation,
-            ...topics.map((topic) => ({
-              title: copy[topic.key].title,
-              description: copy[topic.key].summary,
-              url: absoluteUrl(`/${lang}${topicPath(topic)}`),
+            ...dict.services.items.map((item, i) => ({
+              title: item.title,
+              description: item.description,
+              url: absoluteUrl(
+                `/${lang}${capabilities[i].id === "robotics" ? cellPath : "/services#" + capabilities[i].id}`,
+              ),
             })),
+            dict.services.simulation,
+            ...topics
+              .filter((topic) => topic.key !== "automation")
+              .map((topic) => ({
+                title: copy[topic.key].title,
+                description: copy[topic.key].summary,
+                url: absoluteUrl(`/${lang}${topicPath(topic)}`),
+              })),
           ].map((item, i) => ({
             "@type": "ListItem",
             position: i + 1,

@@ -62,25 +62,26 @@
     }
   },
   "calc": {
-    "title": "Calculadora de producción",
-    "intro": "Estima cuántas piezas pasan la inspección en un turno. Los valores iniciales son ficticios. El cálculo se realiza en tu navegador.",
-    "shift": "Tiempo disponible por turno (min)",
-    "changes": "Cambios de serie por turno",
-    "setup": "Minutos por cambio",
-    "cycle": "Segundos por pieza en el cuello de botella",
-    "yield": "Piezas conformes a la primera (%)",
-    "reset": "Restablecer el ejemplo",
+    "title": "Producción de la célula",
+    "intro": "Prueba el ejemplo de tres estaciones. Cambia un tiempo para ver qué estación marca el ritmo. Los valores son ficticios y permanecen en tu navegador.",
+    "shift": "Tiempo neto de producción (min)",
+    "a": "Estación A (s)",
+    "b": "Estación B (s)",
+    "c": "Estación C (s)",
+    "transfer": "Traslado simultáneo (s)",
+    "yield": "Aceptación a la primera (%)",
     "result": "Piezas conformes estimadas por turno",
-    "time": "Tiempo de producción (min)",
+    "cycle": "Ciclo de la célula (s)",
+    "slowest": "Estación más lenta",
     "starts": "Ciclos completos",
-    "gain": "Piezas conformes adicionales con un cambio menos",
-    "formula": "Resta el tiempo de cambio a los minutos disponibles. Convierte el resto a segundos y divide por el tiempo de ciclo. Cuenta los ciclos completos, aplica el porcentaje de piezas conformes a la primera y redondea hacia abajo.",
-    "scope": "Se supone una pieza por ciclo y un cuello de botella estable. Descuenta las pausas y otras paradas del tiempo disponible. Si varía el ciclo, calcula cada lote por separado y cuenta cada cambio una sola vez.",
-    "invalid": "Usa tiempos de turno y ciclo positivos, un número entero de cambios igual o superior a cero, tiempos de cambio no negativos y un porcentaje entre 0 y 100.",
-    "full": "Los cambios ocupan todo el turno. Reduce su duración o su número para disponer de tiempo de producción.",
-    "workbookNote": "Compare hasta diez lotes con distintos tiempos de ciclo, tiempos de preparación y porcentajes de piezas conformes.",
-    "workbook": "Descargar el planificador de turnos (XLSX, en inglés)",
-    "jump": "Probar la calculadora",
+    "formula": "Suma el tiempo de traslado al tiempo de la estación más lenta. Divide los segundos disponibles por la duración del ciclo. Aplica la tasa de aceptación a los ciclos completos y redondea hacia abajo.",
+    "scope": "Tres estaciones trabajan a la vez en piezas distintas y después se hace un traslado común. En régimen estable sale una pieza por ciclo. Excluye el arranque, las pausas, las paradas y el cierre.",
+    "invalid": "Usa tiempos positivos para el turno y las estaciones, un traslado de cero o más y una tasa de 0 a 100 %. Admite hasta cuatro decimales.",
+    "workbookNote": "Compara dos configuraciones de célula y planifica la producción de un turno.",
+    "workbook": "Descargar el planificador (XLSX, inglés)",
+    "jump": "Estimar la producción",
+    "legend": ["Trabajo", "Espera", "Traslado"],
+    "reset": "Restablecer el ejemplo",
     "js": "Activa JavaScript para modificar el ejemplo o usa la fórmula siguiente."
   },
   "nano": {
@@ -93,11 +94,7 @@
     "question": "¿Qué dimensión determina el diseño?",
     "explanation": "La nanolitografía crea patrones con detalles a escala nanométrica. En una rejilla, el ancho de línea corresponde a una cresta. El paso es la distancia entre puntos equivalentes de dos crestas contiguas. Aunque el paso sea constante, una línea más ancha puede cerrar el hueco.",
     "example": "En una rejilla óptica, indica el hueco mínimo y a qué altura debe medirse. Una pared inclinada puede ocultar en la vista superior una unión de material en la base.",
-    "legend": [
-      "Ancho de línea",
-      "Espacio libre",
-      "Paso"
-    ],
+    "legend": ["Ancho de línea", "Espacio libre", "Paso"],
     "steps": [
       [
         "Especificar el detalle final",
@@ -160,38 +157,38 @@
     ]
   },
   "automation": {
-    "title": "Fabricación de alta cadencia",
-    "meta": "Automatización de alta cadencia para series variadas",
-    "summary": "Estima piezas conformes por turno y localiza las pérdidas de tiempo en los cambios de serie.",
-    "description": "Planifica la automatización de series variadas. Estima la producción por turno con el tiempo de ciclo, los cambios y el porcentaje de piezas conformes a la primera.",
-    "lead": "En una línea con muchas variantes, hasta un robot rápido puede pasar gran parte del turno esperando un útil, un programa o la aprobación de la primera pieza. Empieza por las piezas aceptadas que debe entregar la célula completa.",
-    "alt": "Pinza robótica que traslada una pieza cilíndrica entre útiles de posicionamiento en un transportador.",
-    "question": "¿Dónde se pierde tiempo en un lote?",
-    "explanation": "En la fabricación de alta variedad pasan modelos distintos por la misma línea. La cadencia efectiva mide lo que entrega esa línea por unidad de tiempo. Conviene seguir el proceso desde la entrada del material hasta la inspección, incluidas las esperas entre trabajos.",
-    "example": "Dos variantes podrían compartir pinza y requerir programas de inspección distintos. Mide desde la última pieza aceptada de un lote hasta la primera del siguiente. Introduce solo los minutos de parada y descuenta el ciclo normal de esa primera pieza.",
-    "legend": [],
+    "title": "Células automatizadas multiproceso",
+    "meta": "Células robotizadas multiproceso de alta cadencia",
+    "summary": "Descubre cómo los robots conectan distintos procesos en una célula de fabricación de alta cadencia.",
+    "description": "Old World Labs construye células automatizadas multiproceso. Estima la producción por turno según los tiempos de las estaciones, el traslado y el rendimiento.",
+    "lead": "En Old World Labs construimos células robotizadas para fabricar a alta cadencia. Cada célula combina diferentes operaciones a lo largo del recorrido de la pieza, desde la carga hasta la inspección final.",
+    "alt": "Dos robots cargan y descargan una mesa giratoria que traslada piezas entre las herramientas y una estación de inspección.",
+    "question": "¿Qué marca el ritmo de la célula?",
+    "explanation": "Sigue una pieza por toda la célula y después observa varias a la vez. ¿Qué operaciones pueden coincidir? ¿Qué estaciones esperan durante el traslado? De ello depende el tiempo entre dos piezas terminadas.",
+    "example": "Imagina una mesa giratoria. En A, un robot carga una carcasa. En B, una prensa coloca un inserto en otra. En C, una cámara revisa una tercera. La mesa gira cuando las tres estaciones quedan libres. Si la prensa termina la última, acelerar la cámara no cambia la producción.",
     "steps": [
       [
-        "Reconstruir un turno típico",
-        "Anota las familias de piezas, el tamaño de los lotes y el orden real. Mide por separado la manipulación, el proceso, la inspección y las colas para tener en cuenta el trabajo en paralelo."
+        "Seguir la pieza",
+        "Anota las operaciones, cómo se sujeta la pieza y dónde interviene el robot o la máquina. Incluye la comprobación que permite pasar a la siguiente estación."
       ],
       [
-        "Comparar los cambios",
-        "Prueba una variante conocida, cambia a otra y vuelve a la primera. Registra el cambio de útiles, la selección de programas, la calibración y los controles iniciales en ambos sentidos."
+        "Medir los tiempos",
+        "Representa trabajo, espera y traslado en una misma escala de tiempo. Busca operaciones simultáneas y estaciones que necesiten el mismo robot a la vez."
       ],
       [
-        "Ensayar la recuperación",
-        "Incluye en la propuesta una pieza rechazada y un componente ausente. Define cómo parar, identificar la unidad afectada, reanudar el proceso y verificar la siguiente pieza conforme."
+        "Contar las piezas conformes",
+        "Compara los ciclos terminados con las piezas aceptadas. Registra las transferencias fallidas, los rechazos y el tiempo de recuperación tras una incidencia."
       ]
     ],
-    "outcome": "Compara piezas aceptadas por turno, minutos de cambio y rechazos por variante. Un cambio de útil más corto puede ahorrar más tiempo que acelerar la recogida. Repite el cálculo con la mezcla de piezas prevista antes de dimensionar la célula.",
-    "record": "Old World Labs presentó trabajos sobre agentes de software y robótica en CES 2025. Una célula de producción requeriría sus propias pruebas de tiempos, calidad y recuperación.",
-    "method": "El NIST estudia cómo se adaptan los sistemas robóticos a tareas y útiles nuevos en series cortas y variadas.",
+    "outcome": "Si una estación espera a menudo al robot, estudia otra secuencia de traslados. Si todas las demás estaciones esperan a que termine una operación, examina primero esa operación.",
+    "record": "Old World Labs presentó agentes de software para robots y entornos virtuales en el CES de 2025. La imagen representa un concepto de célula.",
+    "method": "El NIST describe una célula de ensayo en la que dos robots trasladan piezas entre cuatro estaciones de mecanizado simuladas.",
     "prompts": [
-      "¿Qué familias de piezas, tamaños de lote y objetivos por turno importan?",
-      "¿Dónde espera la línea y qué cambia entre lotes?",
-      "¿Qué define una pieza conforme y cómo gestionas los rechazos?"
-    ]
+      "¿Qué operaciones debe combinar la célula y en qué orden?",
+      "¿Cómo se sujeta la pieza y cuánto duran el trabajo y el traslado?",
+      "¿Cuántas piezas conformes hacen falta por turno y qué criterios deben cumplir?"
+    ],
+    "legend": []
   },
   "hybrid": {
     "title": "Fabricación híbrida",
@@ -201,13 +198,9 @@
     "lead": "Una carcasa impresa puede necesitar un conducto interno y una cara de sellado plana. La fabricación híbrida asigna un proceso a cada detalle y mantiene la alineación al pasar de una operación a otra.",
     "alt": "Fresa helicoidal sobre una brida mecanizada con capas de material visibles bajo el borde.",
     "question": "¿Qué debe conservarse entre operaciones?",
-    "explanation": "Un proceso híbrido combina métodos sobre la misma pieza, por ejemplo fabricación aditiva y mecanizado CNC. Una línea de alta variedad admite diseños distintos. Una célula puede hacer ambas cosas. El primer reto aquí es volver a posicionar la misma pieza.",
+    "explanation": "En este ejemplo, una fresadora CNC acaba un colector impreso. Ambas operaciones requieren una referencia común para alinear la cara mecanizada con el conducto impreso.",
     "example": "Para un colector, deja sobrematerial sobre la cara de sellado y mantén accesible el puerto. Apoya la pieza sobre una superficie de referencia estable. Comprueba la posición del conducto respecto a esa referencia antes de cortar.",
-    "legend": [
-      "Sobrematerial",
-      "Cara acabada",
-      "Referencia de apoyo"
-    ],
+    "legend": ["Sobrematerial", "Cara acabada", "Referencia de apoyo"],
     "steps": [
       [
         "Asignar cada detalle",
@@ -230,5 +223,10 @@
       "¿Qué material y secuencia de procesos tienes en mente?",
       "¿Qué superficies pueden posicionar la pieza y cómo verificarás el resultado?"
     ]
+  },
+  "cell": {
+    "area": "Robótica",
+    "study": "Cómo evaluar una célula",
+    "brief": "Consultar sobre una célula"
   }
 }

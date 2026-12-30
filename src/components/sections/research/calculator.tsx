@@ -3,10 +3,10 @@
 import { useState } from "react";
 import { Download } from "lucide-react";
 import type { Research } from "@/lib/research";
-import { estimateShift, sampleShift } from "@/lib/throughput";
+import { estimateCell, sampleCell } from "@/lib/throughput";
 import { CalculationPanel } from "./calculation-panel";
 
-const fields = ["shift", "changes", "setup", "cycle", "yield"] as const;
+const fields = ["shift", "a", "b", "c", "transfer", "yield"] as const;
 
 interface ThroughputCalculatorProps {
   labels: Research["calc"];
@@ -17,10 +17,11 @@ export function ThroughputCalculator({
   labels,
   lang,
 }: ThroughputCalculatorProps) {
-  const [values, setValues] = useState(sampleShift);
-  const result = estimateShift(values);
-  const format = new Intl.NumberFormat(lang, { maximumFractionDigits: 6 })
+  const [values, setValues] = useState(sampleCell);
+  const result = estimateCell(values);
+  const format = new Intl.NumberFormat(lang, { maximumFractionDigits: 4 })
     .format;
+
   return (
     <section
       id="calculator"
@@ -37,11 +38,10 @@ export function ThroughputCalculator({
             name,
             label: labels[name],
             value: values[name],
-            whole: name === "changes",
             change: (value) =>
               setValues((prev) => ({ ...prev, [name]: value })),
           }))}
-          reset={() => setValues(sampleShift)}
+          reset={() => setValues(sampleCell)}
           resetLabel={labels.reset}
           invalid={labels.invalid}
           js={labels.js}
@@ -52,29 +52,43 @@ export function ThroughputCalculator({
               value: format(result.accepted),
               details: [
                 {
-                  name: "minutes",
-                  label: labels.time,
-                  value: format(result.minutes),
+                  name: "slowest",
+                  label: labels.slowest,
+                  value: result.slowest.join(" + "),
+                },
+                {
+                  name: "cycle",
+                  label: labels.cycle,
+                  value: format(result.cycle),
                 },
                 {
                   name: "cycles",
                   label: labels.starts,
                   value: format(result.cycles),
                 },
-                ...(result.gain === null
-                  ? []
-                  : [
-                      {
-                        name: "gain",
-                        label: labels.gain,
-                        value: "+" + format(result.gain),
-                      },
-                    ]),
               ],
-              caution: result.minutes === 0 ? labels.full : undefined,
             }
           }
-        />
+        >
+          {result && (
+            <div className="cycle-bars" aria-hidden="true">
+              {result.busy.map((work, i) => (
+                <div key={i}>
+                  {"ABC"[i]}
+                  <div className="cycle-track">
+                    <i style={{ width: work * 100 + "%" }} />
+                    <b style={{ width: result.transfer * 100 + "%" }} />
+                  </div>
+                </div>
+              ))}
+              <div className="cycle-legend">
+                {labels.legend.map((label) => (
+                  <small key={label}>{label}</small>
+                ))}
+              </div>
+            </div>
+          )}
+        </CalculationPanel>
         <div className="shift-notes">
           <p>{labels.formula}</p>
           <p>{labels.scope}</p>
@@ -83,7 +97,7 @@ export function ThroughputCalculator({
           <p>{labels.workbookNote}</p>
           <a
             className="text-action"
-            href="/tools/high-mix-shift-planner.xlsx"
+            href="/tools/manufacturing-cell-planner.xlsx"
             download
           >
             <Download aria-hidden />

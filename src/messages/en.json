@@ -21,7 +21,7 @@
   "images": {
     "precision": "An orange gyroid lattice on a build platform beneath an optical head.",
     "microfluidics": "Two tubes feed a transparent plate with branching microchannels.",
-    "robotics": "A robotic gripper holds a cylindrical part above a circular fixture.",
+    "robotics": "Two robotic arms tend fixtures on a rotary table beside several processing stations.",
     "lab": "A sketch of a lab bench with a gantry and an optical assembly.",
     "lattice": "Close view of connected openings in a curved lattice.",
     "mirrors": "Rows of tilted square mirrors reflect light at different angles.",
@@ -31,14 +31,14 @@
     "eyebrow": "Engineering since 2012",
     "line1": "Precision",
     "line2": "manufacturing",
-    "description": "We build 3D printers, microfluidic prototypes and robots. Our R&D spans lithography and high-mix manufacturing.",
+    "description": "We build precision 3D printers and automated mixed manufacturing cells for high-throughput production. Our R&D spans lithography and microfluidics.",
     "primary": "Explore capabilities",
     "secondary": "Our research",
     "render": "Concept render"
   },
   "services": {
     "title": "What we build",
-    "intro": "We design the part, the machine that makes it and the software that controls it. Bring us a drawing, a sample or a process you want to improve.",
+    "intro": "We build precision 3D printers, microfluidic hardware and automated mixed manufacturing cells. Tell us about your part and the production rate you need.",
     "more": "All capabilities",
     "items": [
       {
@@ -67,25 +67,26 @@
       },
       {
         "name": "Robotics",
-        "title": "Robotics and automation",
-        "caption": "Robotic gripper",
-        "description": "We integrate sensors, actuators and software so machines can handle parts, run tests and record measurements.",
-        "details": "A robotic workcell depends on more than the arm. We connect grippers and instruments to control software, model operations in simulation and use software agents where a task can be checked.",
+        "title": "Robotic manufacturing cells",
+        "caption": "Robotic manufacturing cell",
+        "description": "We build automated mixed manufacturing cells for high-throughput production. Robots connect different operations within the cell.",
+        "details": "Start with the part and follow it through each operation. We coordinate the robots, fixtures and controls so a part reaches the next station in the right position and at the right time.",
         "features": [
-          "Robotic handling and motion control",
-          "Machine vision and instrument integration",
-          "Simulation and AI-assisted workflows"
+          "Robotic loading and transfer",
+          "Coordination of machines and fixtures",
+          "Inspection and process control"
         ]
       }
     ],
     "simulation": {
       "title": "Simulation and software agents",
-      "description": "We use digital twins and Unreal Engine to model a workcell before connecting its hardware. Software agents can run test sequences, collect measurements and flag a mismatch for an operator to review."
-    }
+      "description": "We use digital twins and Unreal Engine to model a cell. When an operation takes longer than expected, a simulation can show which stations will have to wait."
+    },
+    "cellAction": "See how the cell works"
   },
   "about": {
     "title": "Old World Labs",
-    "intro": "Nick Liverman founded Old World Labs in 2012 to build high-resolution 3D printers. The same work in optics, materials and motion control now shapes our custom hardware and robotics.",
+    "intro": "Nick Liverman founded Old World Labs in 2012 to build high-resolution 3D printers. Today we also build microfluidic hardware and automated mixed manufacturing cells for high-throughput production.",
     "founder": "Meet Nick Liverman",
     "timeline": "Engineering milestones",
     "events": [
@@ -122,12 +123,12 @@
   "contact": {
     "title": "Start a project",
     "prompt": "What are you building?",
-    "intro": "Tell us about the part, machine or process you have in mind. A sketch, a target tolerance or a description of what’s getting in the way is a useful start.",
+    "intro": "Tell us about the part, machine or process. For a robotic cell, list the operations you want to combine and how many finished parts you need per shift.",
     "subject": "Project inquiry",
     "include": "What to include",
     "details": [
       "Part geometry, material and the smallest feature that matters",
-      "Equipment, interfaces and constraints",
+      "Operations to combine, equipment already in place and time spent at each station",
       "Desired quantity, timeline and acceptance criteria"
     ],
     "faq": "Common questions",
@@ -135,6 +136,10 @@
       {
         "q": "Can I start with an idea or a drawing?",
         "a": "Yes. Send the objective, the constraints you know and how you’ll judge the first prototype. We can discuss a practical first test."
+      },
+      {
+        "q": "How do we start planning a robotic cell?",
+        "a": "Send a short description of how the part moves through production, what makes a part acceptable and where it waits. Include your target output per shift. Estimates are fine."
       },
       {
         "q": "Can you work with existing equipment?",
@@ -148,8 +153,8 @@
   },
   "meta": {
     "home": "Precision Lithography & Manufacturing R&D",
-    "description": "Old World Labs builds precision hardware. Explore nanolithography and microlithography research, 3D printing and high-throughput automation for high-mix production.",
-    "services": "Precision 3D Printing, Microfluidics and Robotics",
+    "description": "Old World Labs builds automated mixed manufacturing cells for high-throughput production and researches precision nanolithography and microlithography.",
+    "services": "Robotic Manufacturing Cells, 3D Printing & Microfluidics",
     "about": "About the Lab",
     "blog": "Manufacturing Research and Field Notes",
     "contact": "Discuss a Hardware Project"

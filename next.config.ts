@@ -7,6 +7,15 @@ const nextConfig: NextConfig = {
     formats: ["image/webp"],
     qualities: [75, 87, 88],
   },
+  async redirects() {
+    return [
+      {
+        source: "/tools/high-mix-shift-planner.xlsx",
+        destination: "/tools/manufacturing-cell-planner.xlsx",
+        permanent: true,
+      },
+    ];
+  },
   async headers() {
     return [
       {

@@ -1,48 +1,49 @@
-export const sampleShift = {
-  shift: "450",
-  changes: "4",
-  setup: "15",
-  cycle: "45",
-  yield: "95",
+export const sampleCell = {
+  shift: "420",
+  a: "8",
+  b: "12",
+  c: "6",
+  transfer: "2",
+  yield: "97",
 };
 
-type Inputs = typeof sampleShift;
+type Inputs = typeof sampleCell;
 
-// Scale the entered decimals together so e.g. 0.3 min − 0.1 min
-// still admits exactly twelve 1-second cycles before applying yield.
-export function estimateShift(input: Inputs) {
-  const parts = Object.values(input).map((v) => v.trim().replace(",", "."));
-  if (parts.some((v) => !/^(?:\d+\.?\d*|\.\d+)$/.test(v) || v.length > 18)) {
-    return null;
-  }
-  const places = Math.max(...parts.map((v) => v.split(".")[1]?.length ?? 0));
-  const scale = BigInt(10) ** BigInt(places);
-  const scaled = (value: string) => {
-    const [whole, fraction = ""] = value.trim().replace(",", ".").split(".");
-    return BigInt(whole + fraction.padEnd(places, "0"));
-  };
-  const shift = scaled(input.shift);
-  const cycle = scaled(input.cycle);
-  const changeValue = scaled(input.changes);
-  const setup = scaled(input.setup);
-  const yieldValue = scaled(input.yield);
+// Work in ten-thousandths so a cycle that ends exactly at the end of
+// the shift is included, even for decimal seconds and fractional yields.
+const scale = 10_000;
+function read(value: string) {
+  const normalized = value.trim().replace(",", ".");
+  if (!/^(?:\d{1,9}(?:\.\d{0,4})?|\.\d{1,4})$/.test(normalized)) return NaN;
+  return Math.round(Number(normalized) * scale);
+}
+
+// A filled, synchronous cell releases one part per index. The three
+// stations work on different parts in parallel, then all transfer together.
+export function estimateCell(input: Inputs) {
+  const minutes = read(input.shift);
+  const stations = [input.a, input.b, input.c].map(read);
+  const transfer = read(input.transfer);
+  const yieldRate = read(input.yield);
   if (
-    shift <= 0 ||
-    cycle <= 0 ||
-    changeValue % scale ||
-    yieldValue > BigInt(100) * scale
+    !minutes ||
+    stations.some((value) => !value) ||
+    !Number.isFinite(transfer) ||
+    !Number.isFinite(yieldRate) ||
+    yieldRate > 100 * scale
   )
     return null;
-  const changes = changeValue / scale;
-  const run = (count: bigint) => {
-    const available = shift - count * setup;
-    const minutes = available > 0 ? available : BigInt(0);
-    const cycles = (minutes * BigInt(60)) / cycle;
-    const accepted = (cycles * yieldValue) / (BigInt(100) * scale);
-    return { minutes: Number(minutes) / Number(scale), cycles, accepted };
+  const longest = Math.max(...stations);
+  const cycle = longest + transfer;
+  const cycles = BigInt(minutes * 60) / BigInt(cycle);
+  const accepted = (cycles * BigInt(yieldRate)) / BigInt(100 * scale);
+  const slowest = ["A", "B", "C"].filter((_, i) => stations[i] === longest);
+  return {
+    cycle: cycle / scale,
+    cycles,
+    accepted,
+    slowest,
+    busy: stations.map((duration) => duration / cycle),
+    transfer: transfer / cycle,
   };
-  const result = run(changes);
-  const gain =
-    changes > 0 ? run(changes - BigInt(1)).accepted - result.accepted : null;
-  return { ...result, gain };
 }

@@ -21,7 +21,7 @@
   "images": {
     "precision": "Eine orangefarbene Gyroidstruktur auf einer Bauplattform unter einem optischen Kopf.",
     "microfluidics": "Zwei Schläuche führen zu einer transparenten Platte mit verzweigten Mikrokanälen.",
-    "robotics": "Ein Robotergreifer hält ein zylindrisches Teil über einer runden Aufnahme.",
+    "robotics": "Zwei Roboterarme bedienen die Vorrichtungen eines Rundschalttischs mit mehreren Bearbeitungsstationen.",
     "lab": "Skizze eines Labortisches mit Portal und optischer Baugruppe.",
     "lattice": "Nahaufnahme miteinander verbundener Öffnungen in einer gekrümmten Gitterstruktur.",
     "mirrors": "Reihen geneigter quadratischer Spiegel reflektieren Licht in verschiedene Richtungen.",
@@ -31,14 +31,14 @@
     "eyebrow": "Entwicklung seit 2012",
     "line1": "Präzision in",
     "line2": "der Fertigung",
-    "description": "Wir entwickeln 3D-Drucker, Mikrofluidik-Prototypen und Roboter. Wir forschen zu Lithografie und variantenreicher Fertigung.",
+    "description": "Wir bauen Präzisions-3D-Drucker und automatisierte Fertigungszellen, die mehrere Verfahren für hohen Durchsatz verbinden. Wir forschen zu Lithografie und Mikrofluidik.",
     "primary": "Kompetenzen ansehen",
     "secondary": "Zur Forschung",
     "render": "Konzeptdarstellung"
   },
   "services": {
     "title": "Was wir entwickeln",
-    "intro": "Wir entwickeln Bauteile, die Maschinen für ihre Fertigung und die passende Steuerungssoftware. Zeigen Sie uns eine Zeichnung, ein Muster oder einen Prozess, den Sie verbessern möchten.",
+    "intro": "Wir bauen 3D-Drucker, mikrofluidische Systeme und automatisierte Fertigungszellen. Beschreiben Sie Ihr Bauteil und den benötigten Durchsatz.",
     "more": "Alle Kompetenzen",
     "items": [
       {
@@ -67,25 +67,26 @@
       },
       {
         "name": "Robotik",
-        "title": "Robotik und Automatisierung",
-        "caption": "Robotergreifer",
-        "description": "Wir integrieren Sensorik, Antriebe und Software, damit Maschinen Bauteile handhaben, Prüfungen ausführen und Messwerte erfassen können.",
-        "details": "In einer Roboterzelle müssen Greifer, Messgeräte und Steuerungssoftware zusammenspielen. Wir simulieren die Abläufe und setzen Softwareagenten dort ein, wo sich die Ergebnisse überprüfen lassen.",
+        "title": "Robotergestützte Fertigungszellen",
+        "caption": "Roboterzelle",
+        "description": "Wir bauen automatisierte Fertigungszellen für hohen Durchsatz. Roboter verbinden unterschiedliche Fertigungsverfahren in einer Zelle.",
+        "details": "Wir verfolgen den Weg des Bauteils durch jeden Arbeitsgang. Roboter, Vorrichtungen und Steuerung stimmen wir so aufeinander ab, dass das Teil zur richtigen Zeit in der richtigen Lage ankommt.",
         "features": [
-          "Werkstückhandhabung und Bewegungssteuerung",
-          "Bildverarbeitung und Geräteintegration",
-          "Simulation und KI-gestützte Abläufe"
+          "Robotergestützte Beschickung und Übergabe",
+          "Abstimmung von Maschinen und Vorrichtungen",
+          "Prüfung und Prozesssteuerung"
         ]
       }
     ],
     "simulation": {
       "title": "Simulation und Softwareagenten",
-      "description": "Mit digitalen Zwillingen und der Unreal Engine modellieren wir eine Arbeitszelle vor der Anbindung der Hardware. Softwareagenten können Testabläufe ausführen, Messwerte erfassen und Abweichungen zur Prüfung melden."
-    }
+      "description": "Mit digitalen Zwillingen und der Unreal Engine simulieren wir eine Zelle. Dauert ein Schritt länger als geplant, sehen wir, welche Stationen warten müssen."
+    },
+    "cellAction": "So arbeitet die Zelle"
   },
   "about": {
     "title": "Old World Labs",
-    "intro": "Nick Liverman gründete Old World Labs 2012, um hochauflösende 3D-Drucker zu bauen. Unsere Erfahrungen mit Optik, Werkstoffen und Bewegungssteuerung fließen heute in kundenspezifische Hardware und Robotik ein.",
+    "intro": "Nick Liverman gründete Old World Labs 2012 für den Bau hochauflösender 3D-Drucker. Heute bauen wir auch mikrofluidische Systeme und automatisierte Fertigungszellen für hohen Durchsatz.",
     "founder": "Über Nick Liverman",
     "timeline": "Meilensteine der Entwicklung",
     "events": [
@@ -122,12 +123,12 @@
   "contact": {
     "title": "Projekt anfragen",
     "prompt": "Was möchten Sie bauen?",
-    "intro": "Erzählen Sie uns von Ihrem Bauteil, Ihrer Maschine oder Ihrem Prozess. Eine Skizze, eine Zieltoleranz oder eine Beschreibung der Schwierigkeit ist ein guter Anfang.",
+    "intro": "Beschreiben Sie das Teil, die Maschine oder das Verfahren. Für eine Roboterzelle nennen Sie bitte die gewünschten Arbeitsgänge und die benötigte Stückzahl pro Schicht.",
     "subject": "Projektanfrage",
     "include": "Hilfreiche Angaben",
     "details": [
       "Bauteilgeometrie, Werkstoff und kleinstes entscheidendes Detail",
-      "Anlagen, Schnittstellen und Einschränkungen",
+      "Zu kombinierende Verfahren, vorhandene Maschinen und Bearbeitungszeiten je Station",
       "Stückzahl, Zeitplan und Abnahmekriterien"
     ],
     "faq": "Häufige Fragen",
@@ -135,6 +136,10 @@
       {
         "q": "Reicht eine Idee oder eine Zeichnung aus?",
         "a": "Ja. Beschreiben Sie das Ziel, bekannte Randbedingungen und die Kriterien für den ersten Prototyp. Gemeinsam können wir einen ersten Versuch planen."
+      },
+      {
+        "q": "Wie beginnt die Planung einer Roboterzelle?",
+        "a": "Schildern Sie den Weg des Teils, die Prüfkriterien und die Wartezeiten. Geben Sie die gewünschte Zahl an Gutteilen pro Schicht an. Schätzwerte genügen."
       },
       {
         "q": "Können Sie vorhandene Geräte einbinden?",
@@ -148,8 +153,8 @@
   },
   "meta": {
     "home": "Präzisionslithografie und Fertigungsforschung",
-    "description": "Old World Labs entwickelt Präzisionshardware. Erfahren Sie mehr über Nano- und Mikrolithografie, 3D-Druck und die Automatisierung variantenreicher Fertigung.",
-    "services": "Präziser 3D-Druck, Mikrofluidik und Robotik",
+    "description": "Old World Labs baut automatisierte Fertigungszellen für hohen Durchsatz und forscht an Verfahren der Nano- und Mikrolithografie.",
+    "services": "Roboterzellen, 3D-Druck und Mikrofluidik",
     "about": "Über das Unternehmen",
     "blog": "Forschung und Praxisberichte zur Fertigung",
     "contact": "Hardwareprojekt besprechen"

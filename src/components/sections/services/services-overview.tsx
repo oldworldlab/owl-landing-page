@@ -3,6 +3,7 @@ import Link from "next/link";
 import { ArrowRight, Plus } from "lucide-react";
 import type { Dictionary } from "@/app/[lang]/dictionaries";
 import { artwork, capabilities } from "@/config/site";
+import { cellPath } from "@/data/research";
 import { blogPosts, postPath } from "@/data/blogPosts";
 
 export function ServicesOverview({
@@ -55,10 +56,10 @@ export function ServicesOverview({
                 ))}
               </ul>
               <Link
-                href={`/${lang}${postPath(blogPosts[i])}`}
+                href={`/${lang}${id === "robotics" ? cellPath : postPath(blogPosts[i])}`}
                 className="text-action"
               >
-                {blog.read}
+                {id === "robotics" ? services.cellAction : blog.read}
                 <ArrowRight />
               </Link>
             </div>

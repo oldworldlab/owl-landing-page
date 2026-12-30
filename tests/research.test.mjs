@@ -4,7 +4,7 @@ import { legacyRoutes } from "../src/data/legacy.ts";
 import { test } from "node:test";
 import { readFileSync } from "node:fs";
 import { checkGeometry, geometryExamples } from "../src/lib/geometry.ts";
-import { estimateShift, sampleShift } from "../src/lib/throughput.ts";
+import { estimateCell, sampleCell } from "../src/lib/throughput.ts";
 
 test("Legacy paths have direct local targets with a matching article or page", () => {
   assert.equal(legacyRoutes.get("/about-us"), "/about");
@@ -105,49 +105,116 @@ test("Invalid or missing dimensions never yield a plausible result", () => {
   }
 });
 
-test("Changeovers consume time once, then only complete cycles count", () => {
-  assert.deepEqual(estimateShift(sampleShift), {
-    minutes: 390,
-    cycles: 520n,
-    accepted: 494n,
-    gain: 19n,
-  });
-  assert.deepEqual(
-    estimateShift({
-      ...sampleShift,
-      shift: "0.3",
-      changes: "1",
-      setup: "0,1",
-      cycle: "1",
-      yield: "100",
-    }),
-    { minutes: 0.2, cycles: 12n, accepted: 12n, gain: 6n },
+test("A full cell works in parallel, then indexes once per output part", () => {
+  const result = estimateCell(sampleCell);
+  assert.equal(result.cycle, 14);
+  assert.deepEqual(result.slowest, ["B"]);
+  assert.equal(result.cycles, 1800n);
+  assert.equal(result.accepted, 1746n);
+  assert.deepEqual(result.busy, [8 / 14, 12 / 14, 6 / 14]);
+  assert.equal(result.transfer, 2 / 14);
+  assert.equal(
+    estimateCell({ ...sampleCell, c: "2" }).accepted,
+    result.accepted,
   );
-  assert.deepEqual(
-    estimateShift({
-      ...sampleShift,
-      shift: "1",
-      changes: "0",
-      cycle: "7",
-      yield: "93.75",
-    }),
-    { minutes: 1, cycles: 8n, accepted: 7n, gain: null },
-  );
-  assert.equal(estimateShift({ ...sampleShift, yield: "0" }).accepted, 0n);
-  assert.equal(estimateShift({ ...sampleShift, changes: "30" }).minutes, 0);
-  assert.equal(estimateShift({ ...sampleShift, changes: "31" }).gain, 0n);
+  assert.equal(estimateCell({ ...sampleCell, b: "10" }).accepted, 2037n);
+  assert.equal(estimateCell({ ...sampleCell, transfer: "0" }).accepted, 2037n);
 });
 
-test("Invalid shifts, cycles, counts, setup or yield return no estimate", () => {
-  for (const [name, bad] of Object.entries({
-    shift: ["", "0", "-1"],
-    changes: ["1.1", "-3"],
-    cycle: ["0", "", "NaN", "1e-3"],
-    setup: ["-0.5"],
-    yield: ["101", "-0.2", ""],
-  })) {
-    for (const value of bad)
-      assert.equal(estimateShift({ ...sampleShift, [name]: value }), null);
+test("Station ties, decimal seconds, whole cycles and yield stay exact", () => {
+  const result = estimateCell({
+    ...sampleCell,
+    shift: "0,3",
+    a: ".2",
+    b: "0.2",
+    c: "0.2",
+    transfer: "0.1",
+    yield: "95",
+  });
+  assert.equal(result.cycle, 0.3);
+  assert.deepEqual(result.slowest, ["A", "B", "C"]);
+  assert.equal(result.cycles, 60n);
+  assert.equal(result.accepted, 57n);
+  const slow = estimateCell({
+    ...sampleCell,
+    shift: "1",
+    a: "11",
+    b: "4",
+    c: "11",
+    transfer: "1.5",
+    yield: "99.99",
+  });
+  assert.deepEqual(slow.slowest, ["A", "C"]);
+  assert.equal(slow.cycles, 4n);
+  assert.equal(slow.accepted, 3n);
+  assert.equal(estimateCell({ ...sampleCell, shift: "0.1" }).accepted, 0n);
+  assert.equal(estimateCell({ ...sampleCell, yield: "0" }).accepted, 0n);
+  assert.equal(estimateCell({ ...sampleCell, yield: "100" }).accepted, 1800n);
+  assert.equal(
+    estimateCell({
+      ...sampleCell,
+      shift: "999999999",
+      a: ".0001",
+      b: ".0001",
+      c: ".0001",
+      transfer: "0",
+      yield: "99.9999",
+    }).accepted,
+    599999399400000n,
+  );
+});
+
+test("Invalid or missing entries return no estimate", () => {
+  for (const field of Object.keys(sampleCell)) {
+    for (const bad of [
+      "",
+      "  ",
+      "-1",
+      "Infinity",
+      "NaN",
+      "9e5",
+      "1.1.1",
+      "1.00001",
+      "1234567890",
+    ]) {
+      assert.equal(estimateCell({ ...sampleCell, [field]: bad }), null);
+    }
+  }
+  for (const field of ["shift", "a", "b", "c"])
+    assert.equal(estimateCell({ ...sampleCell, [field]: "0" }), null);
+  assert.equal(estimateCell({ ...sampleCell, yield: "100.0001" }), null);
+});
+
+test("Cell content separates services and examples and avoids high-mix claims", () => {
+  for (const lang of ["en", "de", "es", "fr", "ja", "ru", "zh"]) {
+    const root = new URL("../src/messages/", import.meta.url);
+    const main = JSON.parse(readFileSync(new URL(lang + ".json", root)));
+    const guide = JSON.parse(
+      readFileSync(new URL("research/" + lang + ".json", root)),
+    );
+    assert.equal(guide.cell.area, main.services.items[2].name);
+    assert.equal(guide.calc.legend.length, 3);
+    assert(guide.cell.study && guide.cell.brief && main.services.cellAction);
+    assert(
+      guide.automation.example.includes("A") &&
+        guide.automation.example.includes("C"),
+    );
+    for (const key of Object.keys(sampleCell)) assert(guide.calc[key]);
+    if (lang === "en") {
+      assert.equal(
+        guide.automation.title,
+        "Automated mixed manufacturing cells",
+      );
+      assert.match(
+        main.hero.description,
+        /automated mixed manufacturing cells/,
+      );
+      assert.match(guide.automation.lead, /high-throughput manufacturing/);
+      assert.doesNotMatch(
+        JSON.stringify([guide, main]),
+        /high-mix|changeover/i,
+      );
+    }
   }
 });
 

@@ -14,7 +14,7 @@ export const siteConfig = {
   founderUrl: "https://www.nickliverman.com",
   founderX: "https://x.com/parallelao",
   description:
-    "Explore Old World Labs research in precision lithography, 3D printing, microfluidics and automation for high-mix manufacturing.",
+    "Old World Labs builds precision 3D printers, microfluidic hardware and automated mixed manufacturing cells for high-throughput production.",
   openGraphImage: "/share.jpg",
   sameAs: [
     "https://www.youtube.com/@oldworldlabs",
@@ -26,7 +26,7 @@ export const siteConfig = {
 export const artwork = {
   precision: "/images/hero/precision.webp",
   microfluidics: "/images/hero/microfluidics.webp",
-  robotics: "/images/hero/robotics.webp",
+  robotics: "/images/hero/robotic-stations.webp",
   lab: "/images/about/lab.webp",
   lattice: "/images/blog/lattice-detail.webp",
   mirrors: "/images/blog/mirrors.webp",

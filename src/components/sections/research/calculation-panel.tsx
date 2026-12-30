@@ -1,9 +1,10 @@
 "use client";
-import { useEffect, useState, type CSSProperties } from "react";
+import { useEffect, useState, type CSSProperties, type ReactNode } from "react";
 import { RotateCcw } from "lucide-react";
 import "./calculator.css";
 
 interface CalculationPanelProps {
+  children?: ReactNode;
   fields: {
     name: string;
     label: string;
@@ -25,6 +26,7 @@ interface CalculationPanelProps {
 }
 
 export function CalculationPanel({
+  children,
   fields,
   reset,
   resetLabel,
@@ -79,6 +81,7 @@ export function CalculationPanel({
               >
                 {result.value}
               </strong>
+              {children}
               <dl>
                 {result.details.map(({ name, label, value }) => (
                   <div key={name}>

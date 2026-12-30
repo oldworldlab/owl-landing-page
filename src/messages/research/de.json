@@ -62,25 +62,26 @@
     }
   },
   "calc": {
-    "title": "Durchsatzrechner",
-    "intro": "Schätzen Sie, wie viele Teile pro Schicht die Prüfung bestehen. Die Startwerte sind frei gewählte Beispiele. Die Berechnung erfolgt im Browser.",
-    "shift": "Verfügbare Schichtzeit (min)",
-    "changes": "Umrüstungen pro Schicht",
-    "setup": "Minuten pro Umrüstung",
-    "cycle": "Sekunden pro Teil am Engpass",
-    "yield": "Gutanteil im ersten Durchlauf (%)",
-    "reset": "Beispiel zurücksetzen",
+    "title": "Durchsatz der Zelle",
+    "intro": "Variieren Sie die Zeiten der drei Stationen und beobachten Sie, welche den Takt vorgibt. Die Beispielwerte sind fiktiv. Alle Eingaben bleiben im Browser.",
+    "shift": "Nettofertigungszeit (min)",
+    "a": "Station A (s)",
+    "b": "Station B (s)",
+    "c": "Station C (s)",
+    "transfer": "Gemeinsamer Transfer (s)",
+    "yield": "Gutteilquote im ersten Durchlauf (%)",
     "result": "Geschätzte Gutteile pro Schicht",
-    "time": "Laufzeit (min)",
-    "starts": "Vollständige Zyklen",
-    "gain": "Zusätzliche Gutteile bei einer Umrüstung weniger",
-    "formula": "Ziehen Sie die Rüstzeit von den verfügbaren Minuten ab. Rechnen Sie die Restzeit in Sekunden um und teilen Sie sie durch die Zykluszeit. Multiplizieren Sie die vollständigen Zyklen mit dem Gutanteil im ersten Durchlauf und runden Sie ab.",
-    "scope": "Das Modell setzt ein Teil pro Zyklus und einen gleichbleibenden Engpass voraus. Ziehen Sie Pausen und andere Stillstände vorher ab. Bei unterschiedlichen Zykluszeiten rechnen Sie je Los und zählen jede Umrüstung nur einmal.",
-    "invalid": "Schicht- und Zykluszeit müssen positiv sein. Geben Sie für die Umrüstungen eine ganze Zahl ab null, für die Rüstzeit mindestens null und für den Gutanteil 0 bis 100 % ein.",
-    "full": "Die Umrüstungen beanspruchen die gesamte Schicht. Verkürzen Sie die Rüstzeit oder reduzieren Sie die Anzahl der Wechsel.",
-    "workbookNote": "Vergleichen Sie bis zu zehn Lose mit unterschiedlichen Taktzeiten, Rüstzeiten und Gutteilquoten.",
-    "workbook": "Schichtplaner herunterladen (XLSX, Englisch)",
+    "cycle": "Taktzeit der Zelle (s)",
+    "slowest": "Langsamste Station",
+    "starts": "Vollständige Takte",
+    "formula": "Addieren Sie die Transferzeit zur längsten Stationszeit. Teilen Sie die Nettozeit in Sekunden durch die Taktzeit. Multiplizieren Sie die Zahl voller Takte mit der Gutteilquote und runden Sie ab.",
+    "scope": "Drei Stationen arbeiten gleichzeitig an verschiedenen Teilen. Danach erfolgt ein gemeinsamer Transfer. Die gefüllte Zelle liefert ein Teil pro Takt. Ziehen Sie Anlauf, Pausen, Stillstände und Auslauf ab.",
+    "invalid": "Bitte positive Schicht- und Stationszeiten, eine Transferzeit ab null und eine Quote von 0 bis 100 % eingeben. Maximal vier Nachkommastellen.",
+    "workbookNote": "Vergleichen Sie zwei Zellkonzepte und planen Sie eine Schicht.",
+    "workbook": "Zellenplaner laden (XLSX, Englisch)",
     "jump": "Durchsatz berechnen",
+    "legend": ["Arbeit", "Warten", "Transfer"],
+    "reset": "Beispiel zurücksetzen",
     "js": "Aktivieren Sie JavaScript, um die Werte zu ändern, oder nutzen Sie die folgende Rechenregel."
   },
   "nano": {
@@ -93,11 +94,7 @@
     "question": "Welches Maß bestimmt die Funktion?",
     "explanation": "Nanolithografie erzeugt Strukturen im Nanometerbereich. Bei einem Gitter beschreibt die Linienbreite einen einzelnen Steg. Die Periode ist der Abstand zwischen gleichartigen Punkten benachbarter Stege. Eine größere Linienbreite kann den Spalt bei gleicher Periode schließen.",
     "example": "Geben Sie für ein optisches Gitter den kleinsten freien Spalt und die Messhöhe an. Bei schrägen Seitenwänden kann eine Brücke am Grund in der Draufsicht verborgen bleiben.",
-    "legend": [
-      "Linienbreite",
-      "Freier Spalt",
-      "Periode"
-    ],
+    "legend": ["Linienbreite", "Freier Spalt", "Periode"],
     "steps": [
       [
         "Endmaß festlegen",
@@ -131,11 +128,7 @@
     "question": "Wo bleibt die Abbildung maßhaltig?",
     "explanation": "Ein digitales Mikrospiegelarray (DMD) lenkt Licht und erzeugt ein programmierbares Muster. Bei der planaren Fotolithografie verändert die Belichtung einen Fotolack auf dem Substrat. Bei der Projektionsmikrostereolithografie härten aufeinanderfolgende Belichtungen Harzschichten zu einem 3D-Bauteil aus.",
     "example": "Betrachten Sie einen Mikrokanal, der zwei Belichtungsfelder verbindet. Bilden Sie dieselbe Öffnung in der Mitte und in den Ecken ab. Führen Sie den Kanal dann über die Feldgrenze und prüfen Sie den Übergang auf Versatz oder Verschluss.",
-    "legend": [
-      "Feldmitte",
-      "Eckmarken",
-      "Feldgrenze"
-    ],
+    "legend": ["Feldmitte", "Eckmarken", "Feldgrenze"],
     "steps": [
       [
         "Referenz festlegen",
@@ -160,38 +153,38 @@
     ]
   },
   "automation": {
-    "title": "Fertigung mit hohem Durchsatz",
-    "meta": "Automatisierung für variantenreiche Fertigung",
-    "summary": "Schätzen Sie die Gutteile pro Schicht und ermitteln Sie Zeitverluste beim Umrüsten.",
-    "description": "Planen Sie die Automatisierung einer variantenreichen Fertigung mit hohem Durchsatz. Berechnen Sie die Schichtleistung aus Zykluszeit, Umrüstungen und Gutanteil.",
-    "lead": "Bei vielen Varianten kann selbst ein schneller Roboter lange auf eine Vorrichtung, ein Programm oder die Erstteilfreigabe warten. Beginnen Sie mit der Zahl der Gutteile, die die gesamte Zelle liefern muss.",
-    "alt": "Robotergreifer beim Umsetzen eines zylindrischen Werkstücks zwischen Aufnahmen auf einem Förderband.",
-    "question": "Wo verliert ein Los Zeit?",
-    "explanation": "Bei variantenreicher Fertigung laufen unterschiedliche Teile über dieselbe Linie. Der Durchsatz erfasst ihre Ausbringung pro Zeiteinheit. Verfolgen Sie den Weg vom Materialeingang bis zur Prüfung und erfassen Sie Wartezeiten zwischen Aufträgen.",
-    "example": "Zwei Varianten nutzen etwa denselben Greifer und unterschiedliche Prüfprogramme. Messen Sie die Zeit vom letzten Gutteil eines Loses bis zum ersten Gutteil des nächsten. Tragen Sie im Rechner nur Stillstandszeiten ein und ziehen Sie den normalen Zyklus dieses ersten Teils ab.",
-    "legend": [],
+    "title": "Automatisierte Fertigungszellen",
+    "meta": "Automatisierte Fertigungszellen für hohen Durchsatz",
+    "summary": "So verbinden Roboter mehrere Fertigungsverfahren in einer Zelle für hohen Durchsatz.",
+    "description": "Old World Labs baut Roboterzellen, die mehrere Fertigungsverfahren verbinden. Berechnen Sie die Schichtleistung aus Stationszeiten, Transfer und Gutteilquote.",
+    "lead": "Old World Labs baut Roboterzellen für hohen Durchsatz. Jede Zelle vereint verschiedene Fertigungsverfahren entlang des Bauteilwegs von der Beschickung bis zur Endprüfung.",
+    "alt": "Zwei Roboter be- und entladen einen Rundschalttisch, der Bauteile zu Werkzeugen und einer Prüfstation transportiert.",
+    "question": "Was bestimmt den Takt?",
+    "explanation": "Verfolgen Sie erst ein Teil und dann mehrere gleichzeitig. Welche Arbeitsschritte können parallel laufen? Welche Stationen warten beim Transport? Davon hängt ab, in welchem Abstand ein fertiges Teil die Zelle verlässt.",
+    "example": "Beispiel mit Rundschalttisch. Bei A legt ein Roboter ein Gehäuse ein, bei B presst eine Presse einen Einsatz in ein zweites und bei C prüft eine Kamera ein drittes. Der Tisch dreht erst weiter, wenn alle Stationen frei sind. Braucht die Presse am längsten, bringt eine schnellere Kamera keinen zusätzlichen Ausstoß.",
     "steps": [
       [
-        "Eine typische Schicht abbilden",
-        "Erfassen Sie Teilefamilien, Losgrößen und die tatsächliche Reihenfolge. Trennen Sie Handhabung, Bearbeitung, Prüfung und Wartezeit, damit parallele Vorgänge korrekt eingehen."
+        "Bauteilweg erfassen",
+        "Notieren Sie die Arbeitsgänge, die jeweilige Aufnahme und die Übergabe an Roboter oder Maschine. Was muss vor dem Weitertransport geprüft werden?"
       ],
       [
-        "Umrüstungen vergleichen",
-        "Starten Sie mit einer bekannten Variante, wechseln Sie und kehren Sie zur ersten zurück. Erfassen Sie in beiden Richtungen Vorrichtungswechsel, Programmwahl, Kalibrierung und Erstteilprüfung."
+        "Stationen messen",
+        "Tragen Sie Bearbeitung, Wartezeiten und Transport auf einer Zeitachse ein. Welche Schritte überlappen sich? Brauchen zwei Stationen gleichzeitig denselben Roboter?"
       ],
       [
-        "Wiederanlauf erproben",
-        "Planen Sie ein Ausschussteil und ein fehlendes Bauteil ein. Legen Sie fest, wie die Zelle stoppt, das betroffene Teil kennzeichnet, weiterarbeitet und das nächste Gutteil prüft."
+        "Gutteile zählen",
+        "Vergleichen Sie vollständige Takte mit bestandenen Prüfungen. Erfassen Sie auch fehlgeschlagene Übergaben, Ausschuss und die Dauer der Störungsbehebung."
       ]
     ],
-    "outcome": "Vergleichen Sie Gutteile pro Schicht, Rüstverluste und Ausschuss je Variante. Ein schnellerer Vorrichtungswechsel kann mehr Zeit sparen als ein schnellerer Greifvorgang. Prüfen Sie den geplanten Produktmix vor der Auslegung einer neuen Zelle.",
-    "record": "Old World Labs stellte auf der CES 2025 Arbeiten zu Softwareagenten und Robotersystemen vor. Eine Produktionszelle erfordert eigene Versuche zu Takt, Qualität und Wiederanlauf.",
-    "method": "Das NIST untersucht, wie sich Roboter bei kleinen Losen und vielen Varianten an neue Aufgaben und Vorrichtungen anpassen.",
+    "outcome": "Wartet eine Station häufig auf den Roboter, prüfen Sie die Reihenfolge der Übergaben. Arbeiten alle anderen Stationen schneller, lohnt sich ein genauer Blick auf den längsten Arbeitsschritt.",
+    "record": "Old World Labs präsentierte auf der CES 2025 Softwareagenten für Roboter und virtuelle Umgebungen. Die abgebildete Zelle ist eine Konzeptdarstellung.",
+    "method": "Das NIST beschreibt eine Versuchszelle, in der zwei Roboter Teile durch vier simulierte Bearbeitungsstationen transportieren.",
     "prompts": [
-      "Welche Teilefamilien, Losgrößen und Schichtziele sind maßgeblich?",
-      "Wo wartet die Linie und was ändert sich von Los zu Los?",
-      "Wann ist ein Teil gut und wie behandeln Sie Ausschuss?"
-    ]
+      "Welche Verfahren soll die Zelle in welcher Reihenfolge verbinden?",
+      "Wie wird das Teil gehalten, und wie lange dauern Bearbeitung und Übergabe?",
+      "Wie viele Gutteile benötigen Sie pro Schicht und welche Prüfkriterien gelten?"
+    ],
+    "legend": []
   },
   "hybrid": {
     "title": "Hybride Fertigung",
@@ -201,13 +194,9 @@
     "lead": "Ein gedrucktes Gehäuse braucht womöglich einen Innenkanal und eine ebene Dichtfläche. Hybride Fertigung ordnet jeder Struktur ein Verfahren zu und erhält die Ausrichtung über mehrere Arbeitsgänge hinweg.",
     "alt": "Schaftfräser über einem bearbeiteten Flansch mit sichtbaren Auftragsschichten unter der Kante.",
     "question": "Was muss beim Umspannen erhalten bleiben?",
-    "explanation": "Ein hybrider Prozess kombiniert Verfahren am selben Teil, etwa additive Fertigung mit anschließender CNC-Bearbeitung. Eine variantenreiche Linie verarbeitet unterschiedliche Entwürfe. Eine Zelle kann beides leisten. Hier geht es zuerst darum, dasselbe Teil erneut zu positionieren.",
+    "explanation": "In diesem Beispiel wird ein gedruckter Verteiler auf einer CNC-Fräse nachbearbeitet. Beide Arbeitsgänge brauchen denselben Bezug, damit die bearbeitete Fläche zum gedruckten Kanal passt.",
     "example": "Lassen Sie am Verteiler ein Aufmaß auf der Dichtfläche und halten Sie den Anschluss zugänglich. Positionieren Sie das Teil über eine stabile Bezugsfläche. Prüfen Sie vor dem Abtrag die Lage des Kanals relativ zu diesem Bezug.",
-    "legend": [
-      "Bearbeitungsaufmaß",
-      "Fertige Fläche",
-      "Auflagebezug"
-    ],
+    "legend": ["Bearbeitungsaufmaß", "Fertige Fläche", "Auflagebezug"],
     "steps": [
       [
         "Verfahren zuordnen",
@@ -230,5 +219,10 @@
       "Welches Material und welche Prozessfolge erwägen Sie?",
       "Welche Flächen eignen sich als Bezug und wie prüfen Sie das Ergebnis?"
     ]
+  },
+  "cell": {
+    "area": "Robotik",
+    "study": "Eine Fertigungszelle bewerten",
+    "brief": "Zelle besprechen"
   }
 }

@@ -18,11 +18,7 @@
     "nano": {
       "title": "Line and space calculator",
       "jump": "Check a gap",
-      "fields": [
-        "Linewidth (nm)",
-        "Initial gap (nm)",
-        "Growth per edge (nm)"
-      ],
+      "fields": ["Linewidth (nm)", "Initial gap (nm)", "Growth per edge (nm)"],
       "result": "Remaining gap (nm)",
       "detail": "Pitch (nm)",
       "formula": "Pitch is the original linewidth plus the gap. If both lines widen equally on each side, subtract twice the growth per edge from the original gap.",
@@ -62,25 +58,26 @@
     }
   },
   "calc": {
-    "title": "Throughput calculator",
-    "intro": "Estimate how many parts pass inspection in a shift. The starting values are fictional. All calculations stay in this browser.",
-    "shift": "Available shift time (min)",
-    "changes": "Changeovers per shift",
-    "setup": "Minutes per changeover",
-    "cycle": "Seconds per part at the bottleneck",
+    "title": "Cell throughput calculator",
+    "intro": "Try the three-station example. Change a station time to see which step sets the pace. The values are fictional and stay in your browser.",
+    "shift": "Net production time (min)",
+    "a": "Station A (s)",
+    "b": "Station B (s)",
+    "c": "Station C (s)",
+    "transfer": "Shared transfer time (s)",
     "yield": "First-pass yield (%)",
-    "reset": "Reset example",
     "result": "Estimated good parts per shift",
-    "time": "Run time (min)",
+    "cycle": "Cell cycle (s)",
+    "slowest": "Slowest station",
     "starts": "Complete cycles",
-    "gain": "Extra good parts with one fewer changeover",
-    "formula": "Subtract changeover time from available minutes. Convert the remainder to seconds and divide by cycle time. Count whole cycles, then apply first-pass yield and round down.",
-    "scope": "Assumes one part per cycle and a steady bottleneck. Exclude breaks and other downtime from available time. For different cycle times, estimate each batch separately and count each changeover once.",
-    "invalid": "Use positive shift and cycle times, a whole number of changeovers, nonnegative setup time and a yield from 0 to 100%.",
-    "full": "Changeovers use the entire shift. Reduce the setup time or the number of changes to make room for production.",
-    "workbookNote": "Compare up to ten batches with different cycle times, setup times and yields.",
-    "workbook": "Download the shift planner (XLSX, English)",
-    "jump": "Try the calculator",
+    "formula": "Add the transfer time to the longest station time. Divide net production seconds by that cycle time and count whole cycles. Apply the first-pass yield and round down.",
+    "scope": "This example assumes three stations work at once on different parts, followed by one shared transfer. The full cell releases one part per cycle. Exclude startup, breaks, stops and shutdown from the run time.",
+    "invalid": "Enter positive times for the shift and all stations, a transfer time of zero or more, and yield from 0 to 100%. Use up to four decimal places.",
+    "workbookNote": "Compare two cell layouts side by side, then plan production for a shift.",
+    "workbook": "Download the cell planner (XLSX, English)",
+    "jump": "Estimate output",
+    "legend": ["Work", "Wait", "Transfer"],
+    "reset": "Reset example",
     "js": "Enable JavaScript to change the example. You can also use the formula below."
   },
   "nano": {
@@ -93,11 +90,7 @@
     "question": "Which dimension controls the design?",
     "explanation": "Nanolithography creates patterns with features on the nanometer scale. On a grating, linewidth describes one ridge. Pitch measures the distance between equivalent points on neighboring ridges. A change in linewidth can close the gap even when the pitch stays constant.",
     "example": "For a proposed optical grating, mark the narrowest clear gap and the height at which to measure it. Sidewalls can slope, so a top view alone may miss a bridge at the base.",
-    "legend": [
-      "Linewidth",
-      "Clear gap",
-      "Pitch"
-    ],
+    "legend": ["Linewidth", "Clear gap", "Pitch"],
     "steps": [
       [
         "Specify the finished feature",
@@ -131,11 +124,7 @@
     "question": "How far does the pattern hold?",
     "explanation": "A digital micromirror device (DMD) steers light to form a programmable pattern. In planar photolithography, light changes a resist on a substrate. In projection microstereolithography, successive exposures cure resin layers to build a 3D part.",
     "example": "Consider a microfluidic channel that crosses two exposure fields. Print the same opening at the center and corners. Then carry the channel over a field boundary and inspect the joint for a step or blockage.",
-    "legend": [
-      "Field center",
-      "Corner targets",
-      "Field boundary"
-    ],
+    "legend": ["Field center", "Corner targets", "Field boundary"],
     "steps": [
       [
         "Establish a reference",
@@ -160,38 +149,38 @@
     ]
   },
   "automation": {
-    "title": "High-throughput manufacturing",
-    "meta": "High-Throughput Automation for High-Mix Manufacturing",
-    "summary": "Compare cycle times, changeovers and yield with a high-mix throughput calculator.",
-    "description": "Plan automated high-throughput manufacturing for a changing mix of parts. Estimate output per shift from cycle time, changeovers and first-pass yield.",
-    "lead": "In high-mix manufacturing, a fast robot can spend much of a shift waiting for a fixture, a recipe or first-part approval. Start with the number of accepted parts the whole cell must deliver.",
-    "alt": "Robotic gripper transferring a cylindrical component between keyed fixtures on a conveyor.",
-    "question": "Where does a batch lose time?",
-    "explanation": "High-mix manufacturing puts many part variants through the same line. Throughput counts what the line delivers over time. A useful automation study follows the complete sequence from incoming stock through inspection, including delays between jobs.",
-    "example": "Suppose two variants share a gripper but use different inspection programs. Time the interval from the last accepted part of one batch to the first accepted part of the next. For the calculator, count only the minutes that stop production and exclude the normal cycle for that first good part.",
-    "legend": [],
+    "title": "Automated mixed manufacturing cells",
+    "meta": "Automated Mixed Manufacturing Cells",
+    "summary": "See how robots connect different operations in a single cell for high-throughput manufacturing.",
+    "description": "Old World Labs builds automated mixed manufacturing cells for high-throughput production. Estimate output per shift from station times, transfers and yield.",
+    "lead": "Old World Labs builds robotic cells for high-throughput manufacturing. Each cell combines different operations along the path a part takes from loading to final inspection.",
+    "alt": "Two robots load and unload a rotary table that carries parts between tools and an inspection station.",
+    "question": "What sets the pace of a cell?",
+    "explanation": "Follow one part through the cell, then watch several parts move at once. Which operations can run together? When a fixture moves, which stations have to wait? The answers determine how often a finished part can leave the cell.",
+    "example": "In this rotary table example, a robot loads a housing at A, a press seats an insert in a second housing at B, and a camera checks a third at C. The table turns when all three stations are clear. If the press finishes last, a faster camera leaves output unchanged.",
     "steps": [
       [
-        "Map a representative shift",
-        "List part families, batch sizes and the actual order of jobs. Record handling, processing, inspection and queue times separately so overlapping stations are counted correctly."
+        "Trace the part",
+        "List the operations, identify what holds the part at each step and mark where a robot or machine takes over. Include the check that allows the part to move on."
       ],
       [
-        "Compare changeovers",
-        "Run a familiar variant, switch to a different one and return to the first. Track fixture swaps, program selection, calibration and first-part checks in both directions."
+        "Time the stations",
+        "Record work, waiting and transfer on one timeline. Check which tasks overlap and whether two stations need the same robot at the same time."
       ],
       [
-        "Test recovery",
-        "Include a rejected part and a missing component in the proposed trial. Define how to stop, identify the affected unit, resume the sequence and verify the next good part."
+        "Count accepted parts",
+        "Compare completed cycles with the parts that pass inspection. Record missed transfers, rejects and time spent clearing a fault before estimating sustained output."
       ]
     ],
-    "outcome": "Compare accepted parts per shift, changeover loss and rejects by variant. A quicker fixture swap may recover more useful time than a faster pick. Repeat the comparison at the expected mix before sizing a new cell.",
-    "record": "Old World Labs presented work on software agents and robotic systems at CES 2025. A production workcell would need its own timing, quality and recovery trials.",
-    "method": "NIST studies how robotic systems adapt to new tasks and fixtures in high-mix, low-volume production.",
+    "outcome": "Use the trial to choose the next change. If a station is always waiting for the shared robot, a different transfer sequence may help. If it stays busy while every other station waits, look at the operation itself.",
+    "record": "Old World Labs presented software agents for robots and virtual environments at CES 2025. The rotary cell pictured here is a concept illustration.",
+    "method": "NIST describes a test cell in which two robots move parts through four simulated machining stations.",
     "prompts": [
-      "Which part families, batch sizes and shift targets matter?",
-      "Where does the line wait, and what changes between batches?",
-      "What defines an accepted part and how are rejects handled?"
-    ]
+      "Which operations should the cell combine, and in what order?",
+      "What holds the part at each station, and how long do the work and transfer take?",
+      "How many parts must pass inspection per shift, and what makes a part acceptable?"
+    ],
+    "legend": []
   },
   "hybrid": {
     "title": "Hybrid manufacturing",
@@ -201,13 +190,9 @@
     "lead": "A printed housing may need an internal passage and a flat sealing face. Hybrid manufacturing assigns each feature to a process and keeps the surfaces aligned as the part moves between operations.",
     "alt": "Helical milling tool above a machined flange with visible deposited layers below the rim.",
     "question": "What must survive the handoff?",
-    "explanation": "A hybrid process combines methods on the same part, for example additive manufacturing followed by CNC machining. A high-mix line handles different part designs. A cell can do both, but the first design problem here is locating the same part twice.",
+    "explanation": "In this example, a printed manifold moves to a CNC mill for finishing. Both operations need a common reference so the finished face lines up with the printed passage.",
     "example": "For a manifold, leave removable stock on the sealing face and keep the port accessible. Locate the part from a stable reference surface, or datum. Check the passage position against that reference before removing material.",
-    "legend": [
-      "Machining allowance",
-      "Finished face",
-      "Locating datum"
-    ],
+    "legend": ["Machining allowance", "Finished face", "Locating datum"],
     "steps": [
       [
         "Assign each feature",
@@ -230,5 +215,10 @@
       "What material and process sequence are you considering?",
       "Which surfaces can locate the part and how will you inspect the result?"
     ]
+  },
+  "cell": {
+    "area": "Robotics",
+    "study": "How to evaluate a cell",
+    "brief": "Discuss a cell"
   }
 }

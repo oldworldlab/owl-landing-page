@@ -9,7 +9,7 @@ import {
 
 const cover = {
   home: "precision",
-  services: "microfluidics",
+  services: "robotics",
   about: "lab",
   blog: "mirrors",
 } as const;

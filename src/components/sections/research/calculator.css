@@ -121,6 +121,63 @@
 .shift-notes p {
   font-size: 1rem;
 }
+
+.cycle-bars {
+  margin: 0.15rem 0 1.45rem;
+  font: 500 0.9rem/1.6 var(--mono);
+  --idle: #727e86;
+  --run: #ff824e;
+  --index: repeating-linear-gradient(120deg, #c6dcec 0 3px, #41586c 3px 5px);
+}
+.cycle-bars > div {
+  display: flex;
+  align-items: center;
+  gap: 0.9rem;
+}
+.cycle-track {
+  display: flex;
+  flex: 1;
+  height: 0.69rem;
+  border-radius: 2px;
+  overflow: hidden;
+  background: var(--idle);
+}
+.cycle-track i,
+.cycle-legend small:first-child::before {
+  background: var(--run);
+}
+.cycle-track b,
+.cycle-legend small:last-child::before {
+  margin-left: auto;
+  background: var(--index);
+}
+.cycle-bars .cycle-legend {
+  flex-wrap: wrap;
+  gap: 0.3rem 1.1rem;
+  margin-top: 0.65rem;
+}
+.cycle-legend small {
+  display: flex;
+  gap: 0.45rem;
+  align-items: center;
+  color: #d8e0e6;
+  font-size: 0.84rem;
+  line-height: 1.35;
+}
+.cycle-legend small::before {
+  content: "";
+  height: 0.68rem;
+  width: 0.68rem;
+  flex-shrink: 0;
+  border-radius: 1px;
+  background: var(--idle);
+}
+@media print {
+  .cycle-bars {
+    display: none;
+  }
+}
+
 @media (max-width: 820px) {
   .shift-heading,
   .shift-notes,

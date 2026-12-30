@@ -8,6 +8,7 @@ import {
 } from "lucide-react";
 import type { Dictionary } from "@/app/[lang]/dictionaries";
 import { capabilities } from "@/config/site";
+import { cellPath } from "@/data/research";
 
 const icons = [Boxes, CircuitBoard, Bot];
 
@@ -35,7 +36,11 @@ export function Benefits({
               <Link
                 key={item.title}
                 className="capability"
-                href={`/${lang}/services#${capabilities[i].id}`}
+                href={
+                  capabilities[i].id === "robotics"
+                    ? `/${lang}${cellPath}`
+                    : `/${lang}/services#${capabilities[i].id}`
+                }
               >
                 <Icon className="capability-icon" />
                 <h3>{item.title}</h3>

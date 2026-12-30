@@ -103,6 +103,8 @@ export default async function ResearchGuide({ params }: GuideProps) {
   };
   const tool =
     topic.key === "automation" ? guide.calc : guide.geometry[topic.key];
+  const cell = topic.key === "automation" ? guide.cell : undefined;
+  const action = cell?.brief ?? guide.brief;
   const brief = [text.title, ...text.prompts].join("\r\n\r\n");
   const email = `${contactMailto(text.title)}&body=${encodeURIComponent(brief)}`;
   return (
@@ -132,7 +134,7 @@ export default async function ResearchGuide({ params }: GuideProps) {
                 "@type": "Service",
                 "@id": url + "#research",
                 name: text.title,
-                serviceType: guide.topicsTitle,
+                serviceType: cell ? text.title : guide.topicsTitle,
                 description: text.description,
                 provider: { "@id": organization["@id"] },
                 url,
@@ -170,7 +172,7 @@ export default async function ResearchGuide({ params }: GuideProps) {
             </nav>
             <div className="guide-lead">
               <div>
-                <div className="kicker">{guide.topicsTitle}</div>
+                <div className="kicker">{cell?.area ?? guide.topicsTitle}</div>
                 <h1>
                   {text.title}
                   <span className="hot">.</span>
@@ -178,7 +180,7 @@ export default async function ResearchGuide({ params }: GuideProps) {
                 <p>{text.lead}</p>
                 <div className="actions">
                   <a className="btn btn-orange" href="#brief">
-                    {guide.brief}
+                    {action}
                     <ArrowDown aria-hidden />
                   </a>
                   <a className="text-action" href="#calculator">
@@ -236,7 +238,7 @@ export default async function ResearchGuide({ params }: GuideProps) {
           />
         )}
         <section id="research" className="wrap section guide-study">
-          <h2>{guide.study}</h2>
+          <h2>{cell?.study ?? guide.study}</h2>
           <ol>
             {text.steps.map(([heading, detail], i) => (
               <li key={heading}>
@@ -290,7 +292,7 @@ export default async function ResearchGuide({ params }: GuideProps) {
         </section>
         <section id="brief" className="wrap section guide-brief">
           <div>
-            <h2>{guide.brief}</h2>
+            <h2>{action}</h2>
             <p>{guide.briefIntro}</p>
             <a className="text-action" href={email}>
               {siteConfig.email}

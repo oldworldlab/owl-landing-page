@@ -21,7 +21,7 @@
   "images": {
     "precision": "Un réseau gyroïde orange sur un plateau de fabrication, sous une tête optique.",
     "microfluidics": "Deux tubes alimentent une plaque transparente parcourue de microcanaux ramifiés.",
-    "robotics": "Une pince robotisée tient une pièce cylindrique au-dessus d’un support circulaire.",
+    "robotics": "Deux bras robotisés desservent les montages d’un plateau tournant entouré de plusieurs postes de travail.",
     "lab": "Croquis d’une paillasse de laboratoire avec un portique et un ensemble optique.",
     "lattice": "Gros plan sur les ouvertures reliées entre elles dans un treillis courbe.",
     "mirrors": "Des rangées de miroirs carrés inclinés réfléchissent la lumière sous différents angles.",
@@ -31,14 +31,14 @@
     "eyebrow": "Ingénierie depuis 2012",
     "line1": "Fabrication",
     "line2": "de précision",
-    "description": "Nous développons des imprimantes 3D, des prototypes microfluidiques et des robots. Nos recherches portent sur la lithographie et la production de pièces variées.",
+    "description": "Nous construisons des imprimantes 3D de précision et des cellules automatisées qui associent plusieurs procédés à haute cadence. Nos recherches portent sur la lithographie et la microfluidique.",
     "primary": "Notre savoir-faire",
     "secondary": "Nos recherches",
     "render": "Vue conceptuelle"
   },
   "services": {
     "title": "Nos réalisations",
-    "intro": "Nous concevons la pièce, la machine qui la fabrique et le logiciel qui la pilote. Présentez-nous un plan, un échantillon ou un procédé que vous souhaitez améliorer.",
+    "intro": "Nous concevons des imprimantes 3D, des dispositifs microfluidiques et des cellules de fabrication automatisées. Décrivez la pièce et la cadence recherchée.",
     "more": "Tout notre savoir-faire",
     "items": [
       {
@@ -67,25 +67,26 @@
       },
       {
         "name": "Robotique",
-        "title": "Robotique et automatisation",
-        "caption": "Pince robotisée",
-        "description": "Nous intégrons capteurs, actionneurs et logiciels pour permettre aux machines de manipuler des pièces, d’effectuer des essais et d’enregistrer des mesures.",
-        "details": "Dans une cellule robotisée, nous relions pinces et instruments au logiciel de commande. Nous simulons les opérations et utilisons des agents logiciels lorsque le résultat d’une tâche est vérifiable.",
+        "title": "Cellules de fabrication robotisées",
+        "caption": "Cellule robotisée",
+        "description": "Nous construisons des cellules automatisées pour la production à haute cadence. Les robots relient plusieurs procédés au sein d’une même cellule.",
+        "details": "Nous suivons le trajet de la pièce à chaque opération. Nous coordonnons robots, montages et commandes pour que la pièce arrive au bon moment et dans la bonne position au poste suivant.",
         "features": [
-          "Manipulation robotisée et commande de mouvement",
-          "Vision industrielle et intégration d’instruments",
-          "Simulation et procédés assistés par IA"
+          "Chargement et transfert robotisés",
+          "Coordination des machines et des montages",
+          "Contrôle des pièces et du procédé"
         ]
       }
     ],
     "simulation": {
       "title": "Simulation et agents logiciels",
-      "description": "Nous utilisons des jumeaux numériques et Unreal Engine pour modéliser une cellule de travail avant de raccorder le matériel. Des agents logiciels peuvent exécuter les essais, relever les mesures et signaler les écarts à l’opérateur."
-    }
+      "description": "Nous modélisons la cellule dans Unreal Engine avec un jumeau numérique. Si une étape prend plus de temps que prévu, la simulation montre quels postes doivent attendre."
+    },
+    "cellAction": "Voir le fonctionnement d’une cellule"
   },
   "about": {
     "title": "Old World Labs",
-    "intro": "Nick Liverman a fondé Old World Labs en 2012 pour construire des imprimantes 3D haute résolution. Nos travaux sur l’optique, les matériaux et la commande de mouvement nourrissent aujourd’hui nos projets de robotique et de matériel sur mesure.",
+    "intro": "Nick Liverman a fondé Old World Labs en 2012 pour construire des imprimantes 3D haute résolution. Aujourd’hui, nous fabriquons aussi des dispositifs microfluidiques et des cellules automatisées multiprocédés à haute cadence.",
     "founder": "Découvrir Nick Liverman",
     "timeline": "Les grandes étapes",
     "events": [
@@ -122,12 +123,12 @@
   "contact": {
     "title": "Parler d’un projet",
     "prompt": "Que souhaitez-vous fabriquer ?",
-    "intro": "Décrivez la pièce, la machine ou le procédé que vous avez en tête. Un croquis, une tolérance cible ou une difficulté précise nous aidera à démarrer.",
+    "intro": "Décrivez la pièce, la machine ou le procédé. Pour une cellule robotisée, précisez les opérations à réunir et le nombre de pièces finies par équipe.",
     "subject": "Demande de projet",
     "include": "Informations utiles",
     "details": [
       "Géométrie, matériau et plus petit détail fonctionnel de la pièce",
-      "Équipements, interfaces et contraintes",
+      "Opérations à réunir, équipements existants et temps par poste",
       "Quantité, calendrier et critères d’acceptation"
     ],
     "faq": "Questions fréquentes",
@@ -135,6 +136,10 @@
       {
         "q": "Puis-je commencer avec une idée ou un plan ?",
         "a": "Oui. Précisez l’objectif, les contraintes connues et vos critères d’évaluation du premier prototype. Nous pourrons définir ensemble un premier essai."
+      },
+      {
+        "q": "Comment préparer un projet de cellule robotisée ?",
+        "a": "Décrivez le trajet de la pièce, les critères de conformité et les points d’attente. Indiquez le volume visé par équipe. Des estimations suffisent."
       },
       {
         "q": "Pouvez-vous intégrer mon équipement actuel ?",
@@ -148,8 +153,8 @@
   },
   "meta": {
     "home": "Lithographie de précision et R&D en fabrication",
-    "description": "Old World Labs développe des équipements de précision. Découvrez la nanolithographie, la microlithographie, l’impression 3D et l’automatisation de séries variées.",
-    "services": "Impression 3D de précision, microfluidique et robotique",
+    "description": "Old World Labs construit des cellules robotisées multiprocédés à haute cadence et mène des recherches en nanolithographie et microlithographie.",
+    "services": "Cellules robotisées, impression 3D et microfluidique",
     "about": "À propos du laboratoire",
     "blog": "Recherches et notes sur la fabrication",
     "contact": "Échanger sur un projet matériel"

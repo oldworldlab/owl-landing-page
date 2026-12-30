@@ -1,5 +1,8 @@
 import { references } from "@/data/blogPosts";
 
+export const cellSlug = "high-throughput-manufacturing";
+export const cellPath = "/services/" + cellSlug;
+
 export const topics = [
   {
     key: "nano",
@@ -33,13 +36,12 @@ export const topics = [
   },
   {
     key: "automation",
-    slug: "high-throughput-manufacturing",
-    image: "/images/research/cell-fixture.webp",
+    slug: cellSlug,
+    image: "/images/research/mixed-manufacturing-cell.webp",
     source: references[11],
     sourceLabel: 11,
-    method:
-      "https://www.nist.gov/programs-projects/agility-performance-robotic-systems",
-    institution: "NIST",
+    method: "https://nvlpubs.nist.gov/nistpubs/ir/2019/NIST.IR.8227.pdf#page=8",
+    institution: "NIST IR 8227 (PDF)",
     article: "ces-2025-agents-as-service",
     related: ["hybrid", "micro"],
   },

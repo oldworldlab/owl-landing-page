@@ -21,7 +21,7 @@
   "images": {
     "precision": "Una estructura giroide naranja sobre una plataforma de fabricación bajo un cabezal óptico.",
     "microfluidics": "Dos tubos alimentan una placa transparente con microcanales ramificados.",
-    "robotics": "Una pinza robótica sostiene una pieza cilíndrica sobre un soporte circular.",
+    "robotics": "Dos brazos robóticos atienden los útiles de una mesa giratoria con varias estaciones de trabajo.",
     "lab": "Boceto de una mesa de laboratorio con un pórtico y un conjunto óptico.",
     "lattice": "Detalle de las aberturas interconectadas de una estructura reticular curva.",
     "mirrors": "Filas de espejos cuadrados inclinados reflejan la luz en distintos ángulos.",
@@ -31,14 +31,14 @@
     "eyebrow": "Ingeniería desde 2012",
     "line1": "Fabricación",
     "line2": "de precisión",
-    "description": "Desarrollamos impresoras 3D, prototipos microfluídicos y robots. Investigamos la litografía y la fabricación de piezas de múltiples variantes.",
+    "description": "Construimos impresoras 3D de precisión y células automatizadas que combinan procesos para producir a alta cadencia. Investigamos en litografía y microfluídica.",
     "primary": "Ver tecnologías",
     "secondary": "Investigación",
     "render": "Ilustración conceptual"
   },
   "services": {
     "title": "Qué desarrollamos",
-    "intro": "Diseñamos la pieza, la máquina que la fabrica y el software que la controla. Muéstranos un plano, una muestra o un proceso que quieras mejorar.",
+    "intro": "Construimos impresoras 3D, dispositivos de microfluídica y células de fabricación automatizadas. Describe la pieza y el ritmo de producción que necesitas.",
     "more": "Todas las tecnologías",
     "items": [
       {
@@ -67,25 +67,26 @@
       },
       {
         "name": "Robótica",
-        "title": "Robótica y automatización",
-        "caption": "Pinza robótica",
-        "description": "Integramos sensores, actuadores y software para que las máquinas puedan manipular piezas, realizar ensayos y registrar mediciones.",
-        "details": "En una célula robótica, conectamos las pinzas y los instrumentos al software de control. Simulamos las operaciones y empleamos agentes de software cuando podemos verificar el resultado de la tarea.",
+        "title": "Células de fabricación robotizadas",
+        "caption": "Célula robotizada",
+        "description": "Construimos células automatizadas para fabricar a alta cadencia. Los robots conectan distintos procesos de fabricación dentro de una misma célula.",
+        "details": "Seguimos el recorrido de la pieza en cada operación. Coordinamos los robots, los útiles y el sistema de control para que la pieza llegue en la posición y el momento adecuados a la siguiente estación.",
         "features": [
-          "Manipulación robótica y control de movimiento",
-          "Visión artificial e integración de instrumentos",
-          "Simulación y procesos asistidos por IA"
+          "Carga y transferencia robotizadas",
+          "Coordinación de máquinas y útiles",
+          "Inspección y control de procesos"
         ]
       }
     ],
     "simulation": {
       "title": "Simulación y agentes de software",
-      "description": "Utilizamos gemelos digitales y Unreal Engine para modelar una célula de trabajo antes de conectar los equipos. Los agentes de software pueden ejecutar pruebas, recopilar mediciones y señalar discrepancias al operador."
-    }
+      "description": "Usamos gemelos digitales y Unreal Engine para simular la célula. Si una operación tarda más de lo previsto, podemos ver qué estaciones tendrán que esperar."
+    },
+    "cellAction": "Ver cómo funciona la célula"
   },
   "about": {
     "title": "Old World Labs",
-    "intro": "Nick Liverman fundó Old World Labs en 2012 para construir impresoras 3D de alta resolución. Hoy aplicamos nuestros conocimientos de óptica, materiales y control de movimiento a equipos a medida y sistemas robóticos.",
+    "intro": "Nick Liverman fundó Old World Labs en 2012 para construir impresoras 3D de alta resolución. Hoy también fabricamos dispositivos de microfluídica y células automatizadas multiproceso de alta cadencia.",
     "founder": "Conoce a Nick Liverman",
     "timeline": "Hitos de ingeniería",
     "events": [
@@ -122,12 +123,12 @@
   "contact": {
     "title": "Iniciar un proyecto",
     "prompt": "¿Qué quieres fabricar?",
-    "intro": "Cuéntanos qué pieza, máquina o proceso tienes en mente. Un boceto, una tolerancia o una descripción del problema nos ayudarán a empezar.",
+    "intro": "Describe la pieza, la máquina o el proceso. Para una célula robotizada, indica las operaciones que quieres combinar y cuántas piezas acabadas necesitas por turno.",
     "subject": "Consulta sobre un proyecto",
     "include": "Información útil",
     "details": [
       "Geometría de la pieza, material y detalle crítico más pequeño",
-      "Equipos, interfaces y limitaciones",
+      "Operaciones que se combinarán, equipos disponibles y tiempo en cada estación",
       "Cantidad prevista, plazos y criterios de aceptación"
     ],
     "faq": "Preguntas frecuentes",
@@ -135,6 +136,10 @@
       {
         "q": "¿Puedo empezar con una idea o un plano?",
         "a": "Sí. Indica el objetivo, las limitaciones que ya conoces y cómo evaluarás el primer prototipo. Podemos plantear una prueba inicial."
+      },
+      {
+        "q": "¿Cómo se empieza a planificar una célula robotizada?",
+        "a": "Describe el recorrido de la pieza, los criterios de aceptación y los puntos de espera. Indica el objetivo de producción por turno. Puedes usar estimaciones."
       },
       {
         "q": "¿Podéis trabajar con los equipos que ya tengo?",
@@ -148,8 +153,8 @@
   },
   "meta": {
     "home": "Litografía de precisión e I+D en fabricación",
-    "description": "Old World Labs desarrolla equipos de precisión. Explora la nanolitografía, la microlitografía, la impresión 3D y la automatización de lotes variados.",
-    "services": "Impresión 3D de precisión, microfluídica y robótica",
+    "description": "Old World Labs construye células robotizadas multiproceso para producción a alta cadencia e investiga en nanolitografía y microlitografía.",
+    "services": "Células robotizadas, impresión 3D y microfluídica",
     "about": "Acerca del laboratorio",
     "blog": "Investigación y notas sobre fabricación",
     "contact": "Consultas sobre proyectos de hardware"
