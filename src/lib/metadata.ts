@@ -8,8 +8,8 @@ import {
 } from "@/config/site";
 
 const cover = {
-  home: "precision",
-  services: "robotics",
+  home: "robotics",
+  services: "precision",
   about: "lab",
   blog: "mirrors",
 } as const;
@@ -50,8 +50,7 @@ export function pageMetadata(
         card: "summary_large_image",
         title,
         description,
-        images:
-          page === "home" ? [absoluteUrl(siteConfig.openGraphImage)] : images,
+        images,
       },
     };
   };

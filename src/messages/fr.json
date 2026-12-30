@@ -21,7 +21,7 @@
   "images": {
     "precision": "Un réseau gyroïde orange sur un plateau de fabrication, sous une tête optique.",
     "microfluidics": "Deux tubes alimentent une plaque transparente parcourue de microcanaux ramifiés.",
-    "robotics": "Deux bras robotisés desservent les montages d’un plateau tournant entouré de plusieurs postes de travail.",
+    "robotics": "Des bras robotisés orange soulèvent des carters sur deux lignes de palettes parallèles sous un portique mobile.",
     "lab": "Croquis d’une paillasse de laboratoire avec un portique et un ensemble optique.",
     "lattice": "Gros plan sur les ouvertures reliées entre elles dans un treillis courbe.",
     "mirrors": "Des rangées de miroirs carrés inclinés réfléchissent la lumière sous différents angles.",
@@ -82,7 +82,8 @@
       "title": "Simulation et agents logiciels",
       "description": "Nous modélisons la cellule dans Unreal Engine avec un jumeau numérique. Si une étape prend plus de temps que prévu, la simulation montre quels postes doivent attendre."
     },
-    "cellAction": "Voir le fonctionnement d’une cellule"
+    "cellAction": "Voir le fonctionnement d’une cellule",
+    "workshopAction": "Explorer l’atelier"
   },
   "about": {
     "title": "Old World Labs",

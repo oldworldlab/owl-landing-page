@@ -1,0 +1,222 @@
+{
+  "title": "Un atelier pour compiler la matière",
+  "jump": "Explorer l’atelier",
+  "eyebrow": "Concept d’atelier",
+  "intro": "Tout commence par un plan. Plusieurs machines fabriquent les pièces en parallèle avant de les réunir sur une même ligne d’assemblage. Voici un exemple d’implantation.",
+  "floor": "Plan de l’atelier",
+  "floorAlt": "Vue en coupe de l’atelier avec trois groupes d’imprimantes, des machines CNC, des fours, des presses et deux lignes parallèles sous des portiques mobiles.",
+  "hint": "Sélectionnez un poste pour voir ce qu’il produit et où va la pièce ensuite.",
+  "choose": "Choisir un poste",
+  "previous": "Vue précédente",
+  "next": "Vue suivante",
+  "expand": "Agrandir la vue",
+  "close": "Fermer",
+  "tour": "Voir la visite",
+  "tourAlt": "Animation sans son. Des portiques déplacent les outillages, des imprimantes et des machines-outils produisent les pièces. Des robots acheminent les carters au contrôle. Un entraînement prend forme.",
+  "orbit": "Explorer en 3D",
+  "orbitHint": "Faites glisser la vue ou utilisez les flèches pour la faire pivoter. Zoomez avec deux doigts ou les boutons de zoom.",
+  "loading": "Chargement de l’atelier",
+  "fallback": "La vue 3D est indisponible ici. Le plan donne toujours accès à tous les postes.",
+  "reset": "Réinitialiser la vue",
+  "overhead": "Afficher les portiques",
+  "in": "Zoom avant",
+  "out": "Zoom arrière",
+  "turnLeft": "Tourner à gauche",
+  "turnRight": "Tourner à droite",
+  "detail": "Détail du poste",
+  "routes": "Que pourrait fabriquer cet atelier ?",
+  "routesIntro": "Choisissez un produit pour découvrir un parcours possible. Les machines, leur disposition et les assemblages sont donnés à titre d’exemple. L’équipement dépend de la pièce et des besoins de production.",
+  "via": "Postes de cet exemple",
+  "browse": "Voir le poste",
+  "toMap": "Retour au plan",
+  "noJS": "Ouvrez un poste pour voir son image en grand format.",
+  "groups": [
+    "Impression 3D",
+    "Usinage et travail du métal",
+    "Moulage et assemblage",
+    "Manutention et contrôle"
+  ],
+  "stations": {
+    "fdm": [
+      "Imprimantes FDM",
+      "Une imprimante à filament fabrique un gabarit de positionnement pendant que sa voisine imprime un conduit. On peut ainsi préparer le prochain outillage en cours de production.",
+      "Des imprimantes FDM alimentées par des bobines en hauteur produisent un capot orange cannelé et un outillage bleu."
+    ],
+    "sla": [
+      "Imprimantes SLA",
+      "Quatre treillis fins sortent du bain de résine sur un même plateau. Après lavage et post-polymérisation, un échantillon peut être contrôlé avant de poursuivre le lot.",
+      "Des cylindres orange en treillis sont suspendus au plateau relevé au-dessus du bac de résine d’une imprimante SLA."
+    ],
+    "metal": [
+      "Impression 3D métal",
+      "Un laser balaie un lit de poudre métallique pour former plusieurs ébauches à la fois. Les surfaces d’ajustement peuvent ensuite être reprises par usinage.",
+      "Derrière une vitre ambrée, un laser trace un cercle sur un lit de poudre métallique."
+    ],
+    "cnc": [
+      "Usinage CNC",
+      "Un montage rotatif présente le carter à la broche. Le logement du roulement, une fois usiné, sert de référence pour positionner le carter à l’assemblage.",
+      "La broche d’un centre d’usinage CNC est alignée sur un carter nervuré fixé sur un berceau rotatif."
+    ],
+    "cut": [
+      "Découpe laser",
+      "La tête suit les contours sur la tôle. L’imbrication de plusieurs profils sur une feuille fournit un lot de flans à la presse.",
+      "Des étincelles suivent le laser qui découpe une série de brides dans une tôle."
+    ],
+    "heat": [
+      "Fours",
+      "Un four traite les pièces par lots. Un stock intermédiaire permet de puiser dans le lot précédent pendant que le suivant est au four.",
+      "Deux niveaux de pièces cylindriques rougeoient dans un four ouvert."
+    ],
+    "press": [
+      "Presses de formage et de moulage",
+      "Une presse forme la tôle entre un poinçon et une matrice. À côté, une presse à compression façonne un joint dans un moule chauffé.",
+      "Deux presses côte à côte avec un outil de formage à gauche et un moule circulaire de compression à droite."
+    ],
+    "join": [
+      "Soudage robotisé",
+      "Un montage fait pivoter la pièce sous la torche. En maintenant le joint en position, il permet au robot de suivre le cordon.",
+      "Un robot soude le pourtour d’un cylindre maintenu entre deux appuis rotatifs."
+    ],
+    "finish": [
+      "Finition de surface",
+      "Une cuve vibrante ébavure les pièces. Un poste de lavage les nettoie avant tout contact des surfaces finies avec une pince ou un palpeur.",
+      "Une cuve de finition vibrante avoisine une chambre bleue où deux pièces sont lavées."
+    ],
+    "injection": [
+      "Moulage par injection",
+      "Une vis alimente un moule à plusieurs empreintes. Les couvercles moulés attendent sur des plateaux l’arrivée des carters correspondants.",
+      "Une trémie alimente l’unité d’injection horizontale à droite du moule ouvert."
+    ],
+    "pick": [
+      "Pose de composants",
+      "Des distributeurs à bande présentent les composants aux buses d’aspiration. La tête de placement équipe les cartes de commande avant brasage et essais.",
+      "Des rangées de bobines alimentent une tête de placement au-dessus d’une carte électronique."
+    ],
+    "robots": [
+      "Bras robotisés",
+      "Des bras articulés soulèvent et orientent les carters sur deux lignes. Les outils à portée de bras permettent d’enchaîner les opérations sans déplacer tout le montage.",
+      "Des bras robotisés orange surplombent les deux convoyeurs de palettes de part et d’autre de la ligne."
+    ],
+    "output": [
+      "Ensembles terminés",
+      "Chaque entraînement sort sur son propre support. Le contrôle final peut l’orienter vers l’emballage ou un poste de vérification.",
+      "Trois entraînements assemblés reposent sur des supports individuels en bout de ligne."
+    ],
+    "crane": [
+      "Portiques de levage",
+      "Un palan mobile déplace une matrice du magasin d’outillage à la presse. Le transport en hauteur laisse les voies libres pour les palettes.",
+      "Un portique de levage suspend une matrice rectangulaire près des rayonnages."
+    ],
+    "storage": [
+      "Magasin automatisé",
+      "Une navette prélève un bac dans un rayonnage. La localisation de chaque lot aide à livrer les bons composants à l’assemblage.",
+      "Un transstockeur jaune se déplace devant de hauts rayonnages remplis de bacs blancs."
+    ],
+    "loader": [
+      "Chariots mobiles",
+      "Un véhicule surbaissé déplace des bacs ou des pièces bridées entre des cellules sans convoyeur commun.",
+      "Un chariot mobile orange surbaissé transporte deux carters sur des supports séparés."
+    ],
+    "buffer": [
+      "Stock tampon",
+      "De courtes voies latérales reçoivent les palettes entre deux opérations. Un robot y puise pendant qu’une machine plus lente termine le lot suivant.",
+      "Des palettes chargées de carters argentés attendent sur de courtes voies entre les convoyeurs principaux."
+    ],
+    "vision": [
+      "Vision industrielle",
+      "Une caméra et un éclairage annulaire surplombent chaque voie. Le contrôle peut repérer un insert absent ou mal aligné avant l’opération suivante.",
+      "Un objectif entouré d’un éclairage annulaire est orienté vers un carter sur le convoyeur."
+    ],
+    "metrology": [
+      "Contrôle dimensionnel",
+      "Une machine à mesurer tridimensionnelle palpe un échantillon sur une table séparée. On peut comparer les cotes au plan avant de libérer le lot.",
+      "Le palpeur d’une machine à mesurer tridimensionnelle descend vers une rangée de carters bridés."
+    ]
+  },
+  "products": {
+    "drive": [
+      "Entraînement",
+      "Une machine CNC usine le carter, une presse injecte le couvercle et une machine de placement équipe la carte. Les pièces se rejoignent à l’assemblage robotisé.",
+      "Vue éclatée avec couvercle moulé, carte de commande, bobinages de cuivre, carter usiné et arbre de sortie."
+    ],
+    "sensor": [
+      "Capteur optique",
+      "Un gabarit d’alignement d’essai est imprimé en résine. Le barillet est usiné pendant la préparation de la carte. Viennent ensuite le montage optique et le contrôle de l’alignement.",
+      "Vue éclatée avec boîtier de connecteur, carte, capteur, barillet et éléments optiques traités."
+    ],
+    "grip": [
+      "Pince robotique",
+      "Les doigts sont découpés et formés dans la tôle. Après usinage des mors coulissants et finition des arêtes, on pose des patins moulés aux points de contact.",
+      "Vue éclatée de la pince avec bride, actionneur, mors coulissants et patins interchangeables."
+    ],
+    "arm": [
+      "Bras robotisé",
+      "Une cellule peut fabriquer les pièces d’une autre. Les ébauches des articulations sont imprimées en métal. Après traitement thermique et usinage CNC, elles sont assemblées avec les câbles, les entraînements et la pince. Chaque axe peut ensuite être contrôlé.",
+      "Vue éclatée du bras robotisé avec base rotative, épaule, coude, poignet, cartouches de roulements et pince à deux doigts."
+    ]
+  },
+  "cycle": "Lancer le cycle",
+  "pause": "Pause",
+  "timeline": "Mouvement illustratif",
+  "unavailable": "Animation indisponible",
+  "assembly": "Assembler en 3D",
+  "joinParts": "Assembler",
+  "separate": "Séparer",
+  "position": "Passer des pièces séparées au produit assemblé",
+  "productLabel": "Choisir un produit",
+  "backToProduct": "Retour au produit",
+  "reel": "Voir les assemblages",
+  "reelAlt": "Animation du montage d’un entraînement, d’un capteur optique, d’une pince et d’un bras robotisé. Ces exemples montrent comment s’assemblent des pièces issues de procédés différents.",
+  "trace": "Voir le parcours",
+  "flow": "Suivre les pièces",
+  "flowHint": "Les trois parcours convergent à l’assemblage. Choisissez une machine ou un produit pour le voir en 3D. L’animation illustre uniquement le parcours.",
+  "films": {
+    "tour": "Dans une cellule de fabrication multiprocédé",
+    "builds": "Quatre assemblages, pièce par pièce",
+    "chapters": "Chapitres",
+    "page": "Ouvrir la page du film",
+    "copy": "Copier le lien du chapitre",
+    "end": "Retour à l’atelier"
+  },
+  "sketch": {
+    "action": "Créer une cellule",
+    "title": "Projet de cellule de fabrication multiprocédé",
+    "hint": "Sélectionnez une étape pour la modifier ou la retirer. Prévoyez jusqu’à trois étapes par voie avant de réunir les pièces sur une ligne commune.",
+    "template": "Modèle",
+    "reset": "Réinitialiser",
+    "lane": "Voie",
+    "shared": "Ligne commune",
+    "add": "Ajouter une étape",
+    "remove": "Retirer cette étape",
+    "assemblies": "Sous-ensembles",
+    "save": "Enregistrer le plan",
+    "draft": "Préparer une demande",
+    "note": "Cette esquisse sert de base de discussion. Les procédés, les machines et la cadence réalisable restent à valider par un ingénieur.",
+    "target": "Produit et quantité visée par poste",
+    "checks": "Matériaux et critères de contrôle",
+    "error": "Impossible d’enregistrer le plan. Réessayez ou ouvrez le brouillon du courriel pour conserver la séquence."
+  },
+  "handout": "Plan de l’atelier",
+  "parts": {
+    "drive": [
+      "Carter",
+      "Capot",
+      "Carte de commande"
+    ],
+    "sensor": [
+      "Gabarit d’alignement",
+      "Barillet optique",
+      "Carte du capteur"
+    ],
+    "grip": [
+      "Doigts",
+      "Mors coulissants",
+      "Patins"
+    ],
+    "arm": [
+      "Carters des articulations",
+      "Motorisations",
+      "Effecteur"
+    ]
+  }
+}

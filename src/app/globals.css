@@ -309,6 +309,7 @@ h3 {
   overflow: hidden;
 }
 .hero-stage {
+  touch-action: pan-y pinch-zoom;
   position: relative;
   isolation: isolate;
 }
@@ -329,16 +330,16 @@ h3 {
   opacity: 1;
 }
 @media (min-width: 741px) {
-  .hero-art[data-active="1"] img {
+  .hero-art[data-active="microfluidics"] img {
     object-position: 22% center;
   }
-  .hero-art[data-active="1"] .visible-art {
+  .hero-art[data-active="microfluidics"] .visible-art {
     transform: translateX(6%);
   }
-  .hero-art[data-active="2"] .visible-art {
+  .hero-art[data-active="robotics"] .visible-art {
     transform: translateX(3%);
   }
-  .hero-art:not([data-active="0"]):before {
+  .hero-art:not([data-active="precision"]):before {
     content: "";
     position: absolute;
     inset: 0;
@@ -955,6 +956,114 @@ figcaption.mono {
     mask-image: linear-gradient(to right, #000 82%, transparent);
   }
 }
+.floor-intro {
+  background: #0d1116;
+  color: #fff;
+  --dim: #c6cbd0;
+}
+.floor-intro .wrap {
+  display: grid;
+  grid-template-columns: minmax(0, 0.75fr) minmax(0, 1.27fr);
+  align-items: center;
+  gap: clamp(1.2rem, 3.5vw, 4rem);
+  padding-block: clamp(3.1rem, 5.25vw, 6.7rem);
+}
+.floor-intro h2 {
+  font-size: clamp(2.3rem, 3.6vw, 4.1rem);
+  margin: 1.6rem 0 1.2rem;
+  hyphens: auto;
+}
+.floor-intro .btn {
+  margin-top: 1.65rem;
+}
+.floor-intro img {
+  width: 100%;
+  height: auto;
+}
+.floor-picture,
+.sample-links a {
+  display: block;
+  overflow: hidden;
+  border-radius: 5px;
+}
+.sample-builds {
+  grid-column: 1 / -1;
+  border-top: 1px solid #353b41;
+  padding-top: clamp(1.75rem, 2.5vw, 3.1rem);
+}
+.sample-title,
+.sample-actions > a,
+.sample-links span {
+  display: flex;
+  align-items: center;
+  gap: 0.55rem;
+}
+.sample-title {
+  gap: 0.8rem 2rem;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  margin-bottom: 1.55rem;
+}
+.sample-actions > a {
+  min-height: 44px;
+  color: var(--dim);
+  font-size: 0.98rem;
+}
+.sample-actions {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 0.4rem 1.6rem;
+}
+.sample-actions > a svg {
+  color: var(--orange);
+}
+.sample-links {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: clamp(0.75rem, 1.5vw, 1.9rem);
+}
+.sample-links span {
+  align-items: flex-start;
+  justify-content: space-between;
+  font-size: clamp(1rem, 1.25vw, 1.32rem);
+  line-height: 1.25;
+  font-weight: 520;
+  letter-spacing: -0.02em;
+  padding: 0.9rem 0 0.55rem;
+  hyphens: auto;
+}
+.sample-links svg {
+  flex: none;
+  width: 1.1em;
+  height: 1.1em;
+  color: var(--orange);
+}
+.sample-links img {
+  border-radius: 5px;
+}
+.floor-picture:hover img,
+.sample-links a:hover img {
+  filter: brightness(1.15);
+}
+.sample-actions > a:hover,
+.sample-links a:hover {
+  color: #ff9666;
+}
+@media (max-width: 660px) {
+  .sample-links {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+@media (max-width: 840px) {
+  .floor-intro .wrap {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 2.2rem;
+  }
+  .floor-intro p {
+    max-width: 58ch;
+  }
+}
 @media (max-width: 1170px) {
   .mast-inner {
     gap: 22px;
@@ -1053,7 +1162,7 @@ figcaption.mono {
   .hero-body {
     min-height: 505px;
   }
-  .hero-art:not([data-active="0"]):before {
+  .hero-art:not([data-active="precision"]):before {
     background: linear-gradient(
       90deg,
       var(--night) 6%,

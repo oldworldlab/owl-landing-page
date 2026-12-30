@@ -63,7 +63,7 @@
   },
   "calc": {
     "title": "Producción de la célula",
-    "intro": "Prueba el ejemplo de tres estaciones. Cambia un tiempo para ver qué estación marca el ritmo. Los valores son ficticios y permanecen en tu navegador.",
+    "intro": "Prueba una línea sincronizada con tres estaciones. Cambia un tiempo para ver qué estación marca el ritmo. Los valores son ficticios y permanecen en tu navegador.",
     "shift": "Tiempo neto de producción (min)",
     "a": "Estación A (s)",
     "b": "Estación B (s)",
@@ -162,10 +162,10 @@
     "summary": "Descubre cómo los robots conectan distintos procesos en una célula de fabricación de alta cadencia.",
     "description": "Old World Labs construye células automatizadas multiproceso. Estima la producción por turno según los tiempos de las estaciones, el traslado y el rendimiento.",
     "lead": "En Old World Labs construimos células robotizadas para fabricar a alta cadencia. Cada célula combina diferentes operaciones a lo largo del recorrido de la pieza, desde la carga hasta la inspección final.",
-    "alt": "Dos robots cargan y descargan una mesa giratoria que traslada piezas entre las herramientas y una estación de inspección.",
+    "alt": "Brazos robóticos junto a dos líneas de palés, con estaciones de mecanizado, tratamiento térmico e inspección al fondo.",
     "question": "¿Qué marca el ritmo de la célula?",
     "explanation": "Sigue una pieza por toda la célula y después observa varias a la vez. ¿Qué operaciones pueden coincidir? ¿Qué estaciones esperan durante el traslado? De ello depende el tiempo entre dos piezas terminadas.",
-    "example": "Imagina una mesa giratoria. En A, un robot carga una carcasa. En B, una prensa coloca un inserto en otra. En C, una cámara revisa una tercera. La mesa gira cuando las tres estaciones quedan libres. Si la prensa termina la última, acelerar la cámara no cambia la producción.",
+    "example": "En una línea sincronizada, un robot carga una carcasa en A mientras una prensa monta un inserto en otra en B y una cámara revisa una tercera en C. Los palés avanzan juntos cuando las tres estaciones quedan libres. Si la prensa termina la última, una cámara más rápida no aumenta la producción.",
     "steps": [
       [
         "Seguir la pieza",
@@ -181,7 +181,7 @@
       ]
     ],
     "outcome": "Si una estación espera a menudo al robot, estudia otra secuencia de traslados. Si todas las demás estaciones esperan a que termine una operación, examina primero esa operación.",
-    "record": "Old World Labs presentó agentes de software para robots y entornos virtuales en el CES de 2025. La imagen representa un concepto de célula.",
+    "record": "Old World Labs presentó agentes de software para robots y entornos virtuales en el CES de 2025. El taller ilustra una posible distribución de los equipos.",
     "method": "El NIST describe una célula de ensayo en la que dos robots trasladan piezas entre cuatro estaciones de mecanizado simuladas.",
     "prompts": [
       "¿Qué operaciones debe combinar la célula y en qué orden?",

@@ -21,7 +21,7 @@
   "images": {
     "precision": "An orange gyroid lattice on a build platform beneath an optical head.",
     "microfluidics": "Two tubes feed a transparent plate with branching microchannels.",
-    "robotics": "Two robotic arms tend fixtures on a rotary table beside several processing stations.",
+    "robotics": "Orange robot arms lift housings from parallel pallet lanes beneath a traveling gantry.",
     "lab": "A sketch of a lab bench with a gantry and an optical assembly.",
     "lattice": "Close view of connected openings in a curved lattice.",
     "mirrors": "Rows of tilted square mirrors reflect light at different angles.",
@@ -82,7 +82,8 @@
       "title": "Simulation and software agents",
       "description": "We use digital twins and Unreal Engine to model a cell. When an operation takes longer than expected, a simulation can show which stations will have to wait."
     },
-    "cellAction": "See how the cell works"
+    "cellAction": "See how the cell works",
+    "workshopAction": "Explore the workshop"
   },
   "about": {
     "title": "Old World Labs",

@@ -63,7 +63,7 @@
   },
   "calc": {
     "title": "Calcul de la cadence",
-    "intro": "Modifiez les temps des trois postes pour voir lequel fixe la cadence. Les données sont fictives. Vos valeurs restent dans ce navigateur.",
+    "intro": "Modifiez les temps des trois postes d’une ligne synchronisée pour voir lequel fixe la cadence. Les données sont fictives. Vos valeurs restent dans ce navigateur.",
     "shift": "Temps net de production (min)",
     "a": "Poste A (s)",
     "b": "Poste B (s)",
@@ -158,10 +158,10 @@
     "summary": "Découvrez comment les robots relient différents procédés dans une cellule de fabrication à haute cadence.",
     "description": "Old World Labs construit des cellules automatisées multiprocédés à haute cadence. Estimez la production selon les temps de travail, les transferts et le rendement.",
     "lead": "Old World Labs construit des cellules robotisées pour la production à haute cadence. Chacune réunit différents procédés sur le trajet d’une pièce, du chargement au contrôle final.",
-    "alt": "Deux robots chargent et déchargent un plateau tournant qui transporte les pièces entre les outils et un poste de contrôle.",
+    "alt": "Bras robotisés le long de deux lignes de palettes, avec les postes d’usinage, de traitement thermique et de contrôle en arrière-plan.",
     "question": "Qu’est-ce qui fixe la cadence ?",
     "explanation": "Suivez une pièce dans la cellule, puis observez-en plusieurs à la fois. Quelles opérations peuvent se dérouler en parallèle ? Quels postes attendent pendant le transfert ? Ces contraintes déterminent l’intervalle entre deux pièces finies.",
-    "example": "Prenons un plateau tournant. En A, un robot charge un boîtier. En B, une presse pose un insert dans un deuxième boîtier. En C, une caméra en contrôle un troisième. Le plateau avance une fois les trois postes libres. Si la presse finit en dernier, accélérer le contrôle ne change pas la cadence.",
+    "example": "Sur une ligne synchronisée, un robot charge un carter en A pendant qu’une presse pose un insert dans un deuxième carter en B et qu’une caméra en vérifie un troisième en C. Les palettes avancent ensemble dès que les trois postes sont libres. Si la presse termine en dernier, une caméra plus rapide ne change pas le débit.",
     "steps": [
       [
         "Suivre la pièce",
@@ -177,7 +177,7 @@
       ]
     ],
     "outcome": "Si un poste attend souvent le robot, revoyez l’ordre des transferts. Si les autres postes attendent systématiquement la fin d’une opération, étudiez cette opération en priorité.",
-    "record": "Au CES 2025, Old World Labs a présenté des agents logiciels destinés aux robots et aux environnements virtuels. L’image illustre un concept de cellule.",
+    "record": "Au CES 2025, Old World Labs a présenté des agents logiciels destinés aux robots et aux environnements virtuels. L’atelier illustre une implantation possible.",
     "method": "Le NIST décrit une cellule d’essai où deux robots font passer les pièces par quatre postes d’usinage simulés.",
     "prompts": [
       "Quelles opérations réunir et dans quel ordre ?",

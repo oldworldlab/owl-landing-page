@@ -59,7 +59,7 @@
   },
   "calc": {
     "title": "Cell throughput calculator",
-    "intro": "Try the three-station example. Change a station time to see which step sets the pace. The values are fictional and stay in your browser.",
+    "intro": "Try one synchronized lane with three stations. Change a station time to see what sets the pace. The example values are fictional. Your inputs stay in your browser.",
     "shift": "Net production time (min)",
     "a": "Station A (s)",
     "b": "Station B (s)",
@@ -154,10 +154,10 @@
     "summary": "See how robots connect different operations in a single cell for high-throughput manufacturing.",
     "description": "Old World Labs builds automated mixed manufacturing cells for high-throughput production. Estimate output per shift from station times, transfers and yield.",
     "lead": "Old World Labs builds robotic cells for high-throughput manufacturing. Each cell combines different operations along the path a part takes from loading to final inspection.",
-    "alt": "Two robots load and unload a rotary table that carries parts between tools and an inspection station.",
+    "alt": "Robot arms along two pallet lanes with machining, heat treatment and inspection stations in the background.",
     "question": "What sets the pace of a cell?",
     "explanation": "Follow one part through the cell, then watch several parts move at once. Which operations can run together? When a fixture moves, which stations have to wait? The answers determine how often a finished part can leave the cell.",
-    "example": "In this rotary table example, a robot loads a housing at A, a press seats an insert in a second housing at B, and a camera checks a third at C. The table turns when all three stations are clear. If the press finishes last, a faster camera leaves output unchanged.",
+    "example": "Consider one synchronized lane. A robot loads a housing at A while a press seats an insert in a second housing at B and a camera checks a third at C. The pallets advance together once all three stations clear. If the press finishes last, a faster camera leaves output unchanged.",
     "steps": [
       [
         "Trace the part",
@@ -173,7 +173,7 @@
       ]
     ],
     "outcome": "Use the trial to choose the next change. If a station is always waiting for the shared robot, a different transfer sequence may help. If it stays busy while every other station waits, look at the operation itself.",
-    "record": "Old World Labs presented software agents for robots and virtual environments at CES 2025. The rotary cell pictured here is a concept illustration.",
+    "record": "Old World Labs presented software agents for robots and virtual environments at CES 2025. The workshop here illustrates a possible production layout.",
     "method": "NIST describes a test cell in which two robots move parts through four simulated machining stations.",
     "prompts": [
       "Which operations should the cell combine, and in what order?",

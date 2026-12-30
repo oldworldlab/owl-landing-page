@@ -7,6 +7,7 @@ import {
   ArrowRight,
   ArrowUpRight,
   ChevronRight,
+  ScanLine,
 } from "lucide-react";
 import { getDictionary } from "../../dictionaries";
 import {
@@ -26,7 +27,18 @@ import { getResearch } from "@/lib/research";
 import { getPostMetadata } from "@/lib/blog";
 import { topicPath, topics } from "@/data/research";
 import { blogPosts, postPath } from "@/data/blogPosts";
+import { WorkshopExplorer } from "@/components/sections/research/workshop";
+import { videoSchema } from "@/lib/workshop-films";
+import { getWorkshop } from "@/lib/workshop";
+import {
+  productIds,
+  stationIds,
+  workshopAnchor,
+  workshopImage,
+} from "@/data/workshop";
 import "./guide.css";
+import "./workshop.css";
+import "./workshop-sketch.css";
 
 interface GuideProps {
   params: Promise<{ lang: string; topic: string }>;
@@ -66,7 +78,13 @@ export async function generateMetadata({
       url: canonical,
       siteName: siteConfig.name,
       images: [
-        { url: image, alt, width: 1760, height: 1355, type: "image/webp" },
+        {
+          url: image,
+          alt,
+          width: topic.key === "automation" ? 1800 : 1760,
+          height: topic.key === "automation" ? 1386 : 1355,
+          type: "image/webp",
+        },
       ],
     },
     twitter: {
@@ -82,9 +100,10 @@ export default async function ResearchGuide({ params }: GuideProps) {
   const { lang, topic: slug } = await params;
   const topic = findTopic(slug);
   const post = blogPosts.find((item) => item.id === topic.article);
-  const [guide, dict] = await Promise.all([
+  const [guide, dict, workshop] = await Promise.all([
     getResearch(lang),
     getDictionary(lang),
+    topic.key === "automation" ? getWorkshop(lang) : undefined,
   ]);
   const article = post && (await getPostMetadata(post.id, lang));
   const text = guide[topic.key];
@@ -105,6 +124,7 @@ export default async function ResearchGuide({ params }: GuideProps) {
     topic.key === "automation" ? guide.calc : guide.geometry[topic.key];
   const cell = topic.key === "automation" ? guide.cell : undefined;
   const action = cell?.brief ?? guide.brief;
+  const handout = `/tools/workshop-${lang}.pdf`;
   const brief = [text.title, ...text.prompts].join("\r\n\r\n");
   const email = `${contactMailto(text.title)}&body=${encodeURIComponent(brief)}`;
   return (
@@ -124,6 +144,47 @@ export default async function ResearchGuide({ params }: GuideProps) {
               image: absoluteUrl(topic.image),
               primaryImageOfPage: absoluteUrl(topic.image),
               publisher: organization,
+              ...(workshop && {
+                video: videoSchema(workshop, lang, "workshop-tour"),
+                hasPart: {
+                  "@type": "ImageGallery",
+                  "@id": url + "#workshop",
+                  url: url + "#workshop",
+                  name: workshop.title,
+                  description: workshop.intro,
+                  subjectOf: {
+                    "@type": "DigitalDocument",
+                    name: workshop.title + " · " + workshop.handout,
+                    encodingFormat: "application/pdf",
+                    inLanguage: lang,
+                    url: absoluteUrl(handout),
+                  },
+                  inLanguage: lang,
+                  video: videoSchema(workshop, lang, "assembly-studies"),
+                  image: [
+                    {
+                      "@type": "ImageObject",
+                      contentUrl: absoluteUrl(workshopImage("floor")),
+                      caption: workshop.floorAlt,
+                    },
+                    ...stationIds.map((id) => ({
+                      "@type": "ImageObject",
+                      url: url + "#" + workshopAnchor(id),
+                      contentUrl: absoluteUrl(workshopImage(id)),
+                      name: workshop.stations[id][0],
+                      caption: workshop.stations[id][2],
+                      description: workshop.stations[id][1],
+                    })),
+                    ...productIds.map((id) => ({
+                      "@type": "ImageObject",
+                      url: url + "#" + workshopAnchor(id),
+                      contentUrl: absoluteUrl(workshopImage(id)),
+                      name: workshop.products[id][0],
+                      caption: workshop.products[id][2],
+                    })),
+                  ],
+                },
+              }),
               citation: [
                 topic.source,
                 topic.method,
@@ -200,12 +261,27 @@ export default async function ResearchGuide({ params }: GuideProps) {
                     sizes="(max-width: 840px) 92vw, (max-width: 1720px) 42vw, 720px"
                     quality={87}
                   />
+                  {workshop && (
+                    <a href="#workshop" className="ws-enter">
+                      <ScanLine aria-hidden />
+                      {workshop.jump}
+                      <ArrowDown size={18} aria-hidden />
+                    </a>
+                  )}
                 </div>
                 <figcaption className="mono">{dict.hero.render}</figcaption>
               </figure>
             </div>
           </div>
         </header>
+        {workshop && (
+          <WorkshopExplorer
+            lang={lang}
+            labels={workshop}
+            action={action}
+            handout={handout}
+          />
+        )}
         <section className="wrap section guide-pair">
           <div>
             <h2>{text.question}</h2>

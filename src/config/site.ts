@@ -26,7 +26,7 @@ export const siteConfig = {
 export const artwork = {
   precision: "/images/hero/precision.webp",
   microfluidics: "/images/hero/microfluidics.webp",
-  robotics: "/images/hero/robotic-stations.webp",
+  robotics: "/images/hero/workshop-robotics.webp",
   lab: "/images/about/lab.webp",
   lattice: "/images/blog/lattice-detail.webp",
   mirrors: "/images/blog/mirrors.webp",

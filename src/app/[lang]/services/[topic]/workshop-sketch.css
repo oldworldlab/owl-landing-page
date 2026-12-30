@@ -1,0 +1,327 @@
+/* Sketch editor. Native selects keep the station menu usable on touch screens. */
+.ws-open-sketch svg {
+  color: var(--active);
+}
+.ws-route-links .text-action {
+  margin-inline: 0.25rem;
+  min-height: 44px;
+}
+.ws-sketch {
+  min-width: 0;
+  overflow: auto;
+  overscroll-behavior: contain;
+  background: #0a0e12 radial-gradient(#252a2f 0.86px, transparent 1px) center /
+    18px 18px;
+  display: flex;
+  flex-direction: column;
+  --gap: clamp(15px, 1.65vw, 2rem);
+  --feed: #df835c;
+}
+.ws-sketch-bar,
+.ws-sketch-footer {
+  padding: clamp(0.8rem, 1.8vh, 1.55rem) clamp(0.9rem, 2.4vw, 3.2rem);
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  background: var(--panel);
+  gap: 0.8rem 1.2rem;
+}
+.ws-sketch-bar {
+  border-bottom: 1px solid var(--line);
+}
+.ws-sketch-footer {
+  border-top: 1px solid var(--line);
+}
+.ws-sketch .ws-select {
+  max-width: 100%;
+  min-width: min(100%, 12rem);
+}
+.ws .ws-sketch p {
+  margin: 0;
+  flex: 1 1 40ch;
+  color: var(--dim);
+  line-height: 1.4;
+  font-size: 0.95rem;
+}
+.ws .ws-sketch-footer p {
+  font-size: 0.9rem;
+  max-width: 80ch;
+  margin-right: auto;
+}
+.ws-sketch-bar .ws-undo {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.55rem;
+  min-height: 44px;
+  line-height: 1.22;
+  font-size: 0.98rem;
+}
+.ws-undo:hover {
+  color: var(--active);
+}
+.ws-drawing {
+  margin: auto;
+  padding: clamp(1rem, 3dvh, 3rem) 1.8%;
+  flex: none;
+  width: min(100%, 1560px);
+}
+.ws-branches {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+}
+.ws-drawing > .ws-lane .ws-sequence {
+  display: flex;
+  justify-content: center;
+  padding-inline: calc(var(--gap) / 2);
+  gap: var(--gap);
+}
+.ws-branches .ws-lane {
+  position: relative;
+  padding-inline: calc(var(--gap) / 2);
+}
+.ws-branches .ws-lane:has(img):before {
+  content: "";
+  position: absolute;
+  width: 2px;
+  background: var(--feed);
+  left: calc(50% - 1px);
+  top: 3rem;
+  bottom: 0;
+}
+.ws-lane h4 {
+  font-size: clamp(1.04rem, 1.35vw, 1.46rem);
+  line-height: 1.25;
+  letter-spacing: -0.024em;
+  color: #fff;
+  font-weight: 520;
+  text-align: center;
+  margin-bottom: 0.75rem;
+}
+.ws-drawing > .ws-lane h4 {
+  color: var(--active);
+}
+.ws-branches .ws-sequence {
+  display: grid;
+  gap: clamp(12px, 2dvh, 26px);
+}
+.ws-slot {
+  display: flex;
+  position: relative;
+  background: #131a1f;
+  border: 1px solid #434e57;
+  border-radius: 6px;
+  min-width: 0;
+}
+.ws-slot:hover {
+  border-color: var(--active);
+}
+.ws-slot:has(select:focus-visible) {
+  outline: 3px solid #fff;
+  outline-offset: 2px;
+}
+.ws-choice {
+  display: flex;
+  align-items: center;
+  position: relative;
+  flex: auto;
+  min-width: 0;
+  gap: clamp(7px, 0.9vw, 17px);
+  line-height: 1.25;
+  font-weight: 520;
+  letter-spacing: -0.012em;
+  font-size: clamp(0.9rem, 1.14vw, 1.18rem);
+  overflow-wrap: anywhere;
+}
+.ws-choice select {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  opacity: 0;
+  cursor: pointer;
+  font-size: 1rem;
+  color-scheme: dark;
+}
+.ws-choice img {
+  width: 35%;
+  height: clamp(67px, 10.7dvh, 123px);
+  object-fit: cover;
+  flex: none;
+  border-radius: 5px 0 0 5px;
+}
+.ws-choice svg,
+.ws-remove svg {
+  flex: none;
+}
+.ws-choice svg {
+  color: var(--active);
+  margin-inline-start: auto;
+}
+.ws-remove {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex: none;
+  width: 42px;
+  min-height: 44px;
+  color: #c8cdd2;
+  border-radius: 0 5px 5px 0;
+}
+.ws-remove:hover {
+  background: #333b42;
+  color: white;
+}
+.ws-slot.ws-new {
+  border-color: #687681;
+  border-style: dashed;
+  background: #101419;
+}
+.ws-new .ws-choice {
+  justify-content: center;
+  gap: 0.54rem;
+  text-align: center;
+  padding: 0.65rem;
+  color: #e0e5ea;
+  min-height: 46px;
+  font-size: 0.93rem;
+}
+.ws-new .ws-choice svg {
+  margin: 0;
+}
+.ws-join {
+  display: block;
+  width: 100%;
+  height: clamp(34px, 5.5dvh, 70px);
+  stroke: var(--feed);
+  fill: none;
+  margin-bottom: 0.48rem;
+}
+.ws-join path {
+  vector-effect: non-scaling-stroke;
+  stroke-width: 2;
+}
+.ws-drawing > .ws-lane .ws-slot {
+  flex: 1;
+  max-width: calc((100% - var(--gap) * 2) / 3);
+}
+.ws-drawing > .ws-lane .ws-slot:not(:first-child):before {
+  content: "";
+  position: absolute;
+  width: 9px;
+  height: 9px;
+  border-top: 2px solid var(--feed);
+  border-right: 2px solid var(--feed);
+  transform: translate(-65%, -50%) rotate(45deg);
+  top: 50%;
+  left: calc(var(--gap) / -2 - 1px);
+}
+.ws-sketch-footer .ws-action:disabled {
+  cursor: default;
+  opacity: 0.55;
+}
+@media (min-width: 861px) and (max-width: 1150px) {
+  .ws-choice img {
+    width: 28%;
+  }
+  .ws-remove {
+    width: 36px;
+  }
+}
+@media (max-width: 860px) {
+  .ws-sketch {
+    --gap: clamp(9px, 2.6vw, 20px);
+  }
+  .ws-sketch .ws-select {
+    min-width: 0;
+    flex: 1 1 9rem;
+  }
+  .ws-sketch-bar,
+  .ws-sketch-footer {
+    gap: 0.6rem 0.9rem;
+  }
+  .ws .ws-sketch p {
+    flex-basis: 100%;
+    font-size: 0.88rem;
+  }
+  .ws-sketch-bar .ws-undo {
+    font-size: 0.92rem;
+  }
+  .ws-sketch-bar .ws-select select {
+    font-size: 0.93rem;
+    min-height: 44px;
+  }
+  .ws-drawing {
+    padding-inline: 0.9%;
+  }
+  .ws-lane h4 {
+    font-size: clamp(0.86rem, 2.75vw, 1.1rem);
+  }
+  .ws-choice {
+    flex-direction: column;
+    text-align: center;
+    gap: 0.3rem;
+    padding-bottom: 0.45rem;
+    font-size: clamp(0.8rem, 2.25vw, 1.04rem);
+  }
+  .ws-choice span {
+    padding-inline: 0.25rem;
+    hyphens: auto;
+  }
+  .ws-choice img {
+    width: 100%;
+    height: clamp(62px, 18.3vw, 122px);
+    border-radius: 5px 5px 0 0;
+  }
+  .ws-choice svg {
+    margin: 0;
+  }
+  .ws-remove {
+    position: absolute;
+    top: 3px;
+    right: 3px;
+    min-height: 32px;
+    width: 32px;
+    background: #0a0d10ea;
+    border: 1px solid #717880;
+    color: white;
+    border-radius: 4px;
+  }
+  .ws-new .ws-choice {
+    padding: 0.7rem 0.1rem;
+    min-height: 63px;
+    gap: 0.35rem;
+    font-size: clamp(0.78rem, 2.25vw, 1rem);
+  }
+  .ws-drawing > .ws-lane .ws-slot:not(:first-child):before {
+    width: 6px;
+    height: 6px;
+  }
+  .ws-sketch-footer .ws-action {
+    flex: 1 1 auto;
+  }
+}
+@media (max-width: 470px) {
+  .ws-sketch-bar .ws-select:lang(ru),
+  .ws-sketch-bar .ws-select:lang(de),
+  .ws-sketch-bar .ws-select:lang(fr) {
+    flex-basis: 100%;
+  }
+  .ws-sketch-footer .ws-action {
+    font-size: 0.95rem;
+    gap: 0.52rem;
+    padding: 0.68rem;
+  }
+  .ws-sketch-footer .ws-action span {
+    display: none;
+  }
+  .ws-sketch-bar,
+  .ws-sketch-footer {
+    padding: 0.7rem;
+  }
+}
+@media (forced-colors: active) {
+  .ws-slot:has(select:focus-visible) {
+    outline: 3px solid Highlight;
+  }
+}

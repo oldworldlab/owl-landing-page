@@ -63,7 +63,7 @@
   },
   "calc": {
     "title": "Durchsatz der Zelle",
-    "intro": "Variieren Sie die Zeiten der drei Stationen und beobachten Sie, welche den Takt vorgibt. Die Beispielwerte sind fiktiv. Alle Eingaben bleiben im Browser.",
+    "intro": "Variieren Sie die Zeiten an drei Stationen einer getakteten Linie. Welche gibt den Takt vor? Die Beispielwerte sind fiktiv. Alle Eingaben bleiben im Browser.",
     "shift": "Nettofertigungszeit (min)",
     "a": "Station A (s)",
     "b": "Station B (s)",
@@ -158,10 +158,10 @@
     "summary": "So verbinden Roboter mehrere Fertigungsverfahren in einer Zelle für hohen Durchsatz.",
     "description": "Old World Labs baut Roboterzellen, die mehrere Fertigungsverfahren verbinden. Berechnen Sie die Schichtleistung aus Stationszeiten, Transfer und Gutteilquote.",
     "lead": "Old World Labs baut Roboterzellen für hohen Durchsatz. Jede Zelle vereint verschiedene Fertigungsverfahren entlang des Bauteilwegs von der Beschickung bis zur Endprüfung.",
-    "alt": "Zwei Roboter be- und entladen einen Rundschalttisch, der Bauteile zu Werkzeugen und einer Prüfstation transportiert.",
+    "alt": "Roboterarme an zwei Palettenbahnen mit Stationen für Bearbeitung, Wärmebehandlung und Prüfung im Hintergrund.",
     "question": "Was bestimmt den Takt?",
     "explanation": "Verfolgen Sie erst ein Teil und dann mehrere gleichzeitig. Welche Arbeitsschritte können parallel laufen? Welche Stationen warten beim Transport? Davon hängt ab, in welchem Abstand ein fertiges Teil die Zelle verlässt.",
-    "example": "Beispiel mit Rundschalttisch. Bei A legt ein Roboter ein Gehäuse ein, bei B presst eine Presse einen Einsatz in ein zweites und bei C prüft eine Kamera ein drittes. Der Tisch dreht erst weiter, wenn alle Stationen frei sind. Braucht die Presse am längsten, bringt eine schnellere Kamera keinen zusätzlichen Ausstoß.",
+    "example": "Auf einer getakteten Linie belädt ein Roboter Station A mit einem Gehäuse. Gleichzeitig setzt eine Presse bei B einen Einsatz in ein zweites Gehäuse ein. Bei C prüft eine Kamera ein drittes. Erst wenn alle Stationen frei sind, rücken die Paletten gemeinsam vor. Ist die Presse zuletzt fertig, erhöht eine schnellere Kamera den Ausstoß nicht.",
     "steps": [
       [
         "Bauteilweg erfassen",
@@ -177,7 +177,7 @@
       ]
     ],
     "outcome": "Wartet eine Station häufig auf den Roboter, prüfen Sie die Reihenfolge der Übergaben. Arbeiten alle anderen Stationen schneller, lohnt sich ein genauer Blick auf den längsten Arbeitsschritt.",
-    "record": "Old World Labs präsentierte auf der CES 2025 Softwareagenten für Roboter und virtuelle Umgebungen. Die abgebildete Zelle ist eine Konzeptdarstellung.",
+    "record": "Old World Labs präsentierte auf der CES 2025 Softwareagenten für Roboter und virtuelle Umgebungen. Die Werkstatt zeigt eine mögliche Anordnung der Anlagen.",
     "method": "Das NIST beschreibt eine Versuchszelle, in der zwei Roboter Teile durch vier simulierte Bearbeitungsstationen transportieren.",
     "prompts": [
       "Welche Verfahren soll die Zelle in welcher Reihenfolge verbinden?",

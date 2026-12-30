@@ -21,7 +21,7 @@
   "images": {
     "precision": "Eine orangefarbene Gyroidstruktur auf einer Bauplattform unter einem optischen Kopf.",
     "microfluidics": "Zwei Schläuche führen zu einer transparenten Platte mit verzweigten Mikrokanälen.",
-    "robotics": "Zwei Roboterarme bedienen die Vorrichtungen eines Rundschalttischs mit mehreren Bearbeitungsstationen.",
+    "robotics": "Orangefarbene Roboterarme heben Gehäuse unter einem Laufkran von zwei parallelen Palettenbahnen.",
     "lab": "Skizze eines Labortisches mit Portal und optischer Baugruppe.",
     "lattice": "Nahaufnahme miteinander verbundener Öffnungen in einer gekrümmten Gitterstruktur.",
     "mirrors": "Reihen geneigter quadratischer Spiegel reflektieren Licht in verschiedene Richtungen.",
@@ -82,7 +82,8 @@
       "title": "Simulation und Softwareagenten",
       "description": "Mit digitalen Zwillingen und der Unreal Engine simulieren wir eine Zelle. Dauert ein Schritt länger als geplant, sehen wir, welche Stationen warten müssen."
     },
-    "cellAction": "So arbeitet die Zelle"
+    "cellAction": "So arbeitet die Zelle",
+    "workshopAction": "Werkstatt erkunden"
   },
   "about": {
     "title": "Old World Labs",

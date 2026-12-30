@@ -62,6 +62,17 @@ export function ServicesOverview({
                 {id === "robotics" ? services.cellAction : blog.read}
                 <ArrowRight />
               </Link>
+              {id === "robotics" && (
+                <div>
+                  <Link
+                    href={`/${lang}${cellPath}#workshop`}
+                    className="text-action"
+                  >
+                    {services.workshopAction}
+                    <ArrowRight />
+                  </Link>
+                </div>
+              )}
             </div>
           </section>
         );

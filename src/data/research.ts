@@ -37,7 +37,7 @@ export const topics = [
   {
     key: "automation",
     slug: cellSlug,
-    image: "/images/research/mixed-manufacturing-cell.webp",
+    image: "/images/research/parallel-lanes.webp",
     source: references[11],
     sourceLabel: 11,
     method: "https://nvlpubs.nist.gov/nistpubs/ir/2019/NIST.IR.8227.pdf#page=8",

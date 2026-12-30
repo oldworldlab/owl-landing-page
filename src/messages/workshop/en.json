@@ -1,0 +1,222 @@
+{
+  "title": "The matter compiling workshop",
+  "jump": "Explore the workshop",
+  "eyebrow": "Concept workshop",
+  "intro": "Start with a design. Split it into parts that different machines can make in parallel, then bring them together on a shared assembly line. This workshop illustrates one possible layout.",
+  "floor": "Workshop floor",
+  "floorAlt": "Cutaway of a workshop with three banks of printers, CNC machines, furnaces, presses and two parallel lines under traveling cranes.",
+  "hint": "Choose a station to see what it makes and where the part goes next.",
+  "choose": "Choose a station",
+  "previous": "Previous view",
+  "next": "Next view",
+  "expand": "Enlarge view",
+  "close": "Close",
+  "tour": "Watch the tour",
+  "tourAlt": "Silent concept animation. Cranes lift tooling, printers and machine tools make parts, robots transfer housings through inspection, and a drive comes together.",
+  "orbit": "Explore in 3D",
+  "orbitHint": "Drag to rotate. Pinch or use the zoom controls to get closer. Use the arrow keys to turn the view.",
+  "loading": "Loading the workshop",
+  "fallback": "The 3D view is unavailable here. You can still explore every station on the map.",
+  "reset": "Reset view",
+  "overhead": "Show cranes",
+  "in": "Zoom in",
+  "out": "Zoom out",
+  "turnLeft": "Rotate left",
+  "turnRight": "Rotate right",
+  "detail": "Station details",
+  "routes": "What could the workshop build?",
+  "routesIntro": "Choose a product to trace a possible route. The machines, layouts and assemblies shown are design examples. Actual equipment depends on the part and production requirements.",
+  "via": "Stations in this example",
+  "browse": "View station",
+  "toMap": "Back to the floor",
+  "noJS": "Open a station below for its full-size image.",
+  "groups": [
+    "3D printing",
+    "Machining & metalwork",
+    "Molding & assembly",
+    "Movement & inspection"
+  ],
+  "stations": {
+    "fdm": [
+      "FDM printers",
+      "A filament printer builds a locating jig while a neighboring machine prints a duct. A new fixture can be prepared while the line runs its current job.",
+      "FDM printers feed filament from overhead reels to make a fluted orange shroud and a blue fixture."
+    ],
+    "sla": [
+      "SLA printers",
+      "Four fine lattices rise from a resin vat on one build plate. After washing and curing, a sample can go to inspection before the rest of the batch moves on.",
+      "Orange lattice cylinders hang from a raised build plate above an SLA resin vat."
+    ],
+    "metal": [
+      "Metal 3D printers",
+      "A laser scans a metal powder bed to build several blanks together. Selected faces can then be machined to fit their mating parts.",
+      "A laser traces a circle on a bed of metal powder behind an amber window."
+    ],
+    "cnc": [
+      "CNC machining",
+      "A rotary fixture presents the housing to the spindle. The machined bearing seat becomes a reference for positioning the housing during assembly.",
+      "A CNC spindle lines up with a ribbed housing clamped in a rotary fixture."
+    ],
+    "cut": [
+      "Laser cutting",
+      "A cutting head follows a pattern across sheet stock. Nesting several profiles on a sheet supplies the forming press with a batch of blanks.",
+      "Sparks follow the laser as it cuts a row of flanges from a sheet."
+    ],
+    "heat": [
+      "Furnaces",
+      "A furnace treats parts in batches. A queue lets another station draw from a previous batch while the next load is in the furnace.",
+      "Two shelves of cylindrical parts glow inside an open furnace."
+    ],
+    "press": [
+      "Forming and molding presses",
+      "One press forms a sheet metal blank between a punch and die. Beside it, a compression molding press shapes a seal in a heated mold.",
+      "Two presses side by side, one with forming dies and the other with a circular compression mold."
+    ],
+    "join": [
+      "Robotic joining",
+      "A fixture turns the workpiece under a welding torch. Holding the joint in position lets the robot follow the seam.",
+      "A robot welds a seam around a cylinder held between rotating supports."
+    ],
+    "finish": [
+      "Surface finishing",
+      "A vibratory bowl removes burrs. A separate wash station cleans the parts before a gauge or a gripper touches the finished surfaces.",
+      "A vibratory finishing bowl beside a blue wash chamber holding two parts."
+    ],
+    "injection": [
+      "Injection molding",
+      "A screw feeds material into a mold with several cavities. The molded covers can wait in trays until the matching housings arrive.",
+      "A hopper feeds the horizontal injection unit at the right of the open mold."
+    ],
+    "pick": [
+      "Pick-and-place",
+      "Tape feeders present components to a bank of vacuum nozzles. The placement head populates controller boards for soldering and testing.",
+      "Rows of component reels feed a pick-and-place head above a circuit board."
+    ],
+    "robots": [
+      "Robotic arms",
+      "Articulated arms lift and orient housings on two lines. Nearby tools let each arm handle the next operation without moving the entire fixture.",
+      "Orange robot arms reach across the two pallet conveyors from both sides."
+    ],
+    "output": [
+      "Completed assemblies",
+      "Finished drives leave on individual carriers. A final check can route each unit to packing or to a separate review station.",
+      "Three finished drive assemblies on individual carriers at the end of the line."
+    ],
+    "crane": [
+      "Gantry cranes",
+      "A traveling hoist carries a die between tool storage and a press. The overhead route leaves the pallet lanes available for parts.",
+      "A gantry crane suspends a rectangular die next to the storage racks."
+    ],
+    "storage": [
+      "Automated storage",
+      "A shuttle retrieves a bin from a rack. Keeping each batch in a known location helps bring the correct components to assembly.",
+      "A yellow shuttle runs between tall shelves of white parts bins."
+    ],
+    "loader": [
+      "Mobile carriers",
+      "A low-profile vehicle moves bins or fixtured parts between cells that do not share a conveyor.",
+      "A low orange mobile carrier transports two housings on separate fixtures."
+    ],
+    "buffer": [
+      "Pallet buffers",
+      "Short side lanes hold work between operations. A robot can draw from the queue while a slower machine finishes its next batch.",
+      "Pallets holding silver housings queue on short lanes between the main conveyors."
+    ],
+    "vision": [
+      "Machine vision",
+      "A camera and ring light look down on each lane. A check for a missing or misaligned insert can flag a part before the next operation.",
+      "A lens and ring light face down over a housing on the conveyor."
+    ],
+    "metrology": [
+      "Dimensional inspection",
+      "A coordinate measuring machine probes a sample on a separate table. The measurement can be compared with the drawing before releasing the batch.",
+      "A coordinate measuring machine lowers a probe over a row of clamped housings."
+    ]
+  },
+  "products": {
+    "drive": [
+      "Drive unit",
+      "A CNC machine cuts the housing, an injection molder makes the cover and a pick-and-place machine populates the controller board. The parts meet at robotic assembly.",
+      "Exploded drive showing the molded cover, control board, copper windings, machined housing and output shaft."
+    ],
+    "sensor": [
+      "Optical sensor",
+      "Print a trial alignment fixture in resin. Machine the lens barrel while another line prepares the board, then mount the optics and check alignment.",
+      "Exploded optical sensor with a connector housing, board, sensor, lens barrel and coated elements."
+    ],
+    "grip": [
+      "Robot gripper",
+      "Cut and form the fingers from sheet stock. Machine the sliding jaws, finish the edges and fit molded pads where the gripper touches the part.",
+      "Exploded robotic gripper showing its mounting flange, actuator, sliding jaws and replaceable pads."
+    ],
+    "arm": [
+      "Robot arm",
+      "A cell can build parts for another cell. Metal printing supplies joint blanks. After heat treatment and CNC machining, the joints meet the wiring, drives and gripper at assembly. Each axis can then be checked.",
+      "Exploded robot arm with a rotary base, shoulder, elbow, wrist, bearing cartridges and a two-finger gripper."
+    ]
+  },
+  "cycle": "Play cycle",
+  "pause": "Pause",
+  "timeline": "Illustrative motion",
+  "unavailable": "Animation unavailable",
+  "assembly": "Assemble in 3D",
+  "joinParts": "Assemble",
+  "separate": "Separate",
+  "position": "Move between separate parts and the assembled product",
+  "productLabel": "Choose a product",
+  "backToProduct": "Back to the build",
+  "reel": "Watch the builds",
+  "reelAlt": "Animated assembly of a drive unit, an optical sensor, a gripper and a robot arm. The examples show how parts made by different processes fit together.",
+  "trace": "Trace this build",
+  "flow": "Follow the parts",
+  "flowHint": "These three branches meet at assembly. Choose a machine or a product to see it in 3D. The animation shows routing only.",
+  "films": {
+    "tour": "Inside a mixed manufacturing cell",
+    "builds": "Four assemblies, piece by piece",
+    "chapters": "Chapters",
+    "page": "Open film page",
+    "copy": "Copy chapter link",
+    "end": "Back to the floor"
+  },
+  "sketch": {
+    "action": "Sketch a cell",
+    "title": "Mixed manufacturing cell concept",
+    "hint": "Select any step to change or remove it. Try up to three steps per lane, then bring the lanes together on a shared line.",
+    "template": "Start from",
+    "reset": "Reset layout",
+    "lane": "Lane",
+    "shared": "Shared line",
+    "add": "Add step",
+    "remove": "Remove step",
+    "assemblies": "Assemblies",
+    "save": "Save diagram",
+    "draft": "Draft inquiry",
+    "note": "This sketch is for discussion. An engineer needs to check the process, equipment and achievable output.",
+    "target": "Product and target quantity per shift",
+    "checks": "Materials and inspection criteria",
+    "error": "Could not save the diagram. Try again or open the email draft to keep the sequence."
+  },
+  "handout": "Workshop guide",
+  "parts": {
+    "drive": [
+      "Housing",
+      "Cover",
+      "Controller board"
+    ],
+    "sensor": [
+      "Alignment jig",
+      "Lens barrel",
+      "Sensor board"
+    ],
+    "grip": [
+      "Fingers",
+      "Sliding jaws",
+      "Grip pads"
+    ],
+    "arm": [
+      "Joint housings",
+      "Drives",
+      "End effector"
+    ]
+  }
+}

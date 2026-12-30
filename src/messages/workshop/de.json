@@ -1,0 +1,222 @@
+{
+  "title": "Die Werkstatt als Materie-Compiler",
+  "jump": "Werkstatt erkunden",
+  "eyebrow": "Werkstattkonzept",
+  "intro": "Aus einem Entwurf werden Einzelteile. Verschiedene Maschinen fertigen sie parallel, bevor sie auf derselben Linie montiert werden. Hier sehen Sie einen möglichen Aufbau.",
+  "floor": "Werkstattübersicht",
+  "floorAlt": "Schnitt durch eine Werkstatt mit drei Gruppen von 3D-Druckern, CNC-Maschinen, Öfen, Pressen und zwei parallelen Linien unter Laufkranen.",
+  "hint": "Wählen Sie eine Station aus, um zu sehen, welches Teil dort entsteht und wie es weiterverarbeitet wird.",
+  "choose": "Station wählen",
+  "previous": "Vorherige Ansicht",
+  "next": "Nächste Ansicht",
+  "expand": "Ansicht vergrößern",
+  "close": "Schließen",
+  "tour": "Rundgang starten",
+  "tourAlt": "Animation ohne Ton. Krane bewegen Werkzeuge, Drucker und Werkzeugmaschinen fertigen Teile. Roboter führen Gehäuse zur Prüfung. Ein Antrieb wird montiert.",
+  "orbit": "In 3D erkunden",
+  "orbitHint": "Ziehen oder mit den Pfeiltasten drehen. Mit zwei Fingern oder den Zoomtasten vergrößern.",
+  "loading": "Werkstatt wird geladen",
+  "fallback": "Die 3D-Ansicht ist hier nicht verfügbar. Über die Übersicht können Sie weiterhin alle Stationen aufrufen.",
+  "reset": "Ansicht zurücksetzen",
+  "overhead": "Krane anzeigen",
+  "in": "Vergrößern",
+  "out": "Verkleinern",
+  "turnLeft": "Nach links drehen",
+  "turnRight": "Nach rechts drehen",
+  "detail": "Details zur Station",
+  "routes": "Was könnte in der Werkstatt entstehen?",
+  "routesIntro": "Wählen Sie ein Produkt und verfolgen Sie einen möglichen Fertigungsweg. Maschinen, Anordnung und Baugruppen sind Beispiele. Die Ausstattung richtet sich nach dem Bauteil und den Produktionsanforderungen.",
+  "via": "Stationen in diesem Beispiel",
+  "browse": "Station ansehen",
+  "toMap": "Zur Übersicht",
+  "noJS": "Öffnen Sie eine Station, um das Bild in voller Größe zu sehen.",
+  "groups": [
+    "3D-Druck",
+    "Zerspanung und Metallbearbeitung",
+    "Formgebung und Montage",
+    "Transport und Prüfung"
+  ],
+  "stations": {
+    "fdm": [
+      "FDM-Drucker",
+      "Ein Filamentdrucker fertigt eine Positionierhilfe, sein Nachbar einen Luftkanal. So kann die neue Vorrichtung entstehen, während der aktuelle Auftrag noch läuft.",
+      "FDM-Drucker mit Filamentrollen fertigen eine gerippte orange Haube und eine blaue Vorrichtung."
+    ],
+    "sla": [
+      "SLA-Drucker",
+      "Vier feine Gitterstrukturen heben sich auf einer Bauplattform aus dem Harzbad. Nach dem Waschen und Nachhärten kann ein Muster zur Prüfung gehen, bevor die übrigen Teile weiterlaufen.",
+      "Über dem Harzbad eines SLA-Druckers hängen orange Gitterzylinder an der angehobenen Bauplattform."
+    ],
+    "metal": [
+      "Metall-3D-Drucker",
+      "Ein Laser belichtet das Metallpulverbett für mehrere Rohlinge zugleich. Anschließend lassen sich einzelne Passflächen spanend nacharbeiten.",
+      "Hinter einer bernsteinfarbenen Scheibe fährt ein Laser eine Kreisbahn im Metallpulverbett ab."
+    ],
+    "cnc": [
+      "CNC-Bearbeitung",
+      "Eine Schwenkvorrichtung richtet das Gehäuse zur Spindel aus. Der bearbeitete Lagersitz dient später als Bezug für die Montage.",
+      "Die CNC-Spindel steht über einem gerippten Gehäuse in einer schwenkbaren Aufnahme."
+    ],
+    "cut": [
+      "Laserschneiden",
+      "Der Schneidkopf folgt den Konturen im Blech. Werden mehrere Konturen auf einer Tafel verschachtelt, erhält die Umformpresse gleich einen Satz Zuschnitte.",
+      "Beim Laserschneiden mehrerer Flansche aus einer Blechtafel sprühen Funken."
+    ],
+    "heat": [
+      "Öfen",
+      "Ein Ofen behandelt Teile chargenweise. Während die nächste Charge im Ofen ist, greift eine andere Station auf den Vorrat aus dem vorherigen Durchlauf zu.",
+      "Im offenen Ofen glühen zylindrische Teile auf zwei Ebenen."
+    ],
+    "press": [
+      "Umform- und Formpressen",
+      "Eine Presse formt Blech zwischen Stempel und Matrize. Daneben entsteht eine Dichtung durch Formpressen in einem beheizten Werkzeug.",
+      "Zwei Pressen nebeneinander, links mit Umformwerkzeug und rechts mit einer runden Pressform."
+    ],
+    "join": [
+      "Roboterschweißen",
+      "Eine Vorrichtung dreht das Werkstück unter dem Brenner. Sie hält die Fügestelle so, dass der Roboter der Naht folgen kann.",
+      "Ein Roboter schweißt eine umlaufende Naht an einem drehbar eingespannten Zylinder."
+    ],
+    "finish": [
+      "Oberflächenbearbeitung",
+      "Ein Gleitschleifbehälter entgratet die Teile. Eine eigene Waschanlage reinigt sie, bevor ein Taster oder Greifer die bearbeiteten Flächen berührt.",
+      "Ein Gleitschleifbehälter neben einer blauen Waschkammer mit zwei Bauteilen."
+    ],
+    "injection": [
+      "Spritzguss",
+      "Eine Schnecke fördert Kunststoff in ein Mehrfachwerkzeug. Die fertigen Deckel warten in Trays, bis die passenden Gehäuse eintreffen.",
+      "Rechts vom geöffneten Werkzeug speist ein Trichter die waagerechte Spritzeinheit."
+    ],
+    "pick": [
+      "Bestückungsautomaten",
+      "Gurtförderer führen Bauteile zu den Saugdüsen. Der Bestückungskopf setzt sie auf die Steuerplatinen, die danach gelötet und geprüft werden.",
+      "Mehrere Reihen von Bauteilrollen versorgen den Bestückkopf über einer Leiterplatte."
+    ],
+    "robots": [
+      "Roboterarme",
+      "Gelenkarmroboter heben und drehen Gehäuse auf zwei Linien. Werkzeuge in Reichweite ermöglichen den nächsten Schritt, ohne die ganze Vorrichtung zu versetzen.",
+      "Orange Roboterarme greifen von beiden Seiten über zwei parallele Werkstückträgerbahnen."
+    ],
+    "output": [
+      "Fertige Baugruppen",
+      "Jeder Antrieb verlässt die Linie auf einem eigenen Werkstückträger. Die Endkontrolle entscheidet über Verpackung oder Nachprüfung.",
+      "Drei fertige Antriebe auf einzelnen Werkstückträgern am Ende der Linie."
+    ],
+    "crane": [
+      "Portalkrane",
+      "Ein verfahrbarer Hubzug bringt ein Werkzeug vom Lager zur Presse. Die Transportwege darunter bleiben für die Werkstückträger frei.",
+      "Ein Portalkran hält ein rechteckiges Werkzeug neben dem Hochregal in der Schwebe."
+    ],
+    "storage": [
+      "Automatiklager",
+      "Ein Shuttle holt einen Behälter aus dem Regal. Der feste Lagerplatz jeder Charge hilft, die passenden Komponenten zur Montage zu bringen.",
+      "Ein gelbes Regalbediengerät fährt an hohen Regalen voller weißer Teilebehälter entlang."
+    ],
+    "loader": [
+      "Mobile Transportfahrzeuge",
+      "Ein flaches Fahrzeug bewegt Behälter oder aufgespannte Teile zwischen Zellen ohne durchgehende Förderstrecke.",
+      "Ein flaches orangefarbenes Transportfahrzeug trägt zwei Gehäuse in eigenen Aufnahmen."
+    ],
+    "buffer": [
+      "Palettenpuffer",
+      "Kurze Nebenstrecken nehmen Teile zwischen zwei Arbeitsschritten auf. Ein Roboter bedient sich aus dem Puffer, während die langsamere Maschine die nächste Charge fertigstellt.",
+      "Paletten mit silbernen Gehäusen warten auf kurzen Bahnen zwischen den Förderstrecken."
+    ],
+    "vision": [
+      "Bildverarbeitung",
+      "Über jeder Linie befinden sich Kamera und Ringlicht. Fehlende oder falsch sitzende Einsätze lassen sich vor dem nächsten Arbeitsschritt erkennen.",
+      "Ein Objektiv mit Ringlicht blickt von oben auf ein Gehäuse auf dem Förderband."
+    ],
+    "metrology": [
+      "Maßprüfung",
+      "Ein Koordinatenmessgerät tastet ein Muster auf einem separaten Tisch ab. Vor der Chargenfreigabe lassen sich die Maße mit der Zeichnung vergleichen.",
+      "Der Taster einer Koordinatenmessmaschine senkt sich über eine Reihe eingespannter Gehäuse."
+    ]
+  },
+  "products": {
+    "drive": [
+      "Antrieb",
+      "Eine CNC-Maschine fertigt das Gehäuse, eine Spritzgießmaschine den Deckel. Ein Automat bestückt die Steuerplatine. Bei der Robotermontage kommen die Teile zusammen.",
+      "Explosionsansicht des Antriebs mit Spritzgussdeckel, Steuerplatine, Kupferwicklungen, Gehäuse und Abtriebswelle."
+    ],
+    "sensor": [
+      "Optischer Sensor",
+      "Eine Justierhilfe wird probeweise aus Harz gedruckt. Während die Platine entsteht, wird der Objektivtubus bearbeitet. Abschließend werden die Linsen montiert und die Ausrichtung geprüft.",
+      "Explosionsansicht mit Steckergehäuse, Platine, Sensor, Objektivtubus und vergüteten Linsen."
+    ],
+    "grip": [
+      "Robotergreifer",
+      "Die Finger werden aus Blech geschnitten und geformt. Die beweglichen Backen werden bearbeitet und die Kanten entgratet. Geformte Auflagen schützen die Kontaktflächen.",
+      "Explosionsansicht des Greifers mit Flansch, Antrieb, verschiebbaren Backen und Wechselauflagen."
+    ],
+    "arm": [
+      "Roboterarm",
+      "Eine Zelle kann Bauteile für die nächste fertigen. Die Gelenkrohlinge entstehen im Metall-3D-Druck. Nach Wärmebehandlung und CNC-Bearbeitung werden sie mit Kabeln, Antrieben und Greifer montiert. Anschließend lässt sich jede Achse prüfen.",
+      "Explosionsdarstellung eines Roboterarms mit Drehsockel, Schulter, Ellenbogen, Handgelenk, Lagereinsätzen und Zweifingergreifer."
+    ]
+  },
+  "cycle": "Ablauf starten",
+  "pause": "Pause",
+  "timeline": "Beispielablauf",
+  "unavailable": "Animation nicht verfügbar",
+  "assembly": "In 3D montieren",
+  "joinParts": "Montieren",
+  "separate": "Zerlegen",
+  "position": "Zwischen Einzelteilen und montiertem Produkt wechseln",
+  "productLabel": "Produkt wählen",
+  "backToProduct": "Zurück zum Produkt",
+  "reel": "Montage ansehen",
+  "reelAlt": "Animationen zeigen den Zusammenbau eines Antriebs, eines optischen Sensors, eines Greifers und eines Roboterarms. Die Beispiele zeigen, wie Teile aus verschiedenen Fertigungsverfahren zusammenpassen.",
+  "trace": "Fertigung verfolgen",
+  "flow": "Teilefluss ansehen",
+  "flowHint": "Die drei Wege führen zur Montage. Wählen Sie eine Maschine oder ein Produkt für die 3D-Ansicht. Die Animation zeigt nur den Ablauf.",
+  "films": {
+    "tour": "Einblick in eine kombinierte Fertigungszelle",
+    "builds": "Vier Baugruppen, Teil für Teil",
+    "chapters": "Kapitel",
+    "page": "Filmseite öffnen",
+    "copy": "Kapitellink kopieren",
+    "end": "Zurück zur Werkstatt"
+  },
+  "sketch": {
+    "action": "Zelle planen",
+    "title": "Entwurf einer Fertigungszelle",
+    "hint": "Wählen Sie einen Schritt, um ihn zu ändern oder zu löschen. Bis zu drei Schritte je Spur führen zur gemeinsamen Linie.",
+    "template": "Vorlage",
+    "reset": "Zurücksetzen",
+    "lane": "Spur",
+    "shared": "Gemeinsame Linie",
+    "add": "Schritt hinzufügen",
+    "remove": "Schritt löschen",
+    "assemblies": "Baugruppen",
+    "save": "Skizze speichern",
+    "draft": "Anfrage entwerfen",
+    "note": "Diese Skizze dient als Gesprächsgrundlage. Verfahren, Anlagen und erreichbare Stückzahlen müssen fachlich geprüft werden.",
+    "target": "Produkt und Zielstückzahl pro Schicht",
+    "checks": "Werkstoffe und Prüfkriterien",
+    "error": "Die Skizze konnte nicht gespeichert werden. Versuchen Sie es erneut oder übernehmen Sie den Ablauf in den E-Mail-Entwurf."
+  },
+  "handout": "Werkstattplan",
+  "parts": {
+    "drive": [
+      "Gehäuse",
+      "Deckel",
+      "Steuerplatine"
+    ],
+    "sensor": [
+      "Justiervorrichtung",
+      "Objektivtubus",
+      "Sensorplatine"
+    ],
+    "grip": [
+      "Greiffinger",
+      "Schiebebacken",
+      "Greifbeläge"
+    ],
+    "arm": [
+      "Gelenkgehäuse",
+      "Antriebe",
+      "Endeffektor"
+    ]
+  }
+}

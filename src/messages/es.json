@@ -21,7 +21,7 @@
   "images": {
     "precision": "Una estructura giroide naranja sobre una plataforma de fabricación bajo un cabezal óptico.",
     "microfluidics": "Dos tubos alimentan una placa transparente con microcanales ramificados.",
-    "robotics": "Dos brazos robóticos atienden los útiles de una mesa giratoria con varias estaciones de trabajo.",
+    "robotics": "Brazos robóticos naranjas levantan carcasas en dos líneas de palés bajo una grúa móvil.",
     "lab": "Boceto de una mesa de laboratorio con un pórtico y un conjunto óptico.",
     "lattice": "Detalle de las aberturas interconectadas de una estructura reticular curva.",
     "mirrors": "Filas de espejos cuadrados inclinados reflejan la luz en distintos ángulos.",
@@ -82,7 +82,8 @@
       "title": "Simulación y agentes de software",
       "description": "Usamos gemelos digitales y Unreal Engine para simular la célula. Si una operación tarda más de lo previsto, podemos ver qué estaciones tendrán que esperar."
     },
-    "cellAction": "Ver cómo funciona la célula"
+    "cellAction": "Ver cómo funciona la célula",
+    "workshopAction": "Explorar el taller"
   },
   "about": {
     "title": "Old World Labs",

@@ -1,0 +1,222 @@
+{
+  "title": "Un taller para compilar materia",
+  "jump": "Explorar el taller",
+  "eyebrow": "Diseño conceptual",
+  "intro": "Todo empieza con un diseño. Las máquinas fabrican las piezas en paralelo y una línea común se encarga del montaje. Este taller muestra una de las posibles distribuciones.",
+  "floor": "Plano del taller",
+  "floorAlt": "Vista en corte de un taller con tres grupos de impresoras, máquinas CNC, hornos, prensas y dos líneas paralelas bajo grúas móviles.",
+  "hint": "Elige una estación para ver qué fabrica y adónde va la pieza después.",
+  "choose": "Elegir estación",
+  "previous": "Vista anterior",
+  "next": "Vista siguiente",
+  "expand": "Ampliar vista",
+  "close": "Cerrar",
+  "tour": "Ver el recorrido",
+  "tourAlt": "Animación conceptual sin sonido. Las grúas trasladan útiles, las impresoras y máquinas fabrican piezas y los robots llevan las carcasas a inspección. Se monta un accionamiento.",
+  "orbit": "Explorar en 3D",
+  "orbitHint": "Arrastra o usa las flechas del teclado para girar. Amplía la vista con dos dedos o con los controles de zoom.",
+  "loading": "Cargando el taller",
+  "fallback": "La vista 3D no está disponible aquí. Puedes seguir explorando todas las estaciones en el plano.",
+  "reset": "Restablecer vista",
+  "overhead": "Mostrar grúas",
+  "in": "Acercar",
+  "out": "Alejar",
+  "turnLeft": "Girar a la izquierda",
+  "turnRight": "Girar a la derecha",
+  "detail": "Detalles de la estación",
+  "routes": "¿Qué se podría fabricar aquí?",
+  "routesIntro": "Elige un producto para seguir una de las posibles rutas. Las máquinas, la distribución y los conjuntos son ejemplos de diseño. El equipo se elige según la pieza y los requisitos de producción.",
+  "via": "Estaciones de este ejemplo",
+  "browse": "Ver estación",
+  "toMap": "Volver al plano",
+  "noJS": "Abre una estación para ver la imagen a tamaño completo.",
+  "groups": [
+    "Impresión 3D",
+    "Mecanizado y metalurgia",
+    "Moldeo y montaje",
+    "Transporte e inspección"
+  ],
+  "stations": {
+    "fdm": [
+      "Impresoras FDM",
+      "Una impresora de filamento fabrica un útil de posicionamiento mientras otra imprime un conducto. Así se prepara el siguiente útil con la línea en marcha.",
+      "Impresoras FDM con bobinas en la parte superior fabrican una cubierta naranja estriada y un útil azul."
+    ],
+    "sla": [
+      "Impresoras SLA",
+      "Cuatro estructuras reticulares finas salen del baño de resina en una sola plataforma. Tras el lavado y el curado se puede inspeccionar una muestra antes de que avance el resto del lote.",
+      "Cilindros de celosía naranja cuelgan de la plataforma elevada sobre la cubeta de resina de una impresora SLA."
+    ],
+    "metal": [
+      "Impresoras 3D de metal",
+      "Un láser recorre un lecho de polvo metálico para formar varias piezas en bruto a la vez. Después se pueden mecanizar las superficies de ajuste.",
+      "Tras un visor ámbar, el láser traza un círculo sobre un lecho de polvo metálico."
+    ],
+    "cnc": [
+      "Mecanizado CNC",
+      "Un útil giratorio orienta la carcasa hacia el husillo. El asiento del rodamiento, ya mecanizado, sirve de referencia para colocar la carcasa durante el montaje.",
+      "El husillo CNC se alinea con una carcasa con nervaduras fijada a un soporte giratorio."
+    ],
+    "cut": [
+      "Corte por láser",
+      "El cabezal recorre los contornos sobre la chapa. Distribuir varios perfiles en una plancha permite enviar un lote de recortes a la prensa.",
+      "Saltan chispas al cortar con láser una serie de bridas en una chapa."
+    ],
+    "heat": [
+      "Hornos",
+      "Un horno trata las piezas por lotes. Mientras se procesa la siguiente carga, otra estación puede tomar piezas del lote anterior de un almacén intermedio.",
+      "En el horno abierto se ven dos niveles de piezas cilíndricas incandescentes."
+    ],
+    "press": [
+      "Prensas de conformado y moldeo",
+      "Una prensa da forma a una chapa entre el punzón y la matriz. A su lado, otra fabrica una junta por compresión en un molde caliente.",
+      "Dos prensas contiguas, una con un troquel de conformado y otra con un molde circular de compresión."
+    ],
+    "join": [
+      "Soldadura robotizada",
+      "Un útil gira la pieza bajo la antorcha. Al mantener la unión en posición, el robot puede seguir la trayectoria de la soldadura.",
+      "Un robot suelda la unión de un cilindro sujeto entre apoyos giratorios."
+    ],
+    "finish": [
+      "Acabado superficial",
+      "Una cuba vibratoria elimina las rebabas. Otra estación lava las piezas antes de que un palpador o una pinza toque las superficies acabadas.",
+      "Una cuba vibratoria de acabado junto a una cámara azul de lavado con dos piezas."
+    ],
+    "injection": [
+      "Moldeo por inyección",
+      "Un husillo alimenta un molde de varias cavidades. Las tapas moldeadas esperan en bandejas hasta que llegan las carcasas correspondientes.",
+      "A la derecha del molde abierto, una tolva alimenta la unidad de inyección horizontal."
+    ],
+    "pick": [
+      "Colocación de componentes",
+      "Los alimentadores de cinta presentan los componentes a las boquillas de vacío. El cabezal los coloca en las placas de control antes de la soldadura y las pruebas.",
+      "Varias filas de bobinas suministran componentes al cabezal de montaje situado sobre una placa electrónica."
+    ],
+    "robots": [
+      "Brazos robóticos",
+      "Los brazos articulados levantan y orientan carcasas en dos líneas. Las herramientas cercanas permiten pasar a la siguiente operación sin trasladar todo el útil.",
+      "Brazos robóticos naranjas alcanzan las dos líneas de transporte desde ambos lados."
+    ],
+    "output": [
+      "Conjuntos terminados",
+      "Cada accionamiento sale sobre su propio portapiezas. Un control final puede enviarlo a embalaje o a una estación de revisión.",
+      "Tres unidades de accionamiento terminadas sobre soportes individuales al final de la línea."
+    ],
+    "crane": [
+      "Grúas pórtico",
+      "Un polipasto móvil lleva una matriz del almacén de útiles a la prensa. El transporte aéreo deja libres los carriles para las piezas.",
+      "Una grúa pórtico sostiene una matriz rectangular junto a las estanterías."
+    ],
+    "storage": [
+      "Almacén automático",
+      "Una lanzadera retira un contenedor de la estantería. Conocer la ubicación de cada lote ayuda a que los componentes correctos lleguen al montaje.",
+      "Un transelevador amarillo recorre las estanterías de cajas blancas con piezas."
+    ],
+    "loader": [
+      "Vehículos de transporte",
+      "Un vehículo de perfil bajo lleva contenedores o piezas sujetas a útiles entre células sin transportador común.",
+      "Un carro móvil naranja de perfil bajo transporta dos carcasas en soportes separados."
+    ],
+    "buffer": [
+      "Acumulación de palés",
+      "Los desvíos cortos almacenan piezas entre operaciones. El robot toma piezas de reserva mientras una máquina más lenta termina el siguiente lote.",
+      "Palés con carcasas plateadas esperan en vías cortas entre los transportadores principales."
+    ],
+    "vision": [
+      "Visión artificial",
+      "Una cámara y una luz anular observan cada línea. El sistema puede detectar un inserto ausente o desalineado antes de la siguiente operación.",
+      "Una cámara con iluminación anular apunta hacia una carcasa sobre el transportador."
+    ],
+    "metrology": [
+      "Control dimensional",
+      "Una máquina de medición por coordenadas palpa una muestra en una mesa aparte. Las medidas se comparan con el plano antes de liberar el lote.",
+      "El palpador de una máquina de medición por coordenadas desciende sobre una fila de carcasas sujetas."
+    ]
+  },
+  "products": {
+    "drive": [
+      "Accionamiento",
+      "Una máquina CNC mecaniza la carcasa, una inyectora fabrica la tapa y una máquina de colocación monta los componentes en la placa. Las piezas se reúnen en el montaje robotizado.",
+      "Despiece de un accionamiento con tapa moldeada, placa de control, bobinas de cobre, carcasa mecanizada y eje de salida."
+    ],
+    "sensor": [
+      "Sensor óptico",
+      "Se imprime en resina un útil de alineación de prueba. Se mecaniza el tubo del objetivo mientras se prepara la placa. Después se monta la óptica y se comprueba la alineación.",
+      "Despiece del sensor con carcasa del conector, placa, sensor, tubo del objetivo y elementos ópticos con recubrimiento."
+    ],
+    "grip": [
+      "Pinza robótica",
+      "Se cortan y conforman los dedos de chapa. Se mecanizan las mordazas deslizantes, se rematan los cantos y se instalan almohadillas moldeadas en los puntos de contacto.",
+      "Despiece de una pinza con brida de montaje, actuador, mordazas deslizantes y almohadillas intercambiables."
+    ],
+    "arm": [
+      "Brazo robótico",
+      "Una célula puede fabricar piezas para otra. Las piezas en bruto de las articulaciones se imprimen en metal. Tras el tratamiento térmico y el mecanizado CNC se montan con el cableado, los accionamientos y la pinza. Después se comprueba cada eje.",
+      "Despiece de un brazo robótico con base giratoria, hombro, codo, muñeca, cartuchos de rodamientos y pinza de dos dedos."
+    ]
+  },
+  "cycle": "Ver ciclo",
+  "pause": "Pausa",
+  "timeline": "Ejemplo de movimiento",
+  "unavailable": "Animación no disponible",
+  "assembly": "Montar en 3D",
+  "joinParts": "Montar",
+  "separate": "Desmontar",
+  "position": "Desplazar entre las piezas separadas y el producto montado",
+  "productLabel": "Elegir producto",
+  "backToProduct": "Volver al producto",
+  "reel": "Ver los montajes",
+  "reelAlt": "Animación del montaje de una unidad motriz, un sensor óptico, una pinza y un brazo robótico. Los ejemplos muestran cómo encajan piezas fabricadas mediante distintos procesos.",
+  "trace": "Ver el recorrido",
+  "flow": "Seguir las piezas",
+  "flowHint": "Las tres rutas convergen en el montaje. Elige una máquina o un producto para verlo en 3D. La animación solo muestra el recorrido.",
+  "films": {
+    "tour": "Dentro de una celda de fabricación mixta",
+    "builds": "Cuatro montajes, pieza a pieza",
+    "chapters": "Capítulos",
+    "page": "Abrir página del vídeo",
+    "copy": "Copiar enlace al capítulo",
+    "end": "Regreso al taller"
+  },
+  "sketch": {
+    "action": "Diseñar una celda",
+    "title": "Propuesta de celda de fabricación mixta",
+    "hint": "Selecciona un paso para cambiarlo o quitarlo. Prueba hasta tres pasos por vía y reúne las piezas en una línea común.",
+    "template": "Modelo inicial",
+    "reset": "Restablecer",
+    "lane": "Vía",
+    "shared": "Línea común",
+    "add": "Añadir paso",
+    "remove": "Quitar paso",
+    "assemblies": "Conjuntos",
+    "save": "Guardar esquema",
+    "draft": "Preparar consulta",
+    "note": "Este esquema sirve para iniciar una conversación. El equipo de ingeniería debe revisar los procesos, los equipos y la producción posible.",
+    "target": "Producto y cantidad deseada por turno",
+    "checks": "Materiales y criterios de inspección",
+    "error": "No se pudo guardar el esquema. Vuelve a intentarlo o abre el borrador del correo para conservar la secuencia."
+  },
+  "handout": "Guía del taller",
+  "parts": {
+    "drive": [
+      "Carcasa",
+      "Tapa",
+      "Placa de control"
+    ],
+    "sensor": [
+      "Útil de alineación",
+      "Tubo del objetivo",
+      "Placa del sensor"
+    ],
+    "grip": [
+      "Dedos",
+      "Mordazas móviles",
+      "Almohadillas"
+    ],
+    "arm": [
+      "Carcasas de las articulaciones",
+      "Accionamientos",
+      "Efector final"
+    ]
+  }
+}
