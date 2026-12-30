@@ -259,7 +259,6 @@ export default async function ResearchGuide({ params }: GuideProps) {
                     priority
                     fetchPriority="high"
                     sizes="(max-width: 840px) 92vw, (max-width: 1720px) 42vw, 720px"
-                    quality={87}
                   />
                   {workshop && (
                     <a href="#workshop" className="ws-enter">

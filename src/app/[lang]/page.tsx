@@ -104,7 +104,7 @@ export default async function Home({ params }: PageProps) {
               width={2336}
               height={1314}
               sizes="(max-width: 840px) 100vw, (max-width: 1750px) 57vw, 950px"
-              quality={87}
+              fetchPriority="low"
             />
           </Link>
           <div className="sample-builds">

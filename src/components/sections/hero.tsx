@@ -47,7 +47,6 @@ export function Hero({ lang, hero, nav, labels, workshop }: HeroProps) {
                   onLoad={i === 0 ? () => setLoaded(true) : undefined}
                   sizes="(max-width: 740px) 110vw, (max-width: 1800px) 69vw, 1400px"
                   className={i === active ? "visible-art" : ""}
-                  quality={88}
                 />
               ),
           )}

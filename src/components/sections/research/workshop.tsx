@@ -184,6 +184,7 @@ export function WorkshopExplorer({
                 sizes="(max-width: 1180px) 90vw, (max-width: 1720px) 67vw, 1200px"
                 quality={88}
                 loading={floor ? "lazy" : "eager"}
+                fetchPriority={floor ? "low" : "auto"}
               />
               {floor && (
                 <div className="ws-pins ws-js">
