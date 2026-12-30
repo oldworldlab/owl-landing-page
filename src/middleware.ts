@@ -1,22 +1,14 @@
-import { NextResponse } from "next/server";
-import type { NextRequest } from "next/server";
-
-const defaultLocale = "en";
-export const locales = ["en", "de", "es", "ru", "ja", "zh", "fr"];
+import { NextResponse, type NextRequest } from "next/server";
+import { DEFAULT_LOCALE, LOCALES } from "@/config/site";
 
 export function middleware(request: NextRequest) {
-  const pathname = request.nextUrl.pathname;
-
-  // If pathname doesn't start with a locale
-  if (!/^\/(?:en|de|es|ru|ja|zh|fr)(?:\/|$)/.test(pathname)) {
-    return NextResponse.redirect(
-      new URL(`/${defaultLocale}${pathname}`, request.url),
-    );
-  }
+  const url = request.nextUrl.clone();
+  const first = url.pathname.split("/")[1];
+  if (LOCALES.some((locale) => locale === first)) return NextResponse.next();
+  url.pathname = `/${DEFAULT_LOCALE}${url.pathname === "/" ? "" : url.pathname}`;
+  return NextResponse.redirect(url);
 }
 
 export const config = {
-  matcher: [
-    "/((?!api|_next/static|_next/image|favicon.ico|robots.txt|sitemap.xml).*)",
-  ],
+  matcher: ["/((?!api/|_next/|_vercel/|.*\\..*).*)"],
 };

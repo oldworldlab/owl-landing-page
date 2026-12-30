@@ -10,7 +10,7 @@ const staticRoutes = [
   { route: "/blog", priority: 0.7, changeFrequency: "monthly" },
 ] as const;
 
-const SITE_LAST_MODIFIED = new Date("2026-05-10");
+const SITE_LAST_MODIFIED = new Date("2026-12-30");
 
 export default function sitemap(): MetadataRoute.Sitemap {
   const entries: MetadataRoute.Sitemap = [];
@@ -38,7 +38,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
     for (const locale of post.translations) {
       entries.push({
         url: `${SITE_URL}/${locale}/blog/${year}/${month}/${post.id}`,
-        lastModified: new Date(post.date),
+        lastModified: SITE_LAST_MODIFIED,
         changeFrequency: "yearly",
         priority: 0.6,
         alternates: {

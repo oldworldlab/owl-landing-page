@@ -1,85 +1,57 @@
-import type { Metadata } from "next";
-import { getDictionary } from "@/app/[lang]/dictionaries";
+import { getDictionary } from "./dictionaries";
 import { JsonLd } from "@/components/seo/json-ld";
 import { Hero } from "@/components/sections/hero";
-import { TechSlider } from "@/components/sections/tech-slider";
 import { Benefits } from "@/components/sections/benefits";
-import { Industries } from "@/components/sections/industries";
-import { AboutTeaser } from "@/components/sections/about-teaser";
+import { BlogOverview } from "@/components/sections/blog/blog-overview";
 import { ContactTeaser } from "@/components/sections/contact/contact-teaser";
-import { absoluteUrl, localizedLanguages, siteConfig } from "@/config/site";
+import { absoluteUrl, siteConfig } from "@/config/site";
+import { pageMetadata, type PageProps } from "@/lib/metadata";
 
-export async function generateMetadata({
-  params,
-}: {
-  params: Promise<{ lang: string }>;
-}): Promise<Metadata> {
+export const generateMetadata = pageMetadata("home");
+
+export default async function Home({ params }: PageProps) {
   const { lang } = await params;
   const dict = await getDictionary(lang);
-  return {
-    title: dict.meta.home.title,
-    description: dict.meta.home.description,
-    openGraph: {
-      title: dict.meta.home.title,
-      description: dict.meta.home.description,
-      url: absoluteUrl(`/${lang}`),
-      images: [absoluteUrl(siteConfig.openGraphImage)],
-    },
-    alternates: {
-      canonical: `/${lang}`,
-      languages: localizedLanguages(),
-    },
-  };
-}
-
-export default async function Home({
-  params,
-}: {
-  params: Promise<{ lang: string }>;
-}) {
-  const { lang } = await params;
-  const dictionary = await getDictionary(lang);
-  const organizationJsonLd = {
+  const organization = {
     "@context": "https://schema.org",
     "@type": "Organization",
+    "@id": absoluteUrl("/#organization"),
     name: siteConfig.name,
-    legalName: siteConfig.legalName,
     url: siteConfig.url,
-    logo: absoluteUrl("/logo_dark.svg"),
+    logo: absoluteUrl("/owl_dark.png"),
     email: siteConfig.email,
     foundingDate: siteConfig.founded,
     founder: {
       "@type": "Person",
       name: siteConfig.founder,
+      url: siteConfig.founderUrl,
     },
-    description: siteConfig.description,
+    description: dict.hero.description,
     sameAs: siteConfig.sameAs,
   };
-  const websiteJsonLd = {
+  const website = {
     "@context": "https://schema.org",
     "@type": "WebSite",
     name: siteConfig.name,
     url: siteConfig.url,
     inLanguage: lang,
-    publisher: {
-      "@type": "Organization",
-      name: siteConfig.name,
-      url: siteConfig.url,
-    },
+    publisher: { "@id": organization["@id"] },
   };
-
   return (
-    <div className="flex flex-col">
-      <JsonLd
-        id="home-structured-data"
-        data={[organizationJsonLd, websiteJsonLd]}
+    <>
+      <JsonLd id="home-structured-data" data={[organization, website]} />
+      <Hero
+        lang={lang}
+        hero={dict.hero}
+        nav={dict.nav}
+        labels={dict.services.items.map(({ name, caption }) => ({
+          name,
+          caption,
+        }))}
       />
-      <Hero dictionary={dictionary} lang={lang} />
-      <TechSlider />
-      <Benefits dictionary={dictionary} />
-      <AboutTeaser dictionary={dictionary} lang={lang} />
-      <Industries dictionary={dictionary} />
-      <ContactTeaser dictionary={dictionary.contact} />
-    </div>
+      <Benefits lang={lang} services={dict.services} />
+      <BlogOverview lang={lang} blog={dict.blog} featured />
+      <ContactTeaser lang={lang} contact={dict.contact} />
+    </>
   );
 }

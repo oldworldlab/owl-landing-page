@@ -1,119 +1,176 @@
 import type { Metadata } from "next";
-import { blogPosts } from "@/data/blogPosts";
-import { getPostData, getPostMetadata } from "@/lib/blog";
+import { ArrowLeft, ArrowUpRight } from "lucide-react";
+import Image from "next/image";
+import Link from "next/link";
 import { notFound } from "next/navigation";
-import { BlogPostContent } from "@/components/sections/blog/blog-post-content";
-import { BlogShare } from "@/components/sections/blog/blog-share";
 import { getDictionary } from "@/app/[lang]/dictionaries";
+import { blogPosts, postPath, references } from "@/data/blogPosts";
+import { getPostData, getPostMetadata } from "@/lib/blog";
 import { JsonLd } from "@/components/seo/json-ld";
-import { absoluteUrl, siteConfig } from "@/config/site";
+import { CopyButton } from "@/components/ui/copy-button";
+import { ContactTeaser } from "@/components/sections/contact/contact-teaser";
+import { absoluteUrl, localizedLanguages, siteConfig } from "@/config/site";
 
-const researchCitationUrls = [
-  "https://www.nickliverman.com/blog/3d-micro-mirror-lithography-mass-production",
-  "https://www.proceedings.com/content/046/046756webtoc.pdf",
-  "https://eurekamag.com/research/105/018/105018197.php",
-  "https://3dprintingindustry.com/news/owl-unveils-new-nanoscopic-3d-printers-at-ces-39384/",
-  "https://3dprint.com/35431/owl-mc-1-mc-2-ces-2015/",
-  "https://www.livescience.com/49466-3d-printers-science-applications.html",
-  "https://makezine.com/article/digital-fabrication/3d-printing-workshop/the-state-of-3d-printing-and-scanning-after-ces-2014-the-push-for-mainstreaming-begins/",
-  "https://americanlibrariesmagazine.org/blogs/the-scoop/3d-printing-at-ces-2014/",
-  "https://www.research.va.gov/currents/0818-Researchers-strive-to-make-3D-printed-artificial-lung-to-help-Vets-with-respiratory-disease.cfm",
-  "https://patents.justia.com/assignee/old-world-labs",
-];
+interface Params {
+  lang: string;
+  year: string;
+  month: string;
+  slug: string;
+}
+interface PostProps {
+  params: Promise<Params>;
+}
+
+export function generateStaticParams({ params }: { params: { lang: string } }) {
+  return blogPosts
+    .filter((post) => post.translations.includes(params.lang))
+    .map((post) => {
+      const [year, month] = post.date.split("-");
+      return { year, month, slug: post.id };
+    });
+}
+
+function getPost({ lang, year, month, slug }: Params) {
+  const post = blogPosts.find(
+    (item) =>
+      item.id === slug &&
+      item.date.startsWith(`${year}-${month}-`) &&
+      item.translations.includes(lang),
+  );
+  if (!post) notFound();
+  return post;
+}
 
 export async function generateMetadata({
   params,
-}: {
-  params: Promise<{ lang: string; year: string; month: string; slug: string }>;
-}): Promise<Metadata> {
-  const { lang, year, month, slug } = await params;
-  const post = blogPosts.find((p) => p.id === slug);
-  if (!post) return {};
-  const metadata = await getPostMetadata(slug, lang);
+}: PostProps): Promise<Metadata> {
+  const values = await params;
+  const post = getPost(values);
+  const { lang, slug } = values;
+  const { title, excerpt } = await getPostMetadata(slug, lang);
+  const route = postPath(post);
+  const canonical = `/${lang}${route}`;
+  const images = [absoluteUrl(post.image)];
   return {
-    title: metadata.title,
-    description: metadata.excerpt,
+    title,
+    description: excerpt,
     openGraph: {
       type: "article",
-      title: metadata.title,
-      description: metadata.excerpt,
-      url: absoluteUrl(`/${lang}/blog/${year}/${month}/${slug}`),
+      title,
+      description: excerpt,
+      url: absoluteUrl(canonical),
       publishedTime: post.date,
-      images: post.image ? [{ url: absoluteUrl(post.image) }] : undefined,
+      images,
     },
-    alternates: {
-      canonical: `/${lang}/blog/${year}/${month}/${slug}`,
-      languages: Object.fromEntries(
-        post.translations.map((l) => [
-          l,
-          `/${l}/blog/${year}/${month}/${slug}`,
-        ]),
-      ),
+    twitter: {
+      card: "summary_large_image",
+      title,
+      description: excerpt,
+      images,
     },
+    alternates: { canonical, languages: localizedLanguages(route) },
   };
 }
 
-export default async function BlogPost({
-  params,
-}: {
-  params: Promise<{ lang: string; year: string; month: string; slug: string }>;
-}) {
-  const { lang, slug } = await params;
-  const dictionary = await getDictionary(lang);
-  const post = blogPosts.find((p) => p.id === slug);
-
-  if (!post) {
-    return notFound();
-  }
-
-  const postData = await getPostData(slug, lang);
-  const [year, month] = post.date.split("-");
-  const url = absoluteUrl(`/${lang}/blog/${year}/${month}/${slug}`);
-  const isResearchPost = slug === "3d-micro-mirror-lithography-mass-production";
-
+export default async function Article({ params }: PostProps) {
+  const values = await params;
+  const post = getPost(values);
+  const { lang, slug } = values;
+  const [{ nav, blog, hero, contact }, data] = await Promise.all([
+    getDictionary(lang),
+    getPostData(slug, lang),
+  ]);
+  const url = absoluteUrl(`/${lang}${postPath(post)}`);
+  const encoded = encodeURIComponent(url);
   return (
-    <div>
+    <>
       <JsonLd
         id="article-structured-data"
         data={{
           "@context": "https://schema.org",
           "@type": "Article",
-          headline: postData.title,
-          description: postData.excerpt,
-          image: post.image ? absoluteUrl(post.image) : undefined,
+          headline: data.title,
+          description: data.excerpt,
+          image: absoluteUrl(post.image),
           datePublished: post.date,
-          dateModified: post.date,
+          dateModified: "2026-12-30",
           inLanguage: lang,
           mainEntityOfPage: url,
           author: {
-            "@type": "Person",
-            name: siteConfig.founder,
+            "@type": "Organization",
+            name: siteConfig.name,
+            url: siteConfig.url,
           },
           publisher: {
             "@type": "Organization",
             name: siteConfig.name,
-            logo: {
-              "@type": "ImageObject",
-              url: absoluteUrl("/logo_dark.svg"),
-            },
+            logo: { "@type": "ImageObject", url: absoluteUrl("/owl_dark.png") },
           },
-          citation: isResearchPost ? researchCitationUrls : undefined,
+          citation: post.references.map((index) => references[index]),
         }}
       />
-      <h1 className="mb-8 text-xl font-semibold sm:text-2xl">
-        <span className="flex flex-col">
-          <span className="text-foreground">{postData.title}</span>
-          <span className="text-muted-foreground">
-            {dictionary.blog.article}
-          </span>
-        </span>
-      </h1>
-      <BlogPostContent post={post} postData={postData} lang={lang} />
-      <BlogShare
-        title={postData.title}
-        url={url}
-        dictionary={dictionary.blog.share}
-      />
-    </div>
+      <article className="article wrap">
+        <header className="page-intro">
+          <Link className="text-action" href={`/${lang}/blog`}>
+            <ArrowLeft />
+            {blog.all}
+          </Link>
+          <time className="mono" dateTime={post.date}>
+            {new Date(post.date).toLocaleDateString(lang, {
+              day: "numeric",
+              month: "long",
+              year: "numeric",
+              timeZone: "UTC",
+            })}
+          </time>
+          <h1>{data.title}</h1>
+          <p>{data.excerpt}</p>
+        </header>
+        <figure>
+          <div className="article-image">
+            <Image
+              src={post.image}
+              alt=""
+              priority
+              fill
+              sizes="(max-width:1000px) 90vw, 960px"
+            />
+          </div>
+          <figcaption className="mono">{hero.render}</figcaption>
+        </figure>
+        <div className="article-body">
+          <div dangerouslySetInnerHTML={{ __html: data.contentHtml }} />
+          <section className="sources">
+            <h2>{blog.sources}</h2>
+            <ul>
+              {post.references.map((index) => (
+                <li key={index}>
+                  <a href={references[index]}>
+                    {blog.references[index]}
+                    <ArrowUpRight />
+                  </a>
+                </li>
+              ))}
+            </ul>
+          </section>
+          <div className="share">
+            <span className="mono">{nav.share}</span>
+            <CopyButton nav={nav} text={url} />
+            <a
+              href={`https://www.linkedin.com/sharing/share-offsite/?url=${encoded}`}
+            >
+              LinkedIn
+              <ArrowUpRight />
+            </a>
+            <a
+              href={`https://twitter.com/intent/tweet?text=${encodeURIComponent(data.title)}&url=${encoded}`}
+            >
+              X<ArrowUpRight />
+            </a>
+          </div>
+        </div>
+      </article>
+      <ContactTeaser lang={lang} contact={contact} />
+    </>
   );
 }

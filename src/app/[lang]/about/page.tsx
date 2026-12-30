@@ -1,70 +1,104 @@
-import type { Metadata } from "next";
-import { getDictionary } from "@/app/[lang]/dictionaries";
+import Image from "next/image";
+import { ArrowUpRight } from "lucide-react";
+import { getDictionary } from "../dictionaries";
 import { JsonLd } from "@/components/seo/json-ld";
-import { Gallery } from "@/components/sections/about/gallery";
-import { Story } from "@/components/sections/about/story";
-import { Timeline } from "@/components/sections/about/timeline";
-import { absoluteUrl, localizedLanguages, siteConfig } from "@/config/site";
+import { ContactTeaser } from "@/components/sections/contact/contact-teaser";
+import { absoluteUrl, siteConfig } from "@/config/site";
+import { references } from "@/data/blogPosts";
+import { pageMetadata, type PageProps } from "@/lib/metadata";
 
-export async function generateMetadata({
-  params,
-}: {
-  params: Promise<{ lang: string }>;
-}): Promise<Metadata> {
+export const generateMetadata = pageMetadata("about");
+
+const records = [
+  { year: 2012, href: siteConfig.founderUrl },
+  { year: 2014, href: references[9] },
+  { year: 2015, href: references[6] },
+  { year: 2018, href: references[0] },
+  { year: 2025, href: references[11] },
+];
+
+export default async function AboutPage({ params }: PageProps) {
   const { lang } = await params;
-  const dict = await getDictionary(lang);
-  return {
-    title: dict.meta.about.title,
-    description: dict.meta.about.description,
-    openGraph: {
-      title: dict.meta.about.title,
-      description: dict.meta.about.description,
-      url: absoluteUrl(`/${lang}/about`),
-      images: [absoluteUrl(siteConfig.openGraphImage)],
-    },
-    alternates: {
-      canonical: `/${lang}/about`,
-      languages: localizedLanguages("/about"),
-    },
-  };
-}
-
-export default async function AboutPage({
-  params,
-}: {
-  params: Promise<{ lang: string }>;
-}) {
-  const { lang } = await params;
-  const dictionary = await getDictionary(lang);
-
+  const { nav, about, contact, blog } = await getDictionary(lang);
   return (
-    <div className="flex flex-col">
+    <>
       <JsonLd
         id="about-organization"
         data={{
           "@context": "https://schema.org",
           "@type": "AboutPage",
-          name: dictionary.meta.about.title,
-          description: dictionary.meta.about.description,
+          name: about.title,
+          description: about.intro,
           url: absoluteUrl(`/${lang}/about`),
           mainEntity: {
             "@type": "Organization",
             name: siteConfig.name,
             url: siteConfig.url,
-            logo: absoluteUrl("/logo_dark.svg"),
-            email: siteConfig.email,
             foundingDate: siteConfig.founded,
             founder: {
               "@type": "Person",
               name: siteConfig.founder,
+              url: siteConfig.founderUrl,
             },
             sameAs: siteConfig.sameAs,
           },
         }}
       />
-      <Story dictionary={dictionary.about} />
-      <Timeline dictionary={dictionary.about} />
-      <Gallery dictionary={dictionary.about} />
-    </div>
+      <div className="wrap about-intro">
+        <header className="page-intro">
+          <div className="kicker">{nav.about}</div>
+          <h1>
+            {about.title}
+            <span className="hot">.</span>
+          </h1>
+          <p>{about.intro}</p>
+          <div className="actions">
+            <a className="text-action" href={siteConfig.founderUrl}>
+              {about.founder}
+              <ArrowUpRight />
+            </a>
+            <a className="text-action" href={references[2]}>
+              {about.patents}
+              <ArrowUpRight />
+            </a>
+          </div>
+        </header>
+        <figure className="about-art">
+          <Image
+            src="/images/about/lab.webp"
+            priority
+            fill
+            alt=""
+            sizes="(max-width: 740px) 90vw,44vw"
+          />
+        </figure>
+      </div>
+      <div className="tonal">
+        <section className="wrap section history">
+          <h2>{about.timeline}</h2>
+          <ol>
+            {records.map(({ year, href }, i) => (
+              <li key={year}>
+                <span className="mono">{year}</span>
+                <div>
+                  <p>{about.events[i]}</p>
+                  <a className="text-action" href={href}>
+                    {about.record}
+                    <ArrowUpRight />
+                  </a>
+                  {year === 2018 && (
+                    <a className="text-action" href={references[4]}>
+                      {blog.references[4]}
+                      <ArrowUpRight />
+                    </a>
+                  )}
+                </div>
+              </li>
+            ))}
+          </ol>
+        </section>
+      </div>
+      <ContactTeaser lang={lang} contact={contact} />
+    </>
   );
 }

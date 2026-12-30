@@ -1,8 +1,8 @@
-export const SITE_URL = "https://oldworldlabs.com";
+export const SITE_URL = "https://www.oldworldlabs.com";
 export const CONTACT_EMAIL = "info@oldworldlabs.com";
-export const CONTACT_SUBJECT = "Project inquiry: AI automation";
 export const DEFAULT_LOCALE = "en";
 export const LOCALES = ["en", "de", "es", "ru", "ja", "zh", "fr"] as const;
+export type Locale = (typeof LOCALES)[number];
 
 export const siteConfig = {
   name: "Old World Labs",
@@ -11,26 +11,34 @@ export const siteConfig = {
   email: CONTACT_EMAIL,
   founded: "2012",
   founder: "Nick Liverman",
+  founderUrl: "https://www.nickliverman.com",
   description:
-    "Old World Labs designs AI automation systems for industrial hardware, robotics, software workflows, simulations, and advanced manufacturing environments.",
-  keywords: [
-    "AI automation",
-    "industrial automation",
-    "robotics integration",
-    "hardware automation",
-    "software automation",
-    "AI agents",
-    "digital twins",
-    "advanced manufacturing",
-  ],
-  openGraphImage: "/images/hero/robotics-hero.webp",
+    "Old World Labs builds high-resolution 3D printers, microfluidic prototypes, precision hardware and robotic systems for research and industry.",
+  openGraphImage: "/share.jpg",
   sameAs: [
-    "https://www.nickliverman.com",
     "https://www.youtube.com/@oldworldlabs",
-    "https://x.com/NickLiverman",
-    "https://www.linkedin.com/in/nickliverman/",
+    "https://www.linkedin.com/company/old-world-labs",
+    "https://www.facebook.com/OldWorldLabs/",
   ],
 } as const;
+
+export const capabilities = [
+  {
+    id: "3d-printing",
+    legacyId: "additive-solutions",
+    image: "/images/hero/precision.webp",
+  },
+  {
+    id: "microfluidics",
+    legacyId: null,
+    image: "/images/hero/microfluidics.webp",
+  },
+  {
+    id: "robotics",
+    legacyId: "robotics-automation",
+    image: "/images/hero/robotics.webp",
+  },
+] as const;
 
 export function absoluteUrl(path = "/") {
   return new URL(path, SITE_URL).toString();
@@ -45,10 +53,6 @@ export function localizedLanguages(route = "") {
   };
 }
 
-export function contactMailto() {
-  const params = new URLSearchParams({
-    subject: CONTACT_SUBJECT,
-  });
-
-  return `mailto:${CONTACT_EMAIL}?${params.toString()}`;
+export function contactMailto(subject = "Project inquiry") {
+  return `mailto:${CONTACT_EMAIL}?subject=${encodeURIComponent(subject)}`;
 }

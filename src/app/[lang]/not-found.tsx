@@ -1,18 +1,23 @@
+"use client";
 import Link from "next/link";
+import { ArrowRight } from "lucide-react";
+import { useStatusLabels } from "@/messages/status";
 
 export default function NotFound() {
+  const { lang, notFound, home } = useStatusLabels();
   return (
-    <div className="flex min-h-[60vh] flex-col items-center justify-center gap-4 px-4 text-center">
-      <h2 className="text-xl font-semibold text-foreground">Page not found</h2>
-      <p className="max-w-md text-sm text-muted-foreground">
-        The page you are looking for does not exist or has been moved.
-      </p>
-      <Link
-        href="/"
-        className="mt-2 rounded-full border border-border px-6 py-2 text-sm text-foreground transition-colors hover:bg-muted"
-      >
-        Return home
-      </Link>
+    <div className="wrap page-intro">
+      <span className="kicker">404</span>
+      <h1>
+        {notFound}
+        <span className="hot">.</span>
+      </h1>
+      <div className="actions">
+        <Link className="btn btn-orange" href={`/${lang}`}>
+          {home}
+          <ArrowRight />
+        </Link>
+      </div>
     </div>
   );
 }

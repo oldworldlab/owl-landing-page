@@ -1,31 +1,47 @@
-import { Navigation } from "@/types/nav";
-import { Nav } from "./nav";
-import { CONTACT_EMAIL, contactMailto } from "@/config/site";
+import Link from "next/link";
+import { ArrowUp, ArrowUpRight } from "lucide-react";
+import { CONTACT_EMAIL, siteConfig } from "@/config/site";
+import type { Dictionary } from "@/app/[lang]/dictionaries";
+import { Logo } from "./logo";
 
-interface FooterProps {
-  dictionary: {
-    header: {
-      nav: Navigation;
-    };
-    footer: {
-      copyright: string;
-    };
-  };
-}
-
-export function Footer({ dictionary }: FooterProps) {
+export function Footer({
+  lang,
+  nav,
+}: {
+  lang: string;
+  nav: Dictionary["nav"];
+}) {
   return (
-    <footer className="bg-background">
-      <div className="container flex flex-col items-center py-16">
-        <Nav dictionary={dictionary.header.nav} variant="footer" />
-        <a
-          href={contactMailto()}
-          className="mt-6 text-sm text-muted-foreground transition-colors hover:text-foreground"
-        >
-          {CONTACT_EMAIL}
-        </a>
-        <div className="mt-4 text-sm text-muted-foreground">
-          {dictionary.footer.copyright}
+    <footer className="site-footer">
+      <div className="wrap">
+        <div className="footer-top">
+          <Logo lang={lang} />
+          <div className="footer-links">
+            {(["services", "blog", "about", "contact"] as const).map((key) => (
+              <Link key={key} href={`/${lang}/${key}`}>
+                {nav[key]}
+              </Link>
+            ))}
+          </div>
+          <a href={`mailto:${CONTACT_EMAIL}`}>
+            {CONTACT_EMAIL}
+            <ArrowUpRight />
+          </a>
+        </div>
+        <div className="footer-low">
+          <span>© {new Date().getFullYear()} Old World Labs</span>
+          <div className="footer-links">
+            <a href={siteConfig.founderUrl}>Nick Liverman</a>
+            <a href="https://www.youtube.com/@oldworldlabs">YouTube</a>
+            <a href="https://www.linkedin.com/company/old-world-labs">
+              LinkedIn
+            </a>
+            <a href="https://x.com/NickLiverman">X</a>
+          </div>
+          <a href="#page-top">
+            {nav.top}
+            <ArrowUp />
+          </a>
         </div>
       </div>
     </footer>

@@ -1,117 +1,51 @@
-"use client";
+import Link from "next/link";
+import {
+  ArrowRight,
+  ArrowUpRight,
+  Boxes,
+  CircuitBoard,
+  Bot,
+} from "lucide-react";
+import type { Dictionary } from "@/app/[lang]/dictionaries";
+import { capabilities } from "@/config/site";
 
-import { InView } from "@/components/ui/in-view";
-import { BentoGrid, BentoCard } from "@/components/ui/bento-grid";
-import { AnimatedBeamMultipleInputs } from "@/components/animations/animated-beam-multiple.inputs";
-import { AnimatedNetworkBackground } from "@/components/animations/animated-network-background";
-import { AnimatedIconCloud } from "@/components/animations/animated-icon-cloud";
-const BENEFIT_CONFIG = [
-  {
-    key: "innovation",
-    className: "col-span-2",
-    color: "violet",
-    animation: "first",
-  },
-  {
-    key: "integration",
-    className: undefined,
-    color: "cyan",
-    animation: "second",
-  },
-  {
-    key: "precision",
-    className: undefined,
-    color: "emerald",
-    animation: "third",
-  },
-] as const;
+const icons = [Boxes, CircuitBoard, Bot];
 
-interface BenefitsProps {
-  dictionary: {
-    benefits: {
-      title: {
-        main: string;
-        sub: string;
-      };
-      items: {
-        innovation: {
-          title: string;
-          description: string;
-        };
-        integration: {
-          title: string;
-          description: string;
-        };
-        precision: {
-          title: string;
-          description: string;
-        };
-      };
-    };
-  };
-}
-
-export function Benefits({ dictionary }: BenefitsProps) {
-  const getTopContent = (animation: string) => {
-    switch (animation) {
-      case "first":
-        return <AnimatedIconCloud />;
-      case "second":
-        return <AnimatedBeamMultipleInputs className="h-full" />;
-      case "third":
-        return <AnimatedNetworkBackground />;
-      default:
-        return null;
-    }
-  };
-
+export function Benefits({
+  lang,
+  services,
+}: {
+  lang: string;
+  services: Dictionary["services"];
+}) {
   return (
-    <div className="container">
-      <InView
-        className="text-left"
-        variants={{
-          hidden: { opacity: 0, filter: "blur(4px)" },
-          visible: { opacity: 1, filter: "blur(0px)" },
-        }}
-      >
-        <h2 className="text-xl font-semibold sm:text-2xl">
-          <span className="flex flex-col">
-            <span className="text-foreground">
-              {dictionary.benefits.title.main}
-            </span>
-            <span className="text-muted-foreground">
-              {dictionary.benefits.title.sub}
-            </span>
-          </span>
-        </h2>
-      </InView>
-
-      <div className="mb-24 mt-8">
-        <BentoGrid>
-          {BENEFIT_CONFIG.map((config, index) => {
-            const item = dictionary.benefits.items[config.key];
+    <section className="tonal">
+      <div className="wrap section">
+        <div className="section-title">
+          <h2>{services.title}</h2>
+          <Link className="text-action" href={`/${lang}/services`}>
+            {services.more}
+            <ArrowRight />
+          </Link>
+        </div>
+        <div className="capability-list">
+          {services.items.map((item, i) => {
+            const Icon = icons[i];
             return (
-              <InView
-                key={config.key}
-                className={config.className}
-                variants={{
-                  hidden: { opacity: 0, y: 20, filter: "blur(4px)" },
-                  visible: { opacity: 1, y: 0, filter: "blur(0px)" },
-                }}
-                transition={{ duration: 0.5, delay: index * 0.1 }}
-                viewOptions={{ margin: "-100px" }}
+              <Link
+                key={item.title}
+                className="capability"
+                href={`/${lang}/services#${capabilities[i].id}`}
               >
-                <BentoCard
-                  name={item.title}
-                  description={item.description}
-                  className="h-[600px] shadow-[2px_4px_12px_rgba(0,0,0,0.08)] dark:shadow-[2px_4px_12px_rgba(0,0,0,0.3)]"
-                  topContent={getTopContent(config.animation)}
-                />
-              </InView>
+                <Icon className="capability-icon" />
+                <h3>{item.title}</h3>
+                <p>{item.description}</p>
+                <ArrowUpRight />
+              </Link>
             );
           })}
-        </BentoGrid>
+        </div>
       </div>
-    </div>
+    </section>
   );
 }

@@ -1,0 +1,5 @@
+.cursorrules
+*.tsbuildinfo
+.next
+out
+.env*

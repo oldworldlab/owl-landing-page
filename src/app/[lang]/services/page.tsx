@@ -1,96 +1,55 @@
-import type { Metadata } from "next";
-import { getDictionary } from "@/app/[lang]/dictionaries";
+import { getDictionary } from "../dictionaries";
 import { JsonLd } from "@/components/seo/json-ld";
 import { ServicesOverview } from "@/components/sections/services/services-overview";
-import { absoluteUrl, localizedLanguages, siteConfig } from "@/config/site";
+import { ContactTeaser } from "@/components/sections/contact/contact-teaser";
+import { absoluteUrl, siteConfig } from "@/config/site";
+import { pageMetadata, type PageProps } from "@/lib/metadata";
 
-export async function generateMetadata({
-  params,
-}: {
-  params: Promise<{ lang: string }>;
-}): Promise<Metadata> {
+export const generateMetadata = pageMetadata("services");
+
+export default async function ServicesPage({ params }: PageProps) {
   const { lang } = await params;
   const dict = await getDictionary(lang);
-  return {
-    title: dict.meta.services.title,
-    description: dict.meta.services.description,
-    openGraph: {
-      title: dict.meta.services.title,
-      description: dict.meta.services.description,
-      url: absoluteUrl(`/${lang}/services`),
-      images: [absoluteUrl(siteConfig.openGraphImage)],
-    },
-    alternates: {
-      canonical: `/${lang}/services`,
-      languages: localizedLanguages("/services"),
-    },
-  };
-}
-
-export default async function ServicesPage({
-  params,
-}: {
-  params: Promise<{ lang: string }>;
-}) {
-  const { lang } = await params;
-  const dictionary = await getDictionary(lang);
   const provider = {
     "@type": "Organization",
     name: siteConfig.name,
     url: siteConfig.url,
     email: siteConfig.email,
   };
-
   return (
-    <section className="flex flex-col">
+    <>
       <JsonLd
         id="services-structured-data"
         data={{
           "@context": "https://schema.org",
           "@type": "ItemList",
-          name: dictionary.meta.services.title,
+          name: dict.meta.services,
           url: absoluteUrl(`/${lang}/services`),
           itemListElement: [
-            {
-              "@type": "ListItem",
-              position: 1,
-              item: {
-                "@type": "Service",
-                name: dictionary.services.hero.slides.first.title,
-                description:
-                  dictionary.services.services.additive.caseStudy.description,
-                serviceType: "Industrial AI automation",
-                provider,
-              },
+            ...dict.services.items,
+            dict.services.simulation,
+          ].map((item, i) => ({
+            "@type": "ListItem",
+            position: i + 1,
+            item: {
+              "@type": "Service",
+              name: item.title,
+              description: item.description,
+              provider,
             },
-            {
-              "@type": "ListItem",
-              position: 2,
-              item: {
-                "@type": "Service",
-                name: dictionary.services.hero.slides.second.title,
-                description:
-                  dictionary.services.services.robotics.caseStudy.description,
-                serviceType: "Robotics and hardware integration",
-                provider,
-              },
-            },
-            {
-              "@type": "ListItem",
-              position: 3,
-              item: {
-                "@type": "Service",
-                name: dictionary.services.hero.slides.third.title,
-                description:
-                  dictionary.services.services.digital.caseStudy.description,
-                serviceType: "Software automation and simulation",
-                provider,
-              },
-            },
-          ],
+          })),
         }}
       />
-      <ServicesOverview dictionary={dictionary.services} />
-    </section>
+      <header className="page-intro wrap">
+        <div className="kicker">{dict.nav.services}</div>
+        <h1>
+          {dict.services.title}
+          <span className="hot">.</span>
+        </h1>
+        <p>{dict.services.intro}</p>
+      </header>
+      <ServicesOverview lang={lang} dictionary={dict} />
+      <ContactTeaser lang={lang} contact={dict.contact} />
+    </>
   );
 }

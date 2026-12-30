@@ -1,637 +1,147 @@
 {
-  "meta": {
-    "home": {
-      "title": "Old World Labs - AI Automation for Hardware and Software Systems",
-      "description": "Old World Labs builds AI automation for industrial hardware, robotics, software workflows, digital twins, and advanced manufacturing environments."
-    },
-    "about": {
-      "title": "About Old World Labs",
-      "description": "Learn how Old World Labs evolved from ultra-precise 3D printing into AI automation for real-world hardware, robotics, and software systems."
-    },
-    "services": {
-      "title": "Industrial AI Automation Services",
-      "description": "AI automation, robotics integration, software agents, digital twins, and advanced manufacturing support for complex industrial environments."
-    },
-    "contact": {
-      "title": "Contact Old World Labs",
-      "description": "Email info@oldworldlabs.com to discuss AI automation for hardware, software, robotics, simulation, or advanced manufacturing projects."
-    },
-    "blog": {
-      "title": "Automation Insights and Company News",
-      "description": "Featured updates from Old World Labs on industrial AI automation, robotics, agents, simulation, and advanced manufacturing."
-    }
-  },
-  "header": {
-    "logo": "Old World Labs",
-    "nav": {
-      "home": "Startseite",
-      "services": "Dienstleistungen",
-      "about": "Über uns",
-      "blog": "Blog",
-      "contact": "Kontakt"
-    },
-    "actions": {
-      "getQuote": "Email OWL"
-    }
-  },
-  "mobile": {
-    "getInTouch": {
-      "title": "Email Old World Labs",
-      "description": "Send your automation goal, current system, constraints, and timeline to info@oldworldlabs.com."
-    }
+  "nav": {
+    "services": "Kompetenzen",
+    "blog": "Forschung",
+    "about": "Über uns",
+    "contact": "Kontakt",
+    "start": "Projekt anfragen",
+    "menu": "Menü",
+    "close": "Schließen",
+    "language": "Sprache",
+    "theme": "Farbschema wechseln",
+    "skip": "Zum Inhalt",
+    "next": "Nächste Abbildung",
+    "prev": "Vorherige Abbildung",
+    "top": "Nach oben",
+    "copy": "Kopieren",
+    "copied": "Kopiert",
+    "share": "Teilen",
+    "copyFail": "Bitte den folgenden Text auswählen und kopieren."
   },
   "hero": {
-    "title": {
-      "main": "AI automation systems.",
-      "sub": "For hardware and software environments."
-    },
-    "subtitle": "Old World Labs designs AI automation that connects machines, robotics, software workflows, digital twins, and operators into practical systems.",
-    "cta": {
-      "primary": "Explore Automation",
-      "secondary": "Email OWL"
-    },
-    "network": {
-      "title": "Industrial Intelligence",
-      "subtitle": "AI automation across physical and digital systems"
-    },
-    "slides": {
-      "first": {
-        "title": "Industrial AI Automation.",
-        "subtitle": "Connect machines, data, agents, and operators."
-      },
-      "second": {
-        "title": "Robotics and Hardware Integration.",
-        "subtitle": "Bring intelligent control into physical systems."
-      },
-      "third": {
-        "title": "Software Agents and Digital Twins.",
-        "subtitle": "Automate workflows, simulations, and 3D environments."
-      }
-    },
-    "scroll": "Scrollen",
-    "swipe": "Zum Erkunden scrollen"
-  },
-  "benefits": {
-    "title": {
-      "main": "Why choose Old World Labs.",
-      "sub": "Real automation across physical and digital systems."
-    },
-    "items": {
-      "innovation": {
-        "title": "Hardware and Software Automation",
-        "description": "We connect AI agents, robotics, industrial equipment, simulations, and software tools into automation that fits the environment you already run."
-      },
-      "integration": {
-        "title": "Systems Integration",
-        "description": "From sensors and machines to dashboards and internal workflows, we design the bridges that turn fragmented processes into coordinated systems."
-      },
-      "precision": {
-        "title": "Prototype to Deployment",
-        "description": "Our background in precision manufacturing, robotics, and simulation helps move ideas from technical concept to working automation."
-      }
-    }
-  },
-  "industries": {
-    "title": {
-      "main": "Automation solutions.",
-      "sub": "Built for complex technical environments."
-    },
-    "items": {
-      "biotech": {
-        "title": "Biotech and Laboratories",
-        "description": "Automation for lab workflows, microfluidics, data capture, robotics, and research operations."
-      },
-      "healthcare": {
-        "title": "Healthcare and Medical Devices",
-        "description": "AI-assisted systems, prototyping, and controlled workflows for medical-device and healthcare teams."
-      },
-      "semiconductor": {
-        "title": "Semiconductor Manufacturing",
-        "description": "Automation support for precision equipment, process visibility, test workflows, and production tooling."
-      },
-      "aerospace": {
-        "title": "Aerospace and Defense",
-        "description": "Mission-aware automation, simulation, digital twins, and advanced components for demanding programs."
-      },
-      "automotive": {
-        "title": "Automotive and Mobility",
-        "description": "AI-enabled prototyping, robotics, testing workflows, and connected automation for mobility teams."
-      },
-      "research": {
-        "title": "Research and Development",
-        "description": "Custom automation, simulation, agent workflows, and experimental platforms for technical teams."
-      }
-    },
-    "cta": {
-      "biotech": "Mehr erfahren",
-      "healthcare": "Entdecken",
-      "semiconductor": "Details ansehen",
-      "aerospace": "Erkunden",
-      "research": "Weiterlesen"
-    }
-  },
-  "footer": {
-    "copyright": "Copyright 2026 Old World Labs. All rights reserved."
-  },
-  "about": {
-    "story": {
-      "title": {
-        "main": "Old World Labs.",
-        "sub": "From precision manufacturing to AI automation."
-      },
-      "quote": "Our mission is to help organizations automate real hardware and software environments with intelligent systems that can operate where the work actually happens.",
-      "early": {
-        "title": "Precision Roots",
-        "description": "Founded by Nick Liverman in 2012, Old World Labs began with ultra-precise 3D printing and demanding industrial hardware. That foundation still shapes our automation work today.",
-        "founder": {
-          "name": "Über Nick Liverman",
-          "background": "Begann im Alter von 12 Jahren mit der Entwicklung von Robotern, zunächst mit Computerskripten in Online-Spielen zur Automatisierung von Mining und Itemerstellung. Diese frühe Erfahrung weckte seine Faszination für die Umwandlung digitaler Objekte in physische Produkte.",
-          "vision": "Nick founded Old World Laboratories to build tools that could move between digital design and physical production. That same systems mindset now drives OWL work in AI automation, robotics, and connected software.",
-          "link": "https://www.nickliverman.com",
-          "learnMore": "View Nick Liverman research record"
-        }
-      },
-      "journey": {
-        "title": "Automation Across Real Systems",
-        "description": "Old World Labs now focuses on AI and automation across physical and digital environments: robotics, industrial workflows, software agents, simulations, and advanced manufacturing systems."
-      },
-      "current": {
-        "title": "AI for Hardware and Software Environments",
-        "description": "In 2026, OWL helps companies identify what can be automated, integrate the tools and machines involved, and deploy AI systems that support real operations rather than demos alone."
-      }
-    },
-    "timeline": {
-      "title": {
-        "main": "Innovationschronik.",
-        "sub": "Von Präzision zu Intelligenz."
-      },
-      "events": [
-        {
-          "year": "2012",
-          "title": "OWL Gründung",
-          "details": ["Gründung von Old World Labs"]
-        },
-        {
-          "year": "2013",
-          "title": "Patentanmeldungen",
-          "details": [
-            "Erste Patentanmeldungen für Stereolithographie-System eingereicht",
-            "Mehrwellenlängen-Lasersystem mit optischer Fixierung",
-            "Dynamische Strahlfokussierung und Echtzeit-Überwachung"
-          ],
-          "links": [
-            {
-              "url": "https://patents.justia.com/patent/20150183168",
-              "title": "Patentanmeldung 20150183168"
-            }
-          ]
-        },
-        {
-          "year": "2014",
-          "title": "OWL Nano Debüt auf der CES",
-          "details": [
-            "Old World Labs stellte den OWL Nano Drucker auf der CES 2014 vor",
-            "Der OWL Nano ist ein stereolithografischer Drucker, der flüssiges Harz mit einem Laser verfestigt",
-            "Verfügt über einen Einzelstrahl-Laser für minimale Verzerrung",
-            "Ermöglicht SLA-Drucke mit einer unglaublichen Schichthöhe von 0,1 Mikron",
-            "Positioniert als starker Konkurrent zum Formlabs Form1 Drucker",
-            "Patent für die innovative Technologie angemeldet",
-            "Erster dedizierter 3D-Druck-Bereich auf der CES mit OWL neben Branchenführern"
-          ],
-          "links": [
-            {
-              "url": "https://makezine.com/article/digital-fabrication/3d-printing-workshop/the-state-of-3d-printing-and-scanning-after-ces-2014-the-push-for-mainstreaming-begins/",
-              "title": "Makezine CES 2014 Bericht"
-            },
-            {
-              "url": "https://americanlibrariesmagazine.org/blogs/the-scoop/3d-printing-at-ces-2014/",
-              "title": "American Libraries Magazine CES 2014 Bericht"
-            }
-          ]
-        },
-        {
-          "year": "2015",
-          "title": "MC Drucker-Serie & Patente",
-          "details": [
-            "Einführung der MC-1 und MC-2 SLA-Drucker auf der CES 2015",
-            "Revolutionäre 100-Nanometer-Auflösung durch Zwei-Photonen-Polymerisation",
-            "Einführung eines Abonnement-basierten Druckerservice-Modells",
-            "Eingesetzt von NASA, Stanford und anderen führenden Institutionen",
-            "MC-1: Hochpräzise Nano-Skala-Photofabrikationsgerät, handgefertigt in den USA",
-            "MC-2: Fortschrittliche Steuerplatine mit mehreren verbesserten Lasern für neue Materialien",
-            "250-fache Auflösung im Vergleich zu anderen 3D-Druckern der Branche",
-            "Zusammenarbeit mit US-Verteidigungsministerium und Integrated Photonics Institute",
-            "Abonnementmodell ermöglicht Hardware-Upgrades mit der Technologieentwicklung",
-            "Patente erteilt für fortschrittliches Stereolithographie-System mit Mehrwellenlängen-Laser und optischer Fixierung"
-          ],
-          "links": [
-            {
-              "url": "https://www.biospace.com/b-old-world-labs-b-unveils-new-range-of-professional-grade-3d-printers",
-              "title": "BioSpace CES 2015 Bericht"
-            },
-            {
-              "url": "https://patents.justia.com/patent/10086566",
-              "title": "US Patent 10,086,566"
-            },
-            {
-              "url": "https://patents.justia.com/patent/20150183168",
-              "title": "Patentanmeldung 20150183168"
-            }
-          ]
-        },
-        {
-          "year": "2016",
-          "title": "Produktreife",
-          "details": [
-            "Präsentation auf der CES 2016 mit MC-2 High-End-Industriedrucker",
-            "Preisbereich 100.000 bis 250.000 USD entsprechend industrieller Fähigkeiten",
-            "Künstliche Lungen-Projekt: Zusammenarbeit mit VA Ann Arbor zur Entwicklung 3D-gedruckter mikrofluidischer künstlicher Lungen",
-            "Wegweisender hochauflösender 3D-Polymerdruck für Blutflussnetzwerke",
-            "Venostent-Projekt: Entwicklung biomedizinischer Gefäßunterstützung für Dialysezugänge",
-            "Fokus auf verbesserte Ergebnisse für Veteranen mit Atemwegs- und Nierenerkrankungen"
-          ],
-          "links": [
-            {
-              "url": "https://www.research.va.gov/currents/0818-Researchers-strive-to-make-3D-printed-artificial-lung-to-help-Vets-with-respiratory-disease.cfm",
-              "title": "VA Research: Künstliche Lungen-Projekt"
-            },
-            {
-              "url": "https://www.venostent.com/",
-              "title": "Venostent-Projekt"
-            }
-          ]
-        },
-        {
-          "year": "2017",
-          "title": "Patent erteilt",
-          "details": [
-            "Patent für die Produktion von 3D-Objekten durch Stereolithographie erteilt",
-            "US Patent 10,086,566 für fortschrittliches Stereolithographie-System",
-            "Beinhaltet Mehrwellenlängen-Laser und optische Fixierungstechnologie"
-          ],
-          "links": [
-            {
-              "url": "https://patents.justia.com/patent/10086566",
-              "title": "US Patent 10,086,566"
-            }
-          ]
-        },
-        {
-          "year": "2018",
-          "title": "Fortgeschrittene Forschung",
-          "details": [
-            "Weiterentwicklung des tragbaren künstlichen Lungen-Prototyps",
-            "Zusammenarbeit mit VA Ann Arbor Healthcare System bei mikrofluidischem Lungendesign",
-            "Prototyp in Rucksack-/Hüfttaschengröße mit >1 Woche Betriebszeit",
-            "Erstmalige Verwendung von hochauflösendem 3D-Polymerdruck für funktionale mikrofluidische Lungen",
-            "Entwicklung biokompatible Beschichtung zur Verhinderung von Immunabstoßung",
-            "Fokus auf COPD-Behandlung und Atemwegsunterstützung für Veteranen"
-          ],
-          "links": [
-            {
-              "url": "https://copdnewstoday.com/2018/10/09/va-researchers-developing-3d-printed-artificial-lung-for-copd/",
-              "title": "COPD News: Entwicklung künstlicher Lungen durch VA"
-            }
-          ]
-        },
-        {
-          "year": "2019",
-          "title": "Entwicklung der Fertigung",
-          "details": [
-            "Vollautomatische Fertigungslinie",
-            "Strategische Partnerschaft mit Clear Forward für Dental-Aligner-Produktion",
-            "Entwicklung maßgeschneiderter Behandlungsplanungslösungen für Dentallabore",
-            "Implementierung der Treatment Plan Optimization™ Technologie",
-            "Ausbau der globalen Aligner-Fertigungskapazitäten",
-            "Vertrag mit VersAbility für Massenproduktion im ISO-zertifizierten Reinraum"
-          ],
-          "links": [
-            {
-              "url": "https://www.clear-forward.com/",
-              "title": "Clear Forward Partnerschaft"
-            }
-          ]
-        },
-        {
-          "year": "2020",
-          "title": "Digital Twins Experimente",
-          "details": ["Entwicklung digitaler Welten mit Unreal Engine 5"]
-        },
-        {
-          "year": "2021",
-          "title": "Digitale Unterhaltung",
-          "details": [
-            "Expansion in die Spieleentwicklung mit Abyss Online MMORPG",
-            "Entwicklung einer reichhaltigen, community-getriebenen virtuellen Welt",
-            "Implementierung fortschrittlicher 3D-Modellierungs- und Simulationstechnologie",
-            "Erschaffung von acht verschiedenen Biomen mit einzigartigen Kulturen und Umgebungen",
-            "Fokus auf spielergesteuerter Wirtschaft und Crafting-Systemen",
-            "Integration von Hochpräzisions-3D-Technologie-Expertise in die Spieleentwicklung"
-          ],
-          "links": [
-            {
-              "url": "https://www.abyssonline.com/",
-              "title": "Abyss Online Offizielle Website"
-            }
-          ]
-        },
-        {
-          "year": "2025",
-          "title": "Integration von Agenten in die Robotik",
-          "details": [
-            "Vorstellung der 'Agents as a Service'-Technologie auf der CES 2025",
-            "Nahtlose Integration in humanoide Roboter und virtuelle Umgebungen",
-            "KI-Agenten bewohnen und steuern humanoide Roboter, Anpassung an 3D-Umgebungen",
-            "Einheitliche KI-Präsenz in physischen und digitalen Bereichen mit 'Replicants'-System",
-            "Replicants-Technologie kombiniert KI-gesteuertes Denken mit ressourcenbewusster Robotik",
-            "Ermöglicht humanoiden Robotern, als intelligente, autonome Einheiten zu agieren",
-            "Überbrückt die Lücke zwischen physischer Robotik und immersiven digitalen Erlebnissen"
-          ],
-          "links": [
-            {
-              "url": "https://www.oldworldlabs.com",
-              "title": "Old World Labs Offizielle Website"
-            }
-          ]
-        },
-        {
-          "year": "2026",
-          "title": "Research Links and Automation Context",
-          "details": [
-            "Added source-backed references for SPIE micro-mirror lithography, OWL nano-scale 3D printing coverage, patents, and applied research.",
-            "Connected Old World Labs precision manufacturing history to current AI automation for hardware and software environments.",
-            "Cross-linked OWL research context with Nick Liverman personal research record."
-          ],
-          "links": [
-            {
-              "url": "https://www.nickliverman.com/blog/3d-micro-mirror-lithography-mass-production",
-              "title": "Nick Liverman Research Page"
-            },
-            {
-              "url": "https://www.proceedings.com/content/046/046756webtoc.pdf",
-              "title": "SPIE Proceedings TOC"
-            },
-            {
-              "url": "https://eurekamag.com/research/105/018/105018197.php",
-              "title": "3D Micro-Mirror Lithography Bibliography"
-            },
-            {
-              "url": "https://3dprintingindustry.com/news/owl-unveils-new-nanoscopic-3d-printers-at-ces-39384/",
-              "title": "3D Printing Industry MC-Series Coverage"
-            },
-            {
-              "url": "https://3dprint.com/35431/owl-mc-1-mc-2-ces-2015/",
-              "title": "3DPrint.com MC-1/MC-2 Coverage"
-            },
-            {
-              "url": "https://www.livescience.com/49466-3d-printers-science-applications.html",
-              "title": "Live Science Research-Grade Printer Coverage"
-            },
-            {
-              "url": "https://patents.justia.com/assignee/old-world-labs",
-              "title": "Justia Old World Labs Patent Records"
-            }
-          ]
-        }
-      ]
-    },
-    "gallery": {
-      "title": "Wegbereiter der Zukunft.",
-      "subtitle": "Von Präzisionstechnik zu KI-gesteuerter Robotik.",
-      "images": {
-        "precision": "Mikrofluidik-Geräteherstellung",
-        "robotics": "Automatisierte Laborsysteme",
-        "virtual": "3D-Modellierung & Simulation"
-      }
-    },
-    "teaser": {
-      "learnMore": "Mehr über unsere Geschichte erfahren",
-      "subtitle": "Featured Insight",
-      "readMore": "Weiterlesen"
-    }
-  },
-  "blog": {
-    "title": "Blog",
-    "subtitle": "Featured insights and company updates",
-    "readMore": "Weiterlesen",
-    "article": "Artikel",
-    "share": {
-      "share": "Teilen",
-      "title": "Teilen",
-      "copyLink": "Link kopieren",
-      "copied": "Link in Zwischenablage kopiert",
-      "twitter": "Twitter",
-      "linkedin": "LinkedIn"
-    },
-    "sidebar": {
-      "connect": "Kontakt",
-      "socials": {
-        "twitter": "Auf Twitter folgen",
-        "linkedin": "Auf LinkedIn verbinden",
-        "email": "E-Mail senden",
-        "share": "Beitrag teilen",
-        "youtube": "Auf YouTube abonnieren"
-      }
-    },
-    "latest": {
-      "title": "SPIE and 3D Printing Research Links",
-      "excerpt": "Source-backed research context connecting SPIE micro-mirror lithography, OWL nano-scale 3D printing coverage, patent records, and current industrial AI automation work.",
-      "link": "3d-micro-mirror-lithography-mass-production",
-      "date": "2026-05-10"
-    },
-    "contact": {
-      "title": {
-        "main": "Kontakt aufnehmen.",
-        "sub": "Lassen Sie uns über Ihr Projekt sprechen."
-      },
-      "form": {
-        "name": "Ihr Name",
-        "company": "Unternehmen (optional)",
-        "email": "Ihre E-Mail",
-        "subject": "Betreff",
-        "message": "Ihre Nachricht (optional)",
-        "submit": "Nachricht senden",
-        "success": "Nachricht erfolgreich gesendet!",
-        "error": "Nachricht konnte nicht gesendet werden. Bitte versuchen Sie es erneut.",
-        "sending": "Wird gesendet..."
-      },
-      "faq": {
-        "title": "Häufig gestellte Fragen",
-        "items": [
-          {
-            "question": "Mit welchen Materialien können Sie arbeiten?",
-            "answer": "Unsere Anlagen können die meisten Materialien verarbeiten, einschließlich Hochtemperaturmaterialien für den Formenbau, langlebige Materialien für die Grundkonstruktion, biokompatible Materialien und spezielle Kunstmaterialien."
-          },
-          {
-            "question": "Welche Toleranzen können Sie einhalten?",
-            "answer": "Wir handhaben verschiedene Präzisionsanforderungen. Zum Beispiel unterscheidet sich ein 10-Mikrometer-Innendurchmesser eines mikrofluidischen Kanals von einer 10-Mikrometer-Oberflächengüte. Bitte geben Sie Ihre spezifischen Anforderungen in Ihrer Nachricht an."
-          },
-          {
-            "question": "Unterstützen Sie sicheren Dateiaustausch?",
-            "answer": "Ja, wir unterstützen sicheren Dateiaustausch einschließlich NDAs und physischer Datenträgerübertragung. Bitte erwähnen Sie Ihre Sicherheitsanforderungen in Ihrer Nachricht."
-          },
-          {
-            "question": "Wie ist Ihr typischer Projektzeitplan?",
-            "answer": "Projektzeitpläne variieren je nach Komplexität und Anforderungen. Einfache Prototypen können in 1-2 Wochen fertiggestellt werden, während komplexe Systeme mehrere Monate in Anspruch nehmen können. Wir erstellen einen detaillierten Zeitplan während der ersten Beratung."
-          },
-          {
-            "question": "Bieten Sie Beratungsdienstleistungen an?",
-            "answer": "Ja, wir bieten Beratung für fortschrittliche Fertigung, Robotik-Integration und Digital-Twin-Entwicklung. Unser Team kann Ihnen helfen, bestehende Prozesse zu optimieren oder neue Lösungen zu entwickeln."
-          },
-          {
-            "question": "Welche Branchen bedienen Sie?",
-            "answer": "Wir bedienen verschiedene Sektoren, darunter Biotechnologie, Gesundheitswesen, Halbleiterfertigung, Luft- und Raumfahrt, Automotive und Forschungseinrichtungen. Jede Lösung wird auf branchenspezifische Anforderungen zugeschnitten."
-          }
-        ]
-      }
-    }
-  },
-  "form": {
-    "name": "Ihr Name",
-    "email": "Ihre E-Mail",
-    "subject": "Betreff",
-    "message": "Ihre Nachricht (optional)",
-    "submit": "Nachricht senden",
-    "success": "Nachricht erfolgreich gesendet!",
-    "error": "Nachricht konnte nicht gesendet werden. Bitte versuchen Sie es erneut.",
-    "sending": "Wird gesendet..."
-  },
-  "contact": {
-    "title": {
-      "main": "Email Old World Labs.",
-      "sub": "Tell us what you want to automate."
-    },
-    "form": {
-      "name": "Ihr Name",
-      "company": "Unternehmen (optional)",
-      "email": "Ihre E-Mail",
-      "subject": "Betreff",
-      "message": "Ihre Nachricht (optional)",
-      "submit": "Email info@oldworldlabs.com",
-      "success": "Nachricht erfolgreich gesendet!",
-      "error": "Nachricht konnte nicht gesendet werden. Bitte versuchen Sie es erneut.",
-      "sending": "Wird gesendet...",
-      "title": "Start with a direct email",
-      "description": "Use direct email for project inquiries so we can review your goals, constraints, and timeline without relying on a web form.",
-      "emailLabel": "Primary contact",
-      "subjectHint": "Suggested subject: Project inquiry: AI automation",
-      "detailsTitle": "Helpful context to include",
-      "details": [
-        "What process, machine, workflow, or system you want to automate",
-        "Current hardware, software, data sources, and integration constraints",
-        "Timeline, security requirements, and what a successful first milestone looks like"
-      ]
-    },
-    "faq": {
-      "title": "Häufig gestellte Fragen",
-      "items": [
-        {
-          "question": "What kinds of automation projects do you handle?",
-          "answer": "We work across hardware and software environments: robotics, sensors, lab systems, industrial workflows, AI agents, dashboards, simulations, and custom integrations."
-        },
-        {
-          "question": "Can you work with existing equipment and software?",
-          "answer": "Yes. Many projects start by connecting existing machines, data sources, internal tools, and operator workflows before adding new hardware or software."
-        },
-        {
-          "question": "Do you still support precision manufacturing and 3D printing?",
-          "answer": "Yes. OWL precision manufacturing background remains useful for prototypes, fixtures, microfluidics, advanced components, and automation systems that need physical parts."
-        },
-        {
-          "question": "Do you handle secure file exchanges?",
-          "answer": "Yes. We can work with NDAs, secure file exchange requirements, and physical drive transfers when project sensitivity requires it."
-        },
-        {
-          "question": "What is a typical first engagement?",
-          "answer": "Most projects begin with a focused discovery review of the current system, automation target, constraints, and a practical first milestone."
-        },
-        {
-          "question": "Which industries do you serve?",
-          "answer": "We serve technical teams in manufacturing, laboratories, biotech, medical devices, semiconductor, aerospace, automotive, and research and development."
-        }
-      ]
-    },
-    "teaser": {
-      "title": {
-        "main": "Let us automate the hard parts.",
-        "sub": "Hardware, software, robotics, and workflows."
-      },
-      "description": "Bring us the process that wastes time, fails by hand, or needs intelligence across machines and software. We can help define, prototype, and deploy the automation path.",
-      "cta": "Email info@oldworldlabs.com"
-    }
+    "eyebrow": "Entwicklung seit 2012",
+    "line1": "Präzision in",
+    "line2": "der Fertigung",
+    "description": "Wir entwickeln hochauflösende 3D-Drucker, mikrofluidische Prototypen und Robotersysteme für Forschung und Industrie.",
+    "primary": "Kompetenzen ansehen",
+    "secondary": "Zur Forschung",
+    "render": "Konzeptdarstellung"
   },
   "services": {
-    "title": {
-      "main": "Industrial AI Automation Services",
-      "sub": "Hardware, software, robotics, and simulation"
-    },
-    "description": "Old World Labs designs automation systems for companies that need AI to operate across real equipment, software tools, data flows, simulations, and manufacturing constraints.",
-    "hero": {
-      "slides": {
-        "first": {
-          "title": "Industrial AI Automation",
-          "subtitle": "Connect machines, data, agents, and operators."
-        },
-        "second": {
-          "title": "Robotics and Hardware Integration",
-          "subtitle": "Bring intelligent control into physical systems."
-        },
-        "third": {
-          "title": "Software Agents and Digital Twins",
-          "subtitle": "Automate workflows, simulations, and 3D environments."
-        }
-      }
-    },
-    "services": {
-      "viewCaseStudy": "Explore example",
-      "additive": {
-        "title": "Industrial AI Automation",
-        "description": "Connect machines, data, agents, and operators.",
+    "title": "Was wir entwickeln",
+    "intro": "Wir entwickeln Bauteile, die Maschinen für ihre Fertigung und die passende Steuerungssoftware. Zeigen Sie uns eine Zeichnung, ein Muster oder einen Prozess, den Sie verbessern möchten.",
+    "more": "Alle Kompetenzen",
+    "items": [
+      {
+        "name": "3D-Druck",
+        "title": "Präziser 3D-Druck",
+        "caption": "Gyroid-Gitter",
+        "description": "Wir verbinden Optik, Bewegungssteuerung und Harzverarbeitung, um feine Details, dünne Wände und komplexe Innenstrukturen zu drucken.",
+        "details": "Aus unserer Arbeit an der Stereolithografie entstanden der OWL Nano und die Drucker der MC-Serie. Bei neuen Teilen beginnen wir mit dem am schwierigsten herzustellenden Merkmal und legen gemeinsam fest, wie es sich messen lässt.",
         "features": [
-          "AI automation strategy and system design",
-          "Machine, sensor, and workflow integration",
-          "Operator dashboards and decision support",
-          "Prototype-to-pilot implementation",
-          "Precision manufacturing support when hardware is needed"
-        ],
-        "caseStudy": {
-          "title": "Project Discovery",
-          "description": "We map the process, constraints, available data, hardware interfaces, and first deployable automation milestone.",
-          "link": "/contact"
-        }
+          "Hochauflösende Stereolithografie",
+          "Optische Strukturierung und Positioniersysteme",
+          "Prototypen und individuelle Vorrichtungen"
+        ]
       },
-      "robotics": {
-        "title": "Robotics and Hardware Integration",
-        "description": "Bring intelligent control into physical systems.",
+      {
+        "name": "Mikrofluidik",
+        "title": "Mikrofluidik",
+        "caption": "Mikrokanäle",
+        "description": "Wir entwickeln Prototypen von Kanälen, Verteilern und Gerüststrukturen für die Untersuchung von Strömungen auf kleinem Raum.",
+        "details": "2018 berichtete das US-Ministerium für Veteranenangelegenheiten über die Zusammenarbeit mit Old World Labs an einem geplanten Prototyp für die Forschung an künstlichen Lungen. Eine Herausforderung war die Anordnung vieler feiner Kanäle auf engstem Raum.",
         "features": [
-          "Custom robotics development",
-          "AI-driven control systems",
-          "Vision-guided automation",
-          "Hardware/software integration",
-          "Safety-aware process design"
-        ],
-        "caseStudy": {
-          "title": "Robotics Integration",
-          "description": "AI agents and robotics can coordinate physical tasks while staying connected to software systems, operators, and digital environments.",
-          "link": "https://www.oldworldlabs.com/en/contact"
-        }
+          "Prototypen für Kanäle und Gerüststrukturen",
+          "Fluidführung und Prüfvorrichtungen",
+          "Anbindung an Laborgeräte"
+        ]
       },
-      "digital": {
-        "title": "Software Agents and Digital Twins",
-        "description": "Automate workflows, simulations, and 3D environments.",
+      {
+        "name": "Robotik",
+        "title": "Robotik und Automatisierung",
+        "caption": "Robotergreifer",
+        "description": "Wir integrieren Sensorik, Antriebe und Software, damit Maschinen Bauteile handhaben, Prüfungen ausführen und Messwerte erfassen können.",
+        "details": "In einer Roboterzelle müssen Greifer, Messgeräte und Steuerungssoftware zusammenspielen. Wir simulieren die Abläufe und setzen Softwareagenten dort ein, wo sich die Ergebnisse überprüfen lassen.",
         "features": [
-          "Software workflow automation",
-          "AI agents for internal operations",
-          "Digital twins and simulation environments",
-          "Unreal Engine and 3D visualization",
-          "Testing and deployment workflows"
-        ],
-        "caseStudy": {
-          "title": "Simulation and Digital Operations",
-          "description": "OWL uses 3D environments and software agents to model, test, and automate complex systems before and after deployment.",
-          "link": "https://www.abyssonline.com"
-        }
+          "Werkstückhandhabung und Bewegungssteuerung",
+          "Bildverarbeitung und Geräteintegration",
+          "Simulation und KI-gestützte Abläufe"
+        ]
       }
+    ],
+    "simulation": {
+      "title": "Simulation und Softwareagenten",
+      "description": "Mit digitalen Zwillingen und der Unreal Engine modellieren wir eine Arbeitszelle vor der Anbindung der Hardware. Softwareagenten können Testabläufe ausführen, Messwerte erfassen und Abweichungen zur Prüfung melden."
     }
+  },
+  "about": {
+    "title": "Old World Labs",
+    "intro": "Nick Liverman gründete Old World Labs 2012, um hochauflösende 3D-Drucker zu bauen. Unsere Erfahrungen mit Optik, Werkstoffen und Bewegungssteuerung fließen heute in kundenspezifische Hardware und Robotik ein.",
+    "founder": "Über Nick Liverman",
+    "timeline": "Meilensteine der Entwicklung",
+    "events": [
+      "Nick Liverman gründete Old World Labs.",
+      "Auf der CES stellten wir den Stereolithografie-Drucker OWL Nano vor.",
+      "Mit dem MC-1 und dem MC-2 eröffneten sich neue Forschungsanwendungen für unsere Drucktechnik.",
+      "Die SPIE verzeichnete einen eingeladenen Beitrag zur 3D-Mikrospiegellithografie. Ein VA-Forschungsteam berichtete über die Zusammenarbeit mit Old World Labs an einem geplanten Prototyp einer künstlichen Lunge.",
+      "Auf der CES stellten wir Softwareagenten für Roboter und simulierte Umgebungen vor."
+    ],
+    "patents": "Patente zur Stereolithografie",
+    "record": "Zur Quelle"
+  },
+  "blog": {
+    "title": "Forschung und Praxisberichte",
+    "intro": "Einblicke in unsere Maschinen, die Forschungsprojekte, die sie unterstützen, und die Versuche dahinter.",
+    "all": "Alle Beiträge",
+    "sources": "Quellen",
+    "read": "Beitrag lesen",
+    "references": [
+      "SPIE-Tagungsband 10584",
+      "Bibliografischer Eintrag",
+      "Patente von Old World Labs",
+      "US-Patent 10,086,566",
+      "US-Ministerium für Veteranenangelegenheiten",
+      "Präsentation auf der CES",
+      "Einführung der MC-Serie",
+      "MC-1 und MC-2",
+      "Anwendungen in der Forschung",
+      "OWL Nano auf der CES",
+      "3D-Druck auf der CES",
+      "Robotik auf der CES 2025"
+    ]
+  },
+  "contact": {
+    "title": "Projekt anfragen",
+    "prompt": "Was möchten Sie bauen?",
+    "intro": "Erzählen Sie uns von Ihrem Bauteil, Ihrer Maschine oder Ihrem Prozess. Eine Skizze, eine Zieltoleranz oder eine Beschreibung der Schwierigkeit ist ein guter Anfang.",
+    "subject": "Projektanfrage",
+    "include": "Hilfreiche Angaben",
+    "details": [
+      "Bauteilgeometrie, Werkstoff und kleinstes entscheidendes Detail",
+      "Anlagen, Schnittstellen und Einschränkungen",
+      "Stückzahl, Zeitplan und Abnahmekriterien"
+    ],
+    "faq": "Häufige Fragen",
+    "items": [
+      {
+        "q": "Reicht eine Idee oder eine Zeichnung aus?",
+        "a": "Ja. Beschreiben Sie das Ziel, bekannte Randbedingungen und die Kriterien für den ersten Prototyp. Gemeinsam können wir einen ersten Versuch planen."
+      },
+      {
+        "q": "Können Sie vorhandene Geräte einbinden?",
+        "a": "Ja. Teilen Sie uns mit, welche Maschinen, Sensoren und Software Sie einsetzen und welche Schnittstellen zur Verfügung stehen."
+      },
+      {
+        "q": "Wie übermittle ich vertrauliche Dateien?",
+        "a": "Schicken Sie zunächst eine kurze, nicht vertrauliche Beschreibung per E-Mail. Vor dem Austausch sensibler Daten können wir eine Vertraulichkeitsvereinbarung und einen sicheren Übertragungsweg vereinbaren."
+      }
+    ]
+  },
+  "meta": {
+    "home": "Präzisionsfertigung und kundenspezifische Hardware",
+    "services": "Präziser 3D-Druck, Mikrofluidik und Robotik",
+    "about": "Über das Unternehmen",
+    "blog": "Forschung und Praxisberichte zur Fertigung",
+    "contact": "Hardwareprojekt besprechen"
   }
 }
