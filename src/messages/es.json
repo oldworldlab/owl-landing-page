@@ -18,6 +18,15 @@
     "share": "Compartir",
     "copyFail": "Selecciona y copia el texto que aparece a continuación."
   },
+  "images": {
+    "precision": "Una estructura giroide naranja sobre una plataforma de fabricación bajo un cabezal óptico.",
+    "microfluidics": "Dos tubos alimentan una placa transparente con microcanales ramificados.",
+    "robotics": "Una pinza robótica sostiene una pieza cilíndrica sobre un soporte circular.",
+    "lab": "Boceto de una mesa de laboratorio con un pórtico y un conjunto óptico.",
+    "lattice": "Detalle de las aberturas interconectadas de una estructura reticular curva.",
+    "mirrors": "Filas de espejos cuadrados inclinados reflejan la luz en distintos ángulos.",
+    "grip": "Dos mordazas sujetan una pieza ranurada por el borde exterior."
+  },
   "hero": {
     "eyebrow": "Ingeniería desde 2012",
     "line1": "Fabricación",

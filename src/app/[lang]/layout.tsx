@@ -18,6 +18,7 @@ export const metadata: Metadata = {
   authors: [{ name: siteConfig.founder, url: siteConfig.founderUrl }],
   publisher: siteConfig.name,
   category: "Precision manufacturing",
+  robots: { "max-image-preview": "large" },
 };
 
 export function generateStaticParams() {

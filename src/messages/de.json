@@ -18,6 +18,15 @@
     "share": "Teilen",
     "copyFail": "Bitte den folgenden Text auswählen und kopieren."
   },
+  "images": {
+    "precision": "Eine orangefarbene Gyroidstruktur auf einer Bauplattform unter einem optischen Kopf.",
+    "microfluidics": "Zwei Schläuche führen zu einer transparenten Platte mit verzweigten Mikrokanälen.",
+    "robotics": "Ein Robotergreifer hält ein zylindrisches Teil über einer runden Aufnahme.",
+    "lab": "Skizze eines Labortisches mit Portal und optischer Baugruppe.",
+    "lattice": "Nahaufnahme miteinander verbundener Öffnungen in einer gekrümmten Gitterstruktur.",
+    "mirrors": "Reihen geneigter quadratischer Spiegel reflektieren Licht in verschiedene Richtungen.",
+    "grip": "Zwei Greifbacken halten ein gerilltes Teil am Außenrand."
+  },
   "hero": {
     "eyebrow": "Entwicklung seit 2012",
     "line1": "Präzision in",

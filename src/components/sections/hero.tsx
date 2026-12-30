@@ -5,13 +5,13 @@ import Link from "next/link";
 import { ArrowDown, ArrowLeft, ArrowRight, ArrowUpRight } from "lucide-react";
 import { useRef, useState } from "react";
 import type { Dictionary } from "@/app/[lang]/dictionaries";
-import { capabilities } from "@/config/site";
+import { artwork, capabilities } from "@/config/site";
 
 interface HeroProps {
   lang: string;
   hero: Dictionary["hero"];
   nav: Dictionary["nav"];
-  labels: { name: string; caption: string }[];
+  labels: { name: string; caption: string; alt: string }[];
 }
 
 export function Hero({ lang, hero, nav, labels }: HeroProps) {
@@ -46,12 +46,13 @@ export function Hero({ lang, hero, nav, labels }: HeroProps) {
       >
         <div className="hero-art" data-active={active}>
           {capabilities.map(
-            ({ image, id }, i) =>
+            ({ imageKey, id }, i) =>
               (i === 0 || loaded || i === active) && (
                 <Image
                   key={id}
-                  src={image}
-                  alt=""
+                  src={artwork[imageKey]}
+                  alt={i === active ? labels[i].alt : ""}
+                  aria-hidden={i !== active}
                   fill
                   priority={i === 0}
                   fetchPriority={i === 0 ? "high" : "low"}

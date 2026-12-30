@@ -4,7 +4,7 @@ import { BlogOverview } from "@/components/sections/blog/blog-overview";
 import { TopicIndex } from "@/components/sections/research/topic-index";
 import { ContactTeaser } from "@/components/sections/contact/contact-teaser";
 import { pageMetadata, type PageProps } from "@/lib/metadata";
-import { absoluteUrl } from "@/config/site";
+import { absoluteUrl, artwork } from "@/config/site";
 import { blogPosts, postPath } from "@/data/blogPosts";
 import { getPostMetadata } from "@/lib/blog";
 
@@ -21,7 +21,7 @@ export default async function BlogPage({ params }: PageProps) {
         headline: (await getPostMetadata(post.id, lang)).title,
         url: absoluteUrl(`/${lang}${postPath(post)}`),
         datePublished: post.date,
-        image: absoluteUrl(post.image),
+        image: absoluteUrl(artwork[post.imageKey]),
       })),
   );
   return (
@@ -35,6 +35,7 @@ export default async function BlogPage({ params }: PageProps) {
           name: blog.title,
           description: blog.intro,
           inLanguage: lang,
+          primaryImageOfPage: absoluteUrl(artwork.mirrors),
           hasPart: articles,
         }}
       />

@@ -3,6 +3,7 @@ import Link from "next/link";
 import { ArrowUpRight, ArrowRight } from "lucide-react";
 import type { Dictionary } from "@/app/[lang]/dictionaries";
 import { blogPosts, postPath } from "@/data/blogPosts";
+import { artwork } from "@/config/site";
 import { getPostMetadata } from "@/lib/blog";
 
 interface BlogOverviewProps {
@@ -47,7 +48,7 @@ export async function BlogOverview({
           >
             <div className="publication-art">
               <Image
-                src={post.image}
+                src={artwork[post.imageKey]}
                 fill
                 sizes="(max-width: 740px) 90vw, 32vw"
                 alt=""

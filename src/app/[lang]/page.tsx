@@ -5,7 +5,7 @@ import { TopicIndex } from "@/components/sections/research/topic-index";
 import { Benefits } from "@/components/sections/benefits";
 import { BlogOverview } from "@/components/sections/blog/blog-overview";
 import { ContactTeaser } from "@/components/sections/contact/contact-teaser";
-import { absoluteUrl, siteConfig } from "@/config/site";
+import { absoluteUrl, artwork, capabilities, siteConfig } from "@/config/site";
 import { pageMetadata, type PageProps } from "@/lib/metadata";
 
 export const generateMetadata = pageMetadata("home");
@@ -37,6 +37,7 @@ export default async function Home({ params }: PageProps) {
     name: siteConfig.name,
     url: siteConfig.url,
     inLanguage: lang,
+    image: absoluteUrl(artwork.precision),
     publisher: { "@id": organization["@id"] },
   };
   return (
@@ -46,9 +47,10 @@ export default async function Home({ params }: PageProps) {
         lang={lang}
         hero={dict.hero}
         nav={dict.nav}
-        labels={dict.services.items.map(({ name, caption }) => ({
+        labels={dict.services.items.map(({ name, caption }, index) => ({
           name,
           caption,
+          alt: dict.images[capabilities[index].imageKey],
         }))}
       />
       <Benefits lang={lang} services={dict.services} />

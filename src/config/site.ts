@@ -23,21 +23,31 @@ export const siteConfig = {
   ],
 } as const;
 
+export const artwork = {
+  precision: "/images/hero/precision.webp",
+  microfluidics: "/images/hero/microfluidics.webp",
+  robotics: "/images/hero/robotics.webp",
+  lab: "/images/about/lab.webp",
+  lattice: "/images/blog/lattice-detail.webp",
+  mirrors: "/images/blog/mirrors.webp",
+  grip: "/images/blog/grip.webp",
+} as const;
+
 export const capabilities = [
   {
     id: "3d-printing",
     legacyId: "additive-solutions",
-    image: "/images/hero/precision.webp",
+    imageKey: "precision",
   },
   {
     id: "microfluidics",
     legacyId: null,
-    image: "/images/hero/microfluidics.webp",
+    imageKey: "microfluidics",
   },
   {
     id: "robotics",
     legacyId: "robotics-automation",
-    image: "/images/hero/robotics.webp",
+    imageKey: "robotics",
   },
 ] as const;
 

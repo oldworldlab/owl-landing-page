@@ -10,7 +10,12 @@ import { JsonLd } from "@/components/seo/json-ld";
 import { TopicIndex } from "@/components/sections/research/topic-index";
 import { CopyButton } from "@/components/ui/copy-button";
 import { ContactTeaser } from "@/components/sections/contact/contact-teaser";
-import { absoluteUrl, localizedLanguages, siteConfig } from "@/config/site";
+import {
+  absoluteUrl,
+  artwork,
+  localizedLanguages,
+  siteConfig,
+} from "@/config/site";
 
 interface Params {
   lang: string;
@@ -51,7 +56,13 @@ export async function generateMetadata({
   const { title, excerpt } = await getPostMetadata(slug, lang);
   const route = postPath(post);
   const canonical = `/${lang}${route}`;
-  const images = [absoluteUrl(post.image)];
+  const dict = await getDictionary(lang);
+  const images = [
+    {
+      url: absoluteUrl(artwork[post.imageKey]),
+      alt: dict.images[post.imageKey],
+    },
+  ];
   return {
     title,
     description: excerpt,
@@ -77,7 +88,7 @@ export default async function Article({ params }: PostProps) {
   const values = await params;
   const post = getPost(values);
   const { lang, slug } = values;
-  const [{ nav, blog, hero, contact }, data] = await Promise.all([
+  const [{ nav, blog, hero, contact, images }, data] = await Promise.all([
     getDictionary(lang),
     getPostData(slug, lang),
   ]);
@@ -92,7 +103,7 @@ export default async function Article({ params }: PostProps) {
           "@type": "Article",
           headline: data.title,
           description: data.excerpt,
-          image: absoluteUrl(post.image),
+          image: absoluteUrl(artwork[post.imageKey]),
           datePublished: post.date,
           dateModified: "2026-12-30",
           inLanguage: lang,
@@ -130,8 +141,8 @@ export default async function Article({ params }: PostProps) {
         <figure>
           <div className="article-image">
             <Image
-              src={post.image}
-              alt=""
+              src={artwork[post.imageKey]}
+              alt={images[post.imageKey]}
               priority
               fill
               sizes="(max-width:1000px) 90vw, 960px"

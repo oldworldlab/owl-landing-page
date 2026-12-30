@@ -18,6 +18,15 @@
     "share": "Partager",
     "copyFail": "Sélectionnez et copiez le texte ci-dessous."
   },
+  "images": {
+    "precision": "Un réseau gyroïde orange sur un plateau de fabrication, sous une tête optique.",
+    "microfluidics": "Deux tubes alimentent une plaque transparente parcourue de microcanaux ramifiés.",
+    "robotics": "Une pince robotisée tient une pièce cylindrique au-dessus d’un support circulaire.",
+    "lab": "Croquis d’une paillasse de laboratoire avec un portique et un ensemble optique.",
+    "lattice": "Gros plan sur les ouvertures reliées entre elles dans un treillis courbe.",
+    "mirrors": "Des rangées de miroirs carrés inclinés réfléchissent la lumière sous différents angles.",
+    "grip": "Les deux mors d’une pince serrent une pièce rainurée par le bord extérieur."
+  },
   "hero": {
     "eyebrow": "Ingénierie depuis 2012",
     "line1": "Fabrication",

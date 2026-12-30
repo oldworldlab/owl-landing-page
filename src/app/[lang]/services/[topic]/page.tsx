@@ -120,6 +120,7 @@ export default async function ResearchGuide({ params }: GuideProps) {
               description: text.description,
               inLanguage: lang,
               image: absoluteUrl(topic.image),
+              primaryImageOfPage: absoluteUrl(topic.image),
               publisher: organization,
               citation: [
                 topic.source,

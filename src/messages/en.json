@@ -18,6 +18,15 @@
     "share": "Share",
     "copyFail": "Select and copy the text below."
   },
+  "images": {
+    "precision": "An orange gyroid lattice on a build platform beneath an optical head.",
+    "microfluidics": "Two tubes feed a transparent plate with branching microchannels.",
+    "robotics": "A robotic gripper holds a cylindrical part above a circular fixture.",
+    "lab": "A sketch of a lab bench with a gantry and an optical assembly.",
+    "lattice": "Close view of connected openings in a curved lattice.",
+    "mirrors": "Rows of tilted square mirrors reflect light at different angles.",
+    "grip": "Two gripper jaws hold a grooved part by its outer rim."
+  },
   "hero": {
     "eyebrow": "Engineering since 2012",
     "line1": "Precision",

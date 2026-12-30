@@ -1,4 +1,4 @@
-import { LOCALES } from "@/config/site";
+import { LOCALES, type artwork } from "@/config/site";
 
 export const references = [
   "https://www.proceedings.com/content/046/046756webtoc.pdf",
@@ -18,7 +18,7 @@ export const references = [
 export interface BlogPost {
   id: string;
   date: string;
-  image: string;
+  imageKey: keyof typeof artwork;
   translations: readonly string[];
   references: number[];
 }
@@ -27,21 +27,21 @@ export const blogPosts: BlogPost[] = [
   {
     id: "precision-3d-printing-owl-nano-mc",
     date: "2026-12-30",
-    image: "/images/blog/lattice-detail.webp",
+    imageKey: "lattice",
     translations: LOCALES,
     references: [9, 10, 6, 7, 8, 2],
   },
   {
     id: "3d-micro-mirror-lithography-mass-production",
     date: "2026-05-10",
-    image: "/images/blog/mirrors.webp",
+    imageKey: "mirrors",
     translations: LOCALES,
     references: [0, 1, 4, 2, 3],
   },
   {
     id: "ces-2025-agents-as-service",
     date: "2025-01-01",
-    image: "/images/blog/grip.webp",
+    imageKey: "grip",
     translations: LOCALES,
     references: [11, 5],
   },

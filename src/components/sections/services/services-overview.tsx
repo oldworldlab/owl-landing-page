@@ -2,7 +2,7 @@ import Image from "next/image";
 import Link from "next/link";
 import { ArrowRight, Plus } from "lucide-react";
 import type { Dictionary } from "@/app/[lang]/dictionaries";
-import { capabilities } from "@/config/site";
+import { artwork, capabilities } from "@/config/site";
 import { blogPosts, postPath } from "@/data/blogPosts";
 
 export function ServicesOverview({
@@ -16,7 +16,7 @@ export function ServicesOverview({
   return (
     <div className="wrap services-list">
       {services.items.map((item, i) => {
-        const { image, id, legacyId } = capabilities[i];
+        const { imageKey, id, legacyId } = capabilities[i];
         return (
           <section key={id} className="service section" id={id}>
             {legacyId && (
@@ -29,8 +29,8 @@ export function ServicesOverview({
             <figure>
               <div className="service-image">
                 <Image
-                  src={image}
-                  alt=""
+                  src={artwork[imageKey]}
+                  alt={dictionary.images[imageKey]}
                   fill
                   sizes="(max-width:740px) 94vw, 48vw"
                   priority={i === 0}

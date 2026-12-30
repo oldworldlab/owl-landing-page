@@ -3,7 +3,7 @@ import { ArrowUpRight } from "lucide-react";
 import { getDictionary } from "../dictionaries";
 import { JsonLd } from "@/components/seo/json-ld";
 import { ContactTeaser } from "@/components/sections/contact/contact-teaser";
-import { absoluteUrl, siteConfig } from "@/config/site";
+import { absoluteUrl, artwork, siteConfig } from "@/config/site";
 import { references } from "@/data/blogPosts";
 import { pageMetadata, type PageProps } from "@/lib/metadata";
 
@@ -19,7 +19,7 @@ const records = [
 
 export default async function AboutPage({ params }: PageProps) {
   const { lang } = await params;
-  const { nav, about, contact, blog } = await getDictionary(lang);
+  const { nav, about, contact, blog, images } = await getDictionary(lang);
   return (
     <>
       <JsonLd
@@ -30,6 +30,7 @@ export default async function AboutPage({ params }: PageProps) {
           name: about.title,
           description: about.intro,
           url: absoluteUrl(`/${lang}/about`),
+          primaryImageOfPage: absoluteUrl(artwork.lab),
           mainEntity: {
             "@type": "Organization",
             name: siteConfig.name,
@@ -66,10 +67,10 @@ export default async function AboutPage({ params }: PageProps) {
         </header>
         <figure className="about-art">
           <Image
-            src="/images/about/lab.webp"
+            src={artwork.lab}
             priority
             fill
-            alt=""
+            alt={images.lab}
             sizes="(max-width: 740px) 90vw,44vw"
           />
         </figure>
